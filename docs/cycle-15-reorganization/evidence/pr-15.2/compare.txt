@@ -1,0 +1,29 @@
+== A c1 contra B c1, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c2 contra B c2, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c4 contra B c4, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c5 contra B c5, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c2 contra B c3 (threads 2), git_commit,git_describe,threads
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe,threads
+[DIFF] events.event na entrada 0
+[DIFF] hits.event na entrada 0
+[DIFF] metadata.output_file na entrada 0
+COMPARE_RESULT=FAIL differences=3
+== B c1 direto contra B c1 via minbias, sem exclusao
+COMPARE_RESULT=PASS
+== B c2 direto contra B c2 via minbias, sem exclusao
+COMPARE_RESULT=PASS
+== B c3 direto contra B c3 via minbias, sem exclusao
+[DIFF] hits.event na entrada 0
+COMPARE_RESULT=FAIL differences=1
+== B c4 direto contra B c4 via minbias, sem exclusao
+COMPARE_RESULT=PASS
+== B c5 direto contra B c5 via minbias, sem exclusao
+COMPARE_RESULT=PASS

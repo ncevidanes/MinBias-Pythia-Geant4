@@ -638,6 +638,12 @@ if(BUILD_TESTING)
       "${PROJECT_SOURCE_DIR}/tests/test_compare_root_exclusions.py"
       --root "${ROOT_EXECUTABLE}"
   )
+
+  add_test(
+    NAME minbias_cli
+    COMMAND "${Python3_EXECUTABLE}" -B
+      "${PROJECT_SOURCE_DIR}/tests/test_minbias_cli.py"
+  )
 endif()
 
 install(TARGETS pythia_geant RUNTIME DESTINATION bin)

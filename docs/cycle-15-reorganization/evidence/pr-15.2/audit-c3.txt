@@ -1,0 +1,4 @@
+== B c3
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+== B c3-minbias
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0

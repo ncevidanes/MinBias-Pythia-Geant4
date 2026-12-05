@@ -1,0 +1,7 @@
+== A c2 contra B c3, compare_root.C, git_commit,git_describe,threads,normalized_config
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe,normalized_config,threads
+[DIFF] events.event na entrada 0
+[DIFF] hits.event na entrada 0
+COMPARE_RESULT=FAIL differences=2
+== B c3 direto contra B c3 via minbias, compare_root.C, sem exclusao
+COMPARE_RESULT=PASS

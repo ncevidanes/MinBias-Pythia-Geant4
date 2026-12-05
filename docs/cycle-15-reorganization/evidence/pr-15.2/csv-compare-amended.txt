@@ -1,0 +1,5 @@
+== c4-summary.csv A contra B, sem a coluna git_commit (emenda 2)
+linhas=1,1 coluna_git_commit_difere=True
+CSV_RESULT=PASS
+== c4-sampling.csv A contra B, byte a byte
+CSV_RESULT=PASS

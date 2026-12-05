@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Testes do script minbias: parsing, entradas inválidas e commit do build.
+
+Não executam o simulador: o comando montado para build/pythia_geant é
+verificado diretamente, e a checagem de proveniência usa um repositório git
+temporário com um BuildInfo.hh falso.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import importlib.machinery
+import importlib.util
+import io
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+SCRIPT = PROJECT_DIR / "minbias"
+
+loader = importlib.machinery.SourceFileLoader("minbias_cli", str(SCRIPT))
+spec = importlib.util.spec_from_loader("minbias_cli", loader)
+minbias = importlib.util.module_from_spec(spec)
+loader.exec_module(minbias)
+
+
+def parse(*argv: str):
+    return minbias.build_parser().parse_args(list(argv))
+
+
+def parse_error(*argv: str) -> str:
+    stderr = io.StringIO()
+    with contextlib.redirect_stderr(stderr):
+        with unittest.TestCase().assertRaises(SystemExit) as raised:
+            parse(*argv)
+    if raised.exception.code != 2:
+        raise AssertionError(f"código de saída {raised.exception.code}")
+    return stderr.getvalue()
+
+
+class ParsingTest(unittest.TestCase):
+    def test_subcommand_is_required(self) -> None:
+        parse_error()
+
+    def test_unknown_subcommand(self) -> None:
+        parse_error("simulate")
+
+    def test_run_defaults_to_production(self) -> None:
+        args = parse("run")
+        self.assertEqual(args.config, minbias.DEFAULT_RUN_CONFIG)
+        self.assertEqual(
+            minbias.run_arguments(args),
+            ["--config", str(minbias.DEFAULT_RUN_CONFIG)])
+
+    def test_run_arguments_order_and_values(self) -> None:
+        args = parse("run", "--output", "out.root", "--dry-run", "--seed", "7",
+                     "--threads", "2", "--mu", "50", "--events", "20",
+                     "--config", "/abs/x.conf")
+        cwd = Path.cwd()
+        self.assertEqual(minbias.run_arguments(args), [
+            "--config", "/abs/x.conf",
+            "--events", "20",
+            "--mu", "50.0",
+            "--threads", "2",
+            "--seed", "7",
+            "--output", str(cwd / "out.root"),
+            "--dry-run",
+        ])
+
+    def test_relative_config_is_resolved_from_cwd(self) -> None:
+        args = parse("run", "--config", "config/smoke.conf")
+        self.assertEqual(minbias.run_arguments(args)[1],
+                         str(Path.cwd() / "config" / "smoke.conf"))
+
+    def test_contract_options_are_not_exposed(self) -> None:
+        for option, value in (("--physics-list", "FTFP_BERT"),
+                              ("--production-cut-mm", "0.7"),
+                              ("--generator-mode", "single_particle"),
+                              ("--particle-pdg", "11"),
+                              ("--particle-kinetic-energy-gev", "10"),
+                              ("--particle-eta", "0"),
+                              ("--particle-phi", "0"),
+                              ("--first-bcid", "100")):
+            with self.subTest(option=option):
+                self.assertIn("unrecognized arguments",
+                              parse_error("run", option, value))
+
+    def test_invalid_numbers(self) -> None:
+        cases = [
+            ("run", "--events", "0"), ("run", "--events", "-5"),
+            ("run", "--events", "abc"), ("run", "--events", "2.5"),
+            ("run", "--threads", "0"), ("run", "--seed", "0"),
+            ("run", "--mu", "nan"), ("run", "--mu", "inf"),
+            ("run", "--mu", "-1"), ("run", "--mu", "x"),
+            ("build", "--jobs", "0"), ("check", "--jobs", "-1"),
+        ]
+        for case in cases:
+            with self.subTest(case=case):
+                parse_error(*case)
+
+    def test_missing_values(self) -> None:
+        for case in (("run", "--events"), ("run", "--config"),
+                     ("build", "--jobs"), ("inspect",),
+                     ("inspect", "a.root", "--against")):
+            with self.subTest(case=case):
+                parse_error(*case)
+
+    def test_paths_with_quotes_are_rejected(self) -> None:
+        for case in (("inspect", 'a".root'), ("inspect", "a.root",
+                                                "--against", "b\\c.root"),
+                     ("run", "--output", 'x".root')):
+            with self.subTest(case=case):
+                self.assertIn("aspas", parse_error(*case))
+
+    def test_valid_other_subcommands(self) -> None:
+        self.assertEqual(parse("build").jobs, 2)
+        self.assertEqual(parse("build", "--jobs", "4").jobs, 4)
+        self.assertFalse(parse("check").full)
+        self.assertTrue(parse("check", "--full").full)
+        args = parse("inspect", "a.root", "--against", "b.root")
+        self.assertEqual((args.file, args.against),
+                         (Path("a.root"), Path("b.root")))
+
+
+class BuildCommitTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory()
+        self.project = Path(self.temporary.name)
+        environment = {**os.environ, "GIT_AUTHOR_NAME": "t",
+                       "GIT_AUTHOR_EMAIL": "t@example.invalid",
+                       "GIT_COMMITTER_NAME": "t",
+                       "GIT_COMMITTER_EMAIL": "t@example.invalid"}
+        for command in (["git", "init", "-q"],
+                        ["git", "commit", "-q", "--allow-empty", "-m", "x"]):
+            subprocess.run(command, cwd=self.project, env=environment,
+                           check=True)
+        self.head = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=self.project, text=True,
+            stdout=subprocess.PIPE, check=True).stdout.strip()
+        self.build = self.project / "build"
+
+    def tearDown(self) -> None:
+        self.temporary.cleanup()
+
+    def make_build(self, commit: str, binary: bool = True) -> None:
+        (self.build / "generated").mkdir(parents=True, exist_ok=True)
+        (self.build / "generated" / "BuildInfo.hh").write_text(
+            'inline constexpr std::string_view kGitCommit = "'
+            + commit + '";\n', encoding="utf-8")
+        if binary:
+            (self.build / minbias.BINARY_NAME).write_text("", encoding="utf-8")
+
+    def check(self) -> Path:
+        return minbias.require_current_build(self.project, self.build)
+
+    def test_matching_build(self) -> None:
+        self.make_build(self.head)
+        self.assertEqual(self.check(), self.build / minbias.BINARY_NAME)
+        self.assertEqual(minbias.build_commit(self.build), self.head)
+
+    def test_build_from_other_commit(self) -> None:
+        self.make_build("0" * 40)
+        with self.assertRaisesRegex(minbias.MinbiasError, "outro commit"):
+            self.check()
+
+    def test_missing_build_dir(self) -> None:
+        with self.assertRaisesRegex(minbias.MinbiasError, "minbias build"):
+            self.check()
+
+    def test_missing_binary(self) -> None:
+        self.make_build(self.head, binary=False)
+        with self.assertRaisesRegex(minbias.MinbiasError, "não existe"):
+            self.check()
+
+    def test_missing_build_info(self) -> None:
+        self.build.mkdir()
+        (self.build / minbias.BINARY_NAME).write_text("", encoding="utf-8")
+        with self.assertRaisesRegex(minbias.MinbiasError, "BuildInfo"):
+            self.check()
+
+    def test_build_info_without_commit(self) -> None:
+        (self.build / "generated").mkdir(parents=True)
+        (self.build / "generated" / "BuildInfo.hh").write_text(
+            "// vazio\n", encoding="utf-8")
+        (self.build / minbias.BINARY_NAME).write_text("", encoding="utf-8")
+        with self.assertRaisesRegex(minbias.MinbiasError, "commit não encontrado"):
+            self.check()
+
+    def test_not_a_git_repository(self) -> None:
+        with tempfile.TemporaryDirectory() as other:
+            with self.assertRaisesRegex(minbias.MinbiasError, "rev-parse"):
+                minbias.head_commit(Path(other))
+
+
+class ScriptTest(unittest.TestCase):
+    def run_script(self, *argv: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run([sys.executable, "-B", str(SCRIPT), *argv],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              text=True, check=False)
+
+    def test_help(self) -> None:
+        for argv in ((), ("build",), ("run",), ("check",), ("inspect",)):
+            with self.subTest(argv=argv):
+                result = self.run_script(*argv, "--help")
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_usage_errors_exit_2(self) -> None:
+        for argv in ((), ("run", "--events", "0"), ("frobnicate",)):
+            with self.subTest(argv=argv):
+                self.assertEqual(self.run_script(*argv).returncode, 2)
+
+    def test_inspect_missing_file_exits_2(self) -> None:
+        if not any((Path(p) / "root").is_file()
+                   for p in os.environ.get("PATH", "").split(os.pathsep)):
+            self.skipTest("root não está no PATH")
+        result = self.run_script("inspect", "/nao/existe.root")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("arquivo não encontrado", result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -52,3 +52,37 @@ produção usando `scripts/analyze_partition_root.py`.
 
 Hashes dos ROOT, logs e resultados ficam em
 `docs/cycle-15-reorganization/evidence/`, no formato dos ciclos anteriores.
+
+## Emendas
+
+### Emenda 1 (PR 15.2, 2026-12-05): C3 comparado por chave
+
+Os itens 2 e 3 previam comparar o C3 (`--threads 2`) com o C2 de A por
+`compare_root.C`, excluindo `threads`. Isso não é possível: com duas threads,
+a ordem em que os BCs são gravados em `events` e `hits` depende de qual thread
+termina primeiro, e o campo local `event` acompanha essa ordem. Duas execuções
+idênticas de B com `--threads 2` já diferem entre si na comparação entrada a
+entrada. Além disso, `normalized_config` contém a linha `threads` e difere
+junto com ela.
+
+A partir do PR 15.2, o C3 é comparado como no Ciclo 11
+(`scripts/analyze_partition_stability.py`):
+
+- `events` indexada por `bcid` e `hits` por `(bcid, subevent, cell_id)`;
+  todas as colunas idênticas bit a bit, exceto `run` e `event`, que são
+  índices locais;
+- `generator` idêntica;
+- `metadata` idêntica fora de `{git_commit, git_describe, threads,
+  normalized_config}`, e `normalized_config` igual depois de remover a linha
+  `threads`.
+
+Vale o mesmo para a comparação, em B, entre a chamada direta e `minbias run`
+no C3. Nos demais casos o item 3 continua como está.
+
+### Emenda 2 (PR 15.2, 2026-12-05): coluna `git_commit` dos CSVs
+
+O item 6 pedia os CSVs do `single_particle_analyzer` sobre C4 idênticos byte a
+byte. O `summary.csv` tem a coluna `git_commit`, que difere entre A e B por
+construção, como o branch de mesmo nome em `metadata`. A partir do PR 15.2, o
+`summary.csv` é comparado sem essa coluna, e todas as outras precisam ser
+idênticas byte a byte. Os demais CSVs continuam comparados por inteiro.

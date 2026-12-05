@@ -1,0 +1,13 @@
+== minbias run antes do minbias build (build de A no worktree de B)
+minbias: erro: o build é de outro commit (build: 51240a8641426e8f4a48cac49da0a8accbb97224, HEAD: 0c1314286681a3e12bccc45399a92caa8dd598a2); execute: minbias build
+exit=2
+== minbias build
+BUILD_RESULT=PASS commit=0c1314286681a3e12bccc45399a92caa8dd598a2
+== minbias check
+      2 AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+      1 CHECK_RESULT=PASS commit=0c1314286681a3e12bccc45399a92caa8dd598a2
+      1 COMPARE_RESULT=PASS
+== minbias inspect --against
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+COMPARE_RESULT=PASS
+INSPECT_RESULT=PASS

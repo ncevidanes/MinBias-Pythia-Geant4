@@ -1,0 +1,4 @@
+== c4-summary.csv A contra B
+<evidencia>/A/c4-summary.csv e <evidencia>/B/c4-summary.csv são diferentes: byte 307, linha 2
+== c4-sampling.csv A contra B
+IDENTICOS

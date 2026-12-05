@@ -1,0 +1,9 @@
+== A c1 contra B c1
+== A c2 contra B c2
+== A c4 contra B c4
+== A c5 contra B c5
+== B c1 direto contra via minbias
+== B c2 direto contra via minbias
+== B c3 direto contra via minbias
+== B c4 direto contra via minbias
+== B c5 direto contra via minbias

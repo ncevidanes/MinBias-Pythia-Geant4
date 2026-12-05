@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+"""minbias: interface de linha de comando do simulador de minimum bias.
+
+Subcomandos:
+  minbias build [--jobs N]            reconfigura e compila em build/
+  minbias run [opções]                executa build/pythia_geant, sem compilar
+  minbias check [--full]              verificação rápida ou completa
+  minbias inspect ARQUIVO [--against REFERÊNCIA]
+
+O binário build/pythia_geant continua aceitando todas as opções antigas
+(inclusive --particle-* e --generator-mode, usadas pelas campanhas
+históricas via run.sh). Esta interface expõe só o caminho de minimum bias.
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Sequence
+
+PROJECT_DIR = Path(__file__).resolve().parent
+BUILD_DIR = PROJECT_DIR / "build"
+BINARY_NAME = "pythia_geant"
+DEFAULT_RUN_CONFIG = PROJECT_DIR / "config" / "production.conf"
+SMOKE_CONFIG = PROJECT_DIR / "config" / "smoke.conf"
+CANONICAL_EXCLUSIONS = "git_commit,git_describe"
+
+BUILD_TOOLS = ("cmake", "git", "pythia8-config", "root-config", "geant4-config")
+CHECK_TOOLS = BUILD_TOOLS + ("root",)
+
+COMMIT_PATTERN = re.compile(r'kGitCommit\s*=\s*"([^"]*)"')
+
+
+class MinbiasError(Exception):
+    """Erro de uso ou de ambiente; sai com código 2."""
+
+
+# Tipos de argumento ---------------------------------------------------------
+
+def positive_int(text: str) -> int:
+    try:
+        value = int(text, 10)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"inteiro inválido: {text}") from None
+    if value <= 0:
+        raise argparse.ArgumentTypeError(f"precisa ser positivo: {text}")
+    return value
+
+
+def non_negative_finite_float(text: str) -> float:
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"número inválido: {text}") from None
+    if not math.isfinite(value) or value < 0.0:
+        raise argparse.ArgumentTypeError(
+            f"precisa ser finito e não negativo: {text}")
+    return value
+
+
+def safe_path(text: str) -> Path:
+    # Os caminhos vão para dentro de chamadas de macro do ROOT entre aspas.
+    if '"' in text or "\\" in text:
+        raise argparse.ArgumentTypeError(
+            f"caminho com aspas ou barra invertida não é aceito: {text}")
+    return Path(text)
+
+
+# Parser ---------------------------------------------------------------------
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="minbias",
+        description="Simulador de minimum bias (PYTHIA 8 + Geant4).")
+    commands = parser.add_subparsers(dest="command", metavar="SUBCOMANDO")
+    commands.required = True
+
+    build = commands.add_parser(
+        "build", help="reconfigura e compila em build/")
+    build.add_argument("--jobs", type=positive_int, default=2,
+                       help="processos de compilação (padrão: 2)")
+
+    run = commands.add_parser(
+        "run", help="executa a simulação com o build existente")
+    run.add_argument("--config", type=safe_path, default=DEFAULT_RUN_CONFIG,
+                     help="arquivo .conf (padrão: config/production.conf)")
+    run.add_argument("--mu", type=non_negative_finite_float,
+                     help="média de interações; força interaction_mode = poisson")
+    run.add_argument("--events", type=positive_int,
+                     help="número de bunch crossings")
+    run.add_argument("--seed", type=positive_int, help="seed_base")
+    run.add_argument("--threads", type=positive_int, help="threads do Geant4")
+    run.add_argument("--output", type=safe_path, help="arquivo ROOT de saída")
+    run.add_argument("--dry-run", action="store_true",
+                     help="valida e imprime a configuração, sem simular")
+
+    check = commands.add_parser(
+        "check", help="verifica ambiente, build e reprodutibilidade")
+    check.add_argument("--full", action="store_true",
+                       help="também CTest completo e scripts/audit_release.sh")
+    check.add_argument("--jobs", type=positive_int, default=2,
+                       help="processos de compilação em --full (padrão: 2)")
+
+    inspect = commands.add_parser(
+        "inspect", help="resume, audita e compara arquivos ROOT")
+    inspect.add_argument("file", type=safe_path, metavar="ARQUIVO")
+    inspect.add_argument("--against", type=safe_path, metavar="REFERÊNCIA",
+                         help="compara ARQUIVO com REFERÊNCIA, sem "
+                              + CANONICAL_EXCLUSIONS)
+    return parser
+
+
+# Build e proveniência ---------------------------------------------------------
+
+def head_commit(project_dir: Path = PROJECT_DIR) -> str:
+    result = subprocess.run(
+        ["git", "-C", str(project_dir), "rev-parse", "HEAD"],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        check=False)
+    if result.returncode != 0:
+        raise MinbiasError("não foi possível ler o commit atual (git rev-parse HEAD)")
+    return result.stdout.strip()
+
+
+def build_commit(build_dir: Path = BUILD_DIR) -> str:
+    info = build_dir / "generated" / "BuildInfo.hh"
+    if not info.is_file():
+        raise MinbiasError(
+            f"{info} não existe; execute primeiro: minbias build")
+    match = COMMIT_PATTERN.search(info.read_text(encoding="utf-8"))
+    if match is None:
+        raise MinbiasError(f"commit não encontrado em {info}")
+    return match.group(1)
+
+
+def require_current_build(project_dir: Path = PROJECT_DIR,
+                          build_dir: Path = BUILD_DIR) -> Path:
+    """Retorna o binário se o build corresponder ao HEAD; senão, erro."""
+    binary = build_dir / BINARY_NAME
+    if not build_dir.is_dir():
+        raise MinbiasError(f"{build_dir} não existe; execute primeiro: minbias build")
+    if not binary.is_file():
+        raise MinbiasError(f"{binary} não existe; execute primeiro: minbias build")
+    built = build_commit(build_dir)
+    current = head_commit(project_dir)
+    if built != current:
+        raise MinbiasError(
+            "o build é de outro commit "
+            f"(build: {built}, HEAD: {current}); execute: minbias build")
+    return binary
+
+
+def require_tools(tools: Sequence[str]) -> None:
+    missing = [tool for tool in tools if shutil.which(tool) is None]
+    if missing:
+        raise MinbiasError(
+            "ferramentas não encontradas no PATH: " + ", ".join(missing)
+            + ". Ative o ambiente com PYTHIA 8, Geant4 e ROOT.")
+
+
+# Execução ---------------------------------------------------------------------
+
+def absolute_from_cwd(path: Path) -> Path:
+    return path if path.is_absolute() else Path.cwd() / path
+
+
+def run_arguments(args: argparse.Namespace) -> list[str]:
+    """Argumentos para build/pythia_geant, na ordem fixa abaixo."""
+    arguments = ["--config", str(absolute_from_cwd(args.config))]
+    if args.events is not None:
+        arguments += ["--events", str(args.events)]
+    if args.mu is not None:
+        arguments += ["--mu", repr(args.mu)]
+    if args.threads is not None:
+        arguments += ["--threads", str(args.threads)]
+    if args.seed is not None:
+        arguments += ["--seed", str(args.seed)]
+    if args.output is not None:
+        arguments += ["--output", str(absolute_from_cwd(args.output))]
+    if args.dry_run:
+        arguments.append("--dry-run")
+    return arguments
+
+
+def call(command: Sequence[str], cwd: Path = PROJECT_DIR) -> int:
+    print("+ " + " ".join(command), flush=True)
+    return subprocess.run(list(command), cwd=cwd, check=False).returncode
+
+
+def root_macro(macro: str, *arguments: str) -> list[str]:
+    quoted = ",".join(f'"{argument}"' for argument in arguments)
+    return ["root", "-l", "-b", "-q",
+            f"{PROJECT_DIR / 'scripts' / macro}({quoted})"]
+
+
+def root_result(command: Sequence[str], key: str) -> tuple[bool, str]:
+    """Executa um macro e devolve (PASS?, saída)."""
+    print("+ " + " ".join(command), flush=True)
+    result = subprocess.run(
+        list(command), cwd=PROJECT_DIR, stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT, text=True, check=False)
+    print(result.stdout, end="")
+    lines = [line for line in result.stdout.splitlines()
+             if line.startswith(key + "=")]
+    return bool(lines) and lines[-1].startswith(key + "=PASS"), result.stdout
+
+
+# Subcomandos ------------------------------------------------------------------
+
+def command_build(args: argparse.Namespace) -> int:
+    require_tools(BUILD_TOOLS)
+    configure = ["cmake", "-S", str(PROJECT_DIR), "-B", str(BUILD_DIR),
+                 "-DCMAKE_BUILD_TYPE=Release"]
+    if call(configure) != 0:
+        return 1
+    if call(["cmake", "--build", str(BUILD_DIR), "--parallel",
+             str(args.jobs)]) != 0:
+        return 1
+    print(f"BUILD_RESULT=PASS commit={build_commit()}")
+    return 0
+
+
+def command_run(args: argparse.Namespace) -> int:
+    binary = require_current_build()
+    config = absolute_from_cwd(args.config)
+    if not config.is_file():
+        raise MinbiasError(f"arquivo de configuração não encontrado: {config}")
+    return call([str(binary)] + run_arguments(args))
+
+
+def command_check(args: argparse.Namespace) -> int:
+    require_tools(CHECK_TOOLS)
+    binary = require_current_build()
+    commit = head_commit()
+    steps: list[tuple[str, bool]] = []
+
+    def step(name: str, ok: bool) -> bool:
+        steps.append((name, ok))
+        print(f"[{'OK' if ok else 'FALHA'}] {name}", flush=True)
+        return ok
+
+    validator = PROJECT_DIR / "scripts" / "validate_project.py"
+    for config in (DEFAULT_RUN_CONFIG, SMOKE_CONFIG):
+        step(f"configuração {config.relative_to(PROJECT_DIR)}",
+             call([sys.executable, str(validator), str(config)]) == 0)
+    step("dry-run de config/production.conf",
+         call([str(binary), "--config", str(DEFAULT_RUN_CONFIG),
+               "--dry-run"]) == 0)
+
+    work = PROJECT_DIR / "outputs" / time.strftime("minbias-check-%Y%m%d-%H%M%S")
+    work.mkdir(parents=True, exist_ok=False)
+    staging = work / "smoke.root"
+    runs = []
+    for label in ("a", "b"):
+        ok = call([str(binary), "--config", str(SMOKE_CONFIG),
+                   "--output", str(staging)]) == 0
+        if ok:
+            target = work / f"smoke-{label}.root"
+            staging.rename(target)
+            Path(str(staging) + ".manifest.txt").rename(
+                Path(str(target) + ".manifest.txt"))
+            runs.append(target)
+        step(f"smoke {label}", ok)
+
+    if len(runs) == 2:
+        first, second = runs
+        step("manifestos idênticos",
+             Path(str(first) + ".manifest.txt").read_bytes()
+             == Path(str(second) + ".manifest.txt").read_bytes())
+        for path in runs:
+            ok, _ = root_result(root_macro("audit_root.C", str(path), commit),
+                                "AUDIT_RESULT")
+            step(f"audit_root {path.name}", ok)
+        ok, _ = root_result(
+            root_macro("compare_root.C", str(first), str(second)),
+            "COMPARE_RESULT")
+        step("smoke a contra smoke b, bit a bit", ok)
+
+    if args.full:
+        step("CTest completo",
+             call(["ctest", "--test-dir", str(BUILD_DIR),
+                   "--output-on-failure"]) == 0)
+        audit = subprocess.run(
+            ["bash", str(PROJECT_DIR / "scripts" / "audit_release.sh")],
+            cwd=PROJECT_DIR, env={**os.environ, "BUILD_JOBS": str(args.jobs)},
+            check=False)
+        step("scripts/audit_release.sh", audit.returncode == 0)
+
+    passed = all(ok for _, ok in steps)
+    print(f"Arquivos do smoke: {work}")
+    print(f"CHECK_RESULT={'PASS' if passed else 'FAIL'} commit={commit}")
+    return 0 if passed else 1
+
+
+def command_inspect(args: argparse.Namespace) -> int:
+    require_tools(("root",))
+    target = absolute_from_cwd(args.file)
+    files = [target]
+    if args.against is not None:
+        files.append(absolute_from_cwd(args.against))
+    for path in files:
+        if not path.is_file():
+            raise MinbiasError(f"arquivo não encontrado: {path}")
+
+    call(root_macro("inspect_root.C", str(target)))
+    passed, _ = root_result(root_macro("audit_root.C", str(target), ""),
+                            "AUDIT_RESULT")
+    if args.against is not None:
+        same, _ = root_result(
+            root_macro("compare_root.C", str(files[1]), str(target),
+                       CANONICAL_EXCLUSIONS),
+            "COMPARE_RESULT")
+        passed = passed and same
+    print(f"INSPECT_RESULT={'PASS' if passed else 'FAIL'}")
+    return 0 if passed else 1
+
+
+COMMANDS = {
+    "build": command_build,
+    "run": command_run,
+    "check": command_check,
+    "inspect": command_inspect,
+}
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        return COMMANDS[args.command](args)
+    except MinbiasError as error:
+        print(f"minbias: erro: {error}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
