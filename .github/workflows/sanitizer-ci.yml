@@ -121,7 +121,7 @@ jobs:
 
           echo "SANITIZER_REGISTERED_TESTS=$test_count"
 
-          test "$test_count" = "36"
+          test "$test_count" = "37"
 
           echo "SANITIZER_TEST_INVENTORY_GATE=PASS"
 
