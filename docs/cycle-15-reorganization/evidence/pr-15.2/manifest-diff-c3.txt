@@ -1,0 +1,13 @@
+== A c2 contra B c3
+--- <evidencia>/A/c2.root.manifest.txt	2026-12-05 11:56:14.122558985 -0300
++++ <evidencia>/B/c3.root.manifest.txt	2026-12-05 13:39:11.925242314 -0300
+@@ -2,7 +2,7 @@
+ generator_mode = pythia
+ events = 20
+ first_bcid = 0
+-threads = 1
++threads = 2
+ seed_base = 512
+ interaction_mode = poisson
+ mean_interactions = 50
+== B c3 direto contra via minbias
