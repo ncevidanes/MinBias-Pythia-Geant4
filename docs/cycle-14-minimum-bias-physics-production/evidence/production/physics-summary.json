@@ -1,0 +1,296 @@
+{
+  "bcid_coverage": {
+    "contiguous_0_2999": true,
+    "max": 2999,
+    "min": 0,
+    "unique": 3000
+  },
+  "bcs": 3000,
+  "blocks": 30,
+  "interactions_generated_equals_requested": true,
+  "per_block": [
+    {
+      "bcid_max": 99,
+      "bcid_min": 0,
+      "bcs": 100,
+      "file": "block-00.root"
+    },
+    {
+      "bcid_max": 199,
+      "bcid_min": 100,
+      "bcs": 100,
+      "file": "block-01.root"
+    },
+    {
+      "bcid_max": 299,
+      "bcid_min": 200,
+      "bcs": 100,
+      "file": "block-02.root"
+    },
+    {
+      "bcid_max": 399,
+      "bcid_min": 300,
+      "bcs": 100,
+      "file": "block-03.root"
+    },
+    {
+      "bcid_max": 499,
+      "bcid_min": 400,
+      "bcs": 100,
+      "file": "block-04.root"
+    },
+    {
+      "bcid_max": 599,
+      "bcid_min": 500,
+      "bcs": 100,
+      "file": "block-05.root"
+    },
+    {
+      "bcid_max": 699,
+      "bcid_min": 600,
+      "bcs": 100,
+      "file": "block-06.root"
+    },
+    {
+      "bcid_max": 799,
+      "bcid_min": 700,
+      "bcs": 100,
+      "file": "block-07.root"
+    },
+    {
+      "bcid_max": 899,
+      "bcid_min": 800,
+      "bcs": 100,
+      "file": "block-08.root"
+    },
+    {
+      "bcid_max": 999,
+      "bcid_min": 900,
+      "bcs": 100,
+      "file": "block-09.root"
+    },
+    {
+      "bcid_max": 1099,
+      "bcid_min": 1000,
+      "bcs": 100,
+      "file": "block-10.root"
+    },
+    {
+      "bcid_max": 1199,
+      "bcid_min": 1100,
+      "bcs": 100,
+      "file": "block-11.root"
+    },
+    {
+      "bcid_max": 1299,
+      "bcid_min": 1200,
+      "bcs": 100,
+      "file": "block-12.root"
+    },
+    {
+      "bcid_max": 1399,
+      "bcid_min": 1300,
+      "bcs": 100,
+      "file": "block-13.root"
+    },
+    {
+      "bcid_max": 1499,
+      "bcid_min": 1400,
+      "bcs": 100,
+      "file": "block-14.root"
+    },
+    {
+      "bcid_max": 1599,
+      "bcid_min": 1500,
+      "bcs": 100,
+      "file": "block-15.root"
+    },
+    {
+      "bcid_max": 1699,
+      "bcid_min": 1600,
+      "bcs": 100,
+      "file": "block-16.root"
+    },
+    {
+      "bcid_max": 1799,
+      "bcid_min": 1700,
+      "bcs": 100,
+      "file": "block-17.root"
+    },
+    {
+      "bcid_max": 1899,
+      "bcid_min": 1800,
+      "bcs": 100,
+      "file": "block-18.root"
+    },
+    {
+      "bcid_max": 1999,
+      "bcid_min": 1900,
+      "bcs": 100,
+      "file": "block-19.root"
+    },
+    {
+      "bcid_max": 2099,
+      "bcid_min": 2000,
+      "bcs": 100,
+      "file": "block-20.root"
+    },
+    {
+      "bcid_max": 2199,
+      "bcid_min": 2100,
+      "bcs": 100,
+      "file": "block-21.root"
+    },
+    {
+      "bcid_max": 2299,
+      "bcid_min": 2200,
+      "bcs": 100,
+      "file": "block-22.root"
+    },
+    {
+      "bcid_max": 2399,
+      "bcid_min": 2300,
+      "bcs": 100,
+      "file": "block-23.root"
+    },
+    {
+      "bcid_max": 2499,
+      "bcid_min": 2400,
+      "bcs": 100,
+      "file": "block-24.root"
+    },
+    {
+      "bcid_max": 2599,
+      "bcid_min": 2500,
+      "bcs": 100,
+      "file": "block-25.root"
+    },
+    {
+      "bcid_max": 2699,
+      "bcid_min": 2600,
+      "bcs": 100,
+      "file": "block-26.root"
+    },
+    {
+      "bcid_max": 2799,
+      "bcid_min": 2700,
+      "bcs": 100,
+      "file": "block-27.root"
+    },
+    {
+      "bcid_max": 2899,
+      "bcid_min": 2800,
+      "bcs": 100,
+      "file": "block-28.root"
+    },
+    {
+      "bcid_max": 2999,
+      "bcid_min": 2900,
+      "bcs": 100,
+      "file": "block-29.root"
+    }
+  ],
+  "poisson_mu50": {
+    "dispersion_index": 0.9836146698798726,
+    "dispersion_pull": -0.6344953311071411,
+    "dispersion_sigma": 0.025824193365672866,
+    "mean": 50.282333333333334,
+    "mean_pull": 2.186944596158458,
+    "var": 49.45844070245638
+  },
+  "pythia_messages_first_occurrence_lines": {
+    "Error BeamRemnants::setKinematics": 30,
+    "Error Pythia::next": 3,
+    "Error SimpleSpaceShower::pT2nearThreshold": 10,
+    "Error StringFragmentation::fragment": 3,
+    "Warning HadronWidths::pickMasses": 1,
+    "Warning MultipartonInteractions::init": 30,
+    "Warning MultipartonInteractions::pTfirst": 1,
+    "Warning MultipartonInteractions::pTnext": 8,
+    "Warning Pythia::check": 26,
+    "Warning SimpleSpaceShower::pT2nextQCD": 41
+  },
+  "summary": {
+    "generation_failures": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n": 3000,
+      "sd": 0.0,
+      "sum": 0.0,
+      "var": 0.0
+    },
+    "generator_particles": {
+      "max": 46492.0,
+      "mean": 27867.457,
+      "min": 11878.0,
+      "n": 3000,
+      "sd": 5509.498801993462,
+      "sum": 83602371.0,
+      "var": 30354577.04916739
+    },
+    "n_interactions_generated": {
+      "max": 75.0,
+      "mean": 50.282333333333334,
+      "min": 28.0,
+      "n": 3000,
+      "sd": 7.03266952888136,
+      "sum": 150847.0,
+      "var": 49.45844070245638
+    },
+    "n_interactions_requested": {
+      "max": 75.0,
+      "mean": 50.282333333333334,
+      "min": 28.0,
+      "n": 3000,
+      "sd": 7.03266952888136,
+      "sum": 150847.0,
+      "var": 49.45844070245638
+    },
+    "segmentation_failures": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n": 3000,
+      "sd": 0.0,
+      "sum": 0.0,
+      "var": 0.0
+    },
+    "total_edep_mev": {
+      "max": 585162.8279705014,
+      "mean": 334021.9004795026,
+      "min": 133068.27004440528,
+      "n": 3000,
+      "sd": 73054.35179708184,
+      "sum": 1002065701.4385079,
+      "var": 5336938316.491794
+    },
+    "transported_particles": {
+      "max": 4710.0,
+      "mean": 2765.461,
+      "min": 1182.0,
+      "n": 3000,
+      "sd": 558.140090478367,
+      "sum": 8296383.0,
+      "var": 311520.3605991997
+    },
+    "unknown_pdg_particles": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n": 3000,
+      "sd": 0.0,
+      "sum": 0.0,
+      "var": 0.0
+    },
+    "unlineaged_steps": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n": 3000,
+      "sd": 0.0,
+      "sum": 0.0,
+      "var": 0.0
+    }
+  }
+}
