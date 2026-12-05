@@ -1,0 +1,14 @@
+Verificacao do sorteio de pile-up (DrawStablePoisson, include/StableRandom.hh), 2026-12-05.
+scripts/poisson_check.cc compilado com o mesmo compilador do build
+(x86_64-conda-linux-gnu-c++ do ambiente ambiente_fisica), mu = 50, seed_base = 512, BCID 0 a N-1.
+
+Os 3000 primeiros valores coincidem um a um com n_interactions_requested dos 30 blocos: True
+
+N        media     pull da media   var/media   pull de var/media
+3000     50.2823   2.19            0.9836      -0.63
+100000   50.0089   0.40            1.0002       0.03
+1000000  50.0040   0.57            0.9983      -1.21
+
+333 janelas consecutivas de 3000 BCIDs (BCID 0 a 998999):
+desvio-padrao das medias 0.1327 (esperado sqrt(50/3000) = 0.1291);
+fracao com |pull| >= 2.19: 0.048 (esperado para normal: 0.029).
