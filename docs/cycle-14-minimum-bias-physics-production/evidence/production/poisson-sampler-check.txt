@@ -1,5 +1,5 @@
 Verificacao do sorteio de pile-up (DrawStablePoisson, include/StableRandom.hh), 2026-12-05.
-scripts/poisson_check.cc compilado com o mesmo compilador do build
+scripts/poisson_check.cc.txt compilado com o mesmo compilador do build
 (x86_64-conda-linux-gnu-c++ do ambiente ambiente_fisica), mu = 50, seed_base = 512, BCID 0 a N-1.
 
 Os 3000 primeiros valores coincidem um a um com n_interactions_requested dos 30 blocos: True
