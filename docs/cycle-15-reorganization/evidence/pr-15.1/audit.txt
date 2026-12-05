@@ -1,0 +1,10 @@
+== A c1
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+== A c1-repeat
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+== A c2
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+== B c1
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+== B c2
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0

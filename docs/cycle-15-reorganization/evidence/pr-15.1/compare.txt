@@ -1,0 +1,14 @@
+== A c1 contra A c1-repeat, sem exclusao
+COMPARE_RESULT=PASS
+== A c1 contra B c1, sem exclusao
+[DIFF] metadata.git_commit na entrada 0
+COMPARE_RESULT=FAIL differences=1
+== A c1 contra B c1, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c2 contra B c2, sem exclusao
+[DIFF] metadata.git_commit na entrada 0
+COMPARE_RESULT=FAIL differences=1
+== A c2 contra B c2, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS

@@ -1,0 +1,6 @@
+caso	parede	maxrss_kB	exit
+A/c1-repeat	0:40.88	163580	exit=0
+A/c1	0:38.95	162220	exit=0
+A/c2	26:07.94	202196	exit=0
+B/c1	0:38.76	162832	exit=0
+B/c2	26:32.38	201304	exit=0
