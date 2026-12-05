@@ -60,7 +60,7 @@ run_audit() {
   while IFS= read -r config; do
     python3 "${project_dir}/scripts/validate_project.py" \
       "${project_dir}/${config}"
-  done < <(git -C "${project_dir}" ls-files 'config/*.conf')
+  done < <(git -C "${project_dir}" ls-files 'config/*.conf' 'validation/*/*.conf')
   python3 -m py_compile "${project_dir}/scripts/validate_project.py"
   bash -n "${project_dir}/run.sh"
   bash -n "${project_dir}/scripts/audit_release.sh"
