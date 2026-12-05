@@ -36,10 +36,14 @@ numeric_field() {
   local row="$2"
   local column="$3"
 
+  # gcovr quebra a linha quando o caminho do arquivo é longo: o nome fica
+  # sozinho e os números vêm na linha seguinte, sem a primeira coluna.
   awk \
     -v row="$row" \
     -v column="$column" \
-    '$1 == row { print $column }' \
+    'wrapped { print $(column - 1); exit }
+     $1 == row && NF == 1 { wrapped = 1; next }
+     $1 == row { print $column; exit }' \
     "$report"
 }
 
