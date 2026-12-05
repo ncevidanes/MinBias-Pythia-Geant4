@@ -216,21 +216,23 @@ target_link_libraries(
     ${PYTHIA8_LIBS}
 )
 
+# Validação de partícula única (Ciclos 6.3 a 6.6), em validation/cycle-06/.
 add_library(
   single_particle_analysis
-  src/SingleParticleAnalysis.cc
+  validation/cycle-06/src/SingleParticleAnalysis.cc
   src/Sampling.cc
 )
 target_include_directories(
   single_particle_analysis
   PUBLIC
     "${PROJECT_SOURCE_DIR}/include"
+    "${PROJECT_SOURCE_DIR}/validation/cycle-06/include"
 )
 pythia_enable_project_warnings(single_particle_analysis)
 
 add_executable(
   single_particle_analyzer
-  app/analyze_single_particle.cc
+  validation/cycle-06/app/analyze_single_particle.cc
 )
 # ROOT 6.36.06 in the validated environment was built with C++20.
 # Keep the simulator on C++17 and match ROOT only at this API boundary.
@@ -487,7 +489,7 @@ if(BUILD_TESTING)
 
   add_executable(
     single_particle_analysis_test
-    tests/SingleParticleAnalysisTest.cc
+    validation/cycle-06/tests/SingleParticleAnalysisTest.cc
   )
   pythia_enable_project_warnings(single_particle_analysis_test)
   target_link_libraries(
@@ -503,14 +505,14 @@ if(BUILD_TESTING)
   add_test(
     NAME single_particle_analyzer_cli
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_single_particle_analyzer_cli.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-06/tests/test_single_particle_analyzer_cli.py"
       --binary "$<TARGET_FILE:single_particle_analyzer>"
   )
 
   add_test(
     NAME statistical_aggregator
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_statistical_aggregator.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-06/tests/test_statistical_aggregator.py"
   )
 
   add_test(
@@ -522,25 +524,25 @@ if(BUILD_TESTING)
   add_test(
     NAME statistical_campaign_executor
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_statistical_campaign_executor.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-06/tests/test_statistical_campaign_executor.py"
   )
 
   add_test(
     NAME longitudinal_containment
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_longitudinal_containment.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-06/tests/test_longitudinal_containment.py"
   )
 
   add_test(
     NAME hadronic_tail_systematics
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_hadronic_tail_systematics.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-06/tests/test_hadronic_tail_systematics.py"
   )
 
   add_test(
     NAME hadronic_tail_aggregator
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_hadronic_tail_aggregator.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-06/tests/test_hadronic_tail_aggregator.py"
   )
 
   add_test(

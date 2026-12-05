@@ -12,8 +12,8 @@ from unittest import mock
 from pathlib import Path
 
 
-PROJECT_DIR = Path(__file__).resolve().parents[1]
-MODULE_PATH = PROJECT_DIR / "scripts" / "analyze_longitudinal_containment.py"
+PROJECT_DIR = Path(__file__).resolve().parents[3]
+MODULE_PATH = PROJECT_DIR / "validation" / "cycle-06" / "scripts" / "analyze_longitudinal_containment.py"
 SPEC = importlib.util.spec_from_file_location("longitudinal_containment", MODULE_PATH)
 assert SPEC is not None and SPEC.loader is not None
 ANALYZER = importlib.util.module_from_spec(SPEC)

@@ -127,13 +127,13 @@ A Etapa 6.3D fixa três espécies, três energias e 100 eventos por ponto. Execu
 primeiro a validação sem transporte:
 
 ```bash
-./scripts/run_single_particle_campaign.sh --dry-run
+./validation/cycle-06/scripts/run_single_particle_campaign.sh --dry-run
 ```
 
 Depois de fazer commit e manter o worktree rastreado limpo, execute:
 
 ```bash
-./scripts/run_single_particle_campaign.sh
+./validation/cycle-06/scripts/run_single_particle_campaign.sh
 ```
 
 A campanha somente é aprovada quando o terminal e
@@ -165,7 +165,7 @@ Depois da aprovação estatística, derive as frações por sampling e a conten�
 longitudinal operacional a partir das tabelas versionadas:
 
 ```bash
-python3 scripts/analyze_longitudinal_containment.py \
+python3 validation/cycle-06/scripts/analyze_longitudinal_containment.py \
   --summary docs/cycle-6.4-statistical-validation/evidence/statistical_summary.csv \
   --samplings docs/cycle-6.4-statistical-validation/evidence/statistical_samplings.csv \
   --output outputs/cycle6-stage65-repeat/containment_summary.csv \
@@ -199,7 +199,7 @@ eta 0.0, 0.4 e 0.8 com cortes de produção 0.1, 1.0 e 10.0 mm. Antes do
 transporte, valide as 45 configurações sem criar o diretório de saída:
 
 ```bash
-python3 -B scripts/run_hadronic_tail_systematics.py \
+python3 -B validation/cycle-06/scripts/run_hadronic_tail_systematics.py \
   --dry-run \
   --output-dir outputs/cycle6-stage66-preflight
 ```

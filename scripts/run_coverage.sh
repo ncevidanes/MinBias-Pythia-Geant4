@@ -36,10 +36,14 @@ numeric_field() {
   local row="$2"
   local column="$3"
 
+  # gcovr quebra a linha quando o caminho do arquivo é longo: o nome fica
+  # sozinho e os números vêm na linha seguinte, sem a primeira coluna.
   awk \
     -v row="$row" \
     -v column="$column" \
-    '$1 == row { print $column }' \
+    'wrapped { print $(column - 1); exit }
+     $1 == row && NF == 1 { wrapped = 1; next }
+     $1 == row { print $column; exit }' \
     "$report"
 }
 
@@ -272,6 +276,8 @@ echo "=== Line report ==="
   --gcov-executable "$(command -v gcov)" \
   --filter "$PROJECT_ROOT/src/" \
   --filter "$PROJECT_ROOT/app/" \
+  --filter "$PROJECT_ROOT/validation/cycle-06/src/" \
+  --filter "$PROJECT_ROOT/validation/cycle-06/app/" \
   --exclude "$PROJECT_ROOT/tests/" \
   --txt "$REPORT_DIR/lines.txt"
 
@@ -287,6 +293,8 @@ echo "=== Branch report ==="
   --gcov-executable "$(command -v gcov)" \
   --filter "$PROJECT_ROOT/src/" \
   --filter "$PROJECT_ROOT/app/" \
+  --filter "$PROJECT_ROOT/validation/cycle-06/src/" \
+  --filter "$PROJECT_ROOT/validation/cycle-06/app/" \
   --exclude "$PROJECT_ROOT/tests/" \
   --txt-metric branch \
   --txt "$REPORT_DIR/branches.txt"
@@ -377,28 +385,28 @@ LINEAGE_BRANCHES_TOTAL="$(
 ANALYZER_LINES_TOTAL="$(
   numeric_field \
     "$REPORT_DIR/lines.txt" \
-    app/analyze_single_particle.cc \
+    validation/cycle-06/app/analyze_single_particle.cc \
     2
 )"
 
 ANALYZER_LINES_EXEC="$(
   numeric_field \
     "$REPORT_DIR/lines.txt" \
-    app/analyze_single_particle.cc \
+    validation/cycle-06/app/analyze_single_particle.cc \
     3
 )"
 
 ANALYZER_BRANCHES_TOTAL="$(
   numeric_field \
     "$REPORT_DIR/branches.txt" \
-    app/analyze_single_particle.cc \
+    validation/cycle-06/app/analyze_single_particle.cc \
     2
 )"
 
 ANALYZER_BRANCHES_TAKEN="$(
   numeric_field \
     "$REPORT_DIR/branches.txt" \
-    app/analyze_single_particle.cc \
+    validation/cycle-06/app/analyze_single_particle.cc \
     3
 )"
 

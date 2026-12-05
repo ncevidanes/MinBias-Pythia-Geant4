@@ -124,18 +124,24 @@ add_lightweight_cpp_test(
 
 add_lightweight_cpp_test(
   single_particle_analysis
-  "${REPOSITORY_ROOT}/tests/SingleParticleAnalysisTest.cc"
-  "${REPOSITORY_ROOT}/src/SingleParticleAnalysis.cc"
+  "${REPOSITORY_ROOT}/validation/cycle-06/tests/SingleParticleAnalysisTest.cc"
+  "${REPOSITORY_ROOT}/validation/cycle-06/src/SingleParticleAnalysis.cc"
   "${REPOSITORY_ROOT}/src/Sampling.cc"
+)
+
+target_include_directories(
+  single_particle_analysis
+  PRIVATE
+    "${REPOSITORY_ROOT}/validation/cycle-06/include"
 )
 
 set(
   LIGHTWEIGHT_PYTHON_TESTS
-  test_hadronic_tail_aggregator.py
-  test_hadronic_tail_systematics.py
+  validation/cycle-06/tests/test_hadronic_tail_aggregator.py
+  validation/cycle-06/tests/test_hadronic_tail_systematics.py
   test_integrated_minbias_executor.py
   test_integrated_minbias_preflight.py
-  test_longitudinal_containment.py
+  validation/cycle-06/tests/test_longitudinal_containment.py
   test_neutrino_transport_executor.py
   test_neutrino_transport_preflight.py
   test_neutrino_transport_stage83_executor.py
@@ -144,8 +150,8 @@ set(
   test_performance_reproducibility_preflight.py
   test_partition_stability_analyzer.py
   test_root_schema_contract.py
-  test_statistical_aggregator.py
-  test_statistical_campaign_executor.py
+  validation/cycle-06/tests/test_statistical_aggregator.py
+  validation/cycle-06/tests/test_statistical_campaign_executor.py
 )
 
 foreach(test_file IN LISTS LIGHTWEIGHT_PYTHON_TESTS)
@@ -156,12 +162,19 @@ foreach(test_file IN LISTS LIGHTWEIGHT_PYTHON_TESTS)
     NAME_WE
   )
 
+  # Entradas com pasta são relativas à raiz; as demais ficam em tests/.
+  if(test_file MATCHES "/")
+    set(test_path "${REPOSITORY_ROOT}/${test_file}")
+  else()
+    set(test_path "${REPOSITORY_ROOT}/tests/${test_file}")
+  endif()
+
   add_test(
     NAME "${test_name}"
     COMMAND
       "${Python3_EXECUTABLE}"
       -B
-      "${REPOSITORY_ROOT}/tests/${test_file}"
+      "${test_path}"
   )
 
   set_tests_properties(

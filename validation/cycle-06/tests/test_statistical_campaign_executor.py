@@ -14,8 +14,8 @@ from pathlib import Path
 from unittest import mock
 
 
-PROJECT_DIR = Path(__file__).resolve().parents[1]
-MODULE_PATH = PROJECT_DIR / "scripts" / "run_statistical_single_particle_campaign.py"
+PROJECT_DIR = Path(__file__).resolve().parents[3]
+MODULE_PATH = PROJECT_DIR / "validation" / "cycle-06" / "scripts" / "run_statistical_single_particle_campaign.py"
 SPEC = importlib.util.spec_from_file_location("statistical_campaign_executor", MODULE_PATH)
 assert SPEC is not None and SPEC.loader is not None
 EXECUTOR = importlib.util.module_from_spec(SPEC)

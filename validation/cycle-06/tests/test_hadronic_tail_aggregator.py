@@ -13,8 +13,8 @@ import unittest
 from pathlib import Path
 
 
-PROJECT_DIR = Path(__file__).resolve().parents[1]
-MODULE_PATH = PROJECT_DIR / "scripts" / "aggregate_hadronic_tail_systematics.py"
+PROJECT_DIR = Path(__file__).resolve().parents[3]
+MODULE_PATH = PROJECT_DIR / "validation" / "cycle-06" / "scripts" / "aggregate_hadronic_tail_systematics.py"
 SPEC = importlib.util.spec_from_file_location("hadronic_tail_aggregator", MODULE_PATH)
 assert SPEC is not None and SPEC.loader is not None
 AGGREGATOR = importlib.util.module_from_spec(SPEC)

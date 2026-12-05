@@ -18,18 +18,20 @@ from pathlib import Path
 from typing import Sequence
 
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-if str(SCRIPT_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPT_DIR))
+# root_schema_contract.py fica em scripts/, na raiz do repositório.
+CORE_SCRIPTS_DIR = Path(__file__).resolve().parents[3] / "scripts"
+if str(CORE_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(CORE_SCRIPTS_DIR))
 
 from root_schema_contract import SUPPORTED_ROOT_SCHEMA_VERSIONS
 
 
-PROJECT_DIR = Path(__file__).resolve().parents[1]
-CONFIG_FILE = PROJECT_DIR / "config" / "single_particle.conf"
+PROJECT_DIR = Path(__file__).resolve().parents[3]
+CYCLE_DIR = PROJECT_DIR / "validation" / "cycle-06"
+CONFIG_FILE = CYCLE_DIR / "single_particle.conf"
 RUN_SCRIPT = PROJECT_DIR / "run.sh"
 ANALYZER = PROJECT_DIR / "build" / "single_particle_analyzer"
-AGGREGATOR = PROJECT_DIR / "scripts" / "aggregate_single_particle_statistics.py"
+AGGREGATOR = CYCLE_DIR / "scripts" / "aggregate_single_particle_statistics.py"
 DEFAULT_OUTPUT_DIR = PROJECT_DIR / "outputs" / "cycle6-stage64c"
 
 EVENTS_PER_RUN = 200
