@@ -1,0 +1,46 @@
+{
+  "a": "<evidencia>/A/c2.root",
+  "b": "<evidencia>/B/c3.root",
+  "metadata_excluded": [
+    "git_commit",
+    "git_describe",
+    "normalized_config",
+    "threads"
+  ],
+  "trees": {
+    "events": {
+      "entries": [
+        20,
+        20
+      ],
+      "same_branches": true,
+      "unique_keys": true,
+      "order_identical": false,
+      "differing_branches": [],
+      "equal": true
+    },
+    "hits": {
+      "entries": [
+        3806641,
+        3806641
+      ],
+      "same_branches": true,
+      "unique_keys": true,
+      "order_identical": false,
+      "differing_branches": [],
+      "equal": true
+    },
+    "generator": {
+      "entries": [
+        0,
+        0
+      ],
+      "same_branches": true,
+      "differing_branches": [],
+      "equal": true
+    }
+  },
+  "metadata_differences": [],
+  "normalized_config_equal_without_threads": true,
+  "KEYED_RESULT": "PASS"
+}

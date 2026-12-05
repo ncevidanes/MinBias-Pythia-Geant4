@@ -1,0 +1,25 @@
+{
+  "candidate": "<evidencia>/B/c2-minbias.root",
+  "production": "<producao>/block-00.root",
+  "trees": {
+    "events": {
+      "entries_candidate": 20,
+      "branch_sets_equal": true,
+      "differing_branches": [],
+      "equal": true
+    },
+    "hits": {
+      "entries_candidate": 3806641,
+      "branch_sets_equal": true,
+      "next_production_bcid": 20.0,
+      "boundary_ok": true,
+      "differing_branches": [],
+      "equal": true
+    }
+  },
+  "bcids": [
+    0,
+    19
+  ],
+  "PREFIX_RESULT": "PASS"
+}

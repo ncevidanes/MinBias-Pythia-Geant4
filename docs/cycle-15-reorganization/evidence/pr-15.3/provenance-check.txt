@@ -1,0 +1,9 @@
+== containment_provenance.sha256 do Ciclo 6.5, com scripts/ trocado pelo caminho novo
+docs/cycle-6.5-longitudinal-containment/analysis-spec.md: OK
+validation/cycle-06/scripts/analyze_longitudinal_containment.py: OK
+docs/cycle-6.4-statistical-validation/evidence/statistical_summary.csv: OK
+docs/cycle-6.4-statistical-validation/evidence/statistical_samplings.csv: OK
+docs/cycle-6.5-longitudinal-containment/evidence/containment_summary.csv: OK
+docs/cycle-6.5-longitudinal-containment/evidence/containment_validation.txt: OK
+== git: rename sem alteracao de conteudo
+R100	scripts/analyze_longitudinal_containment.py	validation/cycle-06/scripts/analyze_longitudinal_containment.py
