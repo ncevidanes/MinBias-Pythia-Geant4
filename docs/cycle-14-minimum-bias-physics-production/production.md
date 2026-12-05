@@ -94,7 +94,7 @@ variância/média é 0,984, a -0,63 sigma de 1.
 
 Para separar flutuação de viés, o sorteador (`DrawStablePoisson`) foi
 executado fora da simulação para os BCIDs 0 a 999 999, com o mesmo
-compilador e a mesma semente (`evidence/production/scripts/poisson_check.cc`):
+compilador e a mesma semente (`evidence/production/scripts/poisson_check.cc.txt`):
 
 - os 3000 primeiros valores coincidem um a um com os dos arquivos;
 - em 10⁶ BCIDs a média é 50,004 (pull 0,57) e a razão variância/média 0,998;

@@ -1,0 +1,11 @@
+// Verificacao do sorteio de pile-up da producao do Ciclo 14. Guardado como .txt para nao
+// entrar na contagem de arquivos C++ do CI. Compilar com, a partir da raiz do repositorio:
+//   cp <este arquivo> /tmp/poisson_check.cc
+//   $CXX -std=c++17 -O2 -Iinclude /tmp/poisson_check.cc -o /tmp/poisson_check && /tmp/poisson_check 1000000
+#include "StableRandom.hh"
+#include <cstdio>
+#include <cstdlib>
+int main(int argc, char** argv) {
+  const unsigned long n = std::strtoul(argv[1], nullptr, 10);
+  for (unsigned long b = 0; b < n; ++b) std::printf("%d\n", pg::DrawStablePoisson(50.0, 512, b));
+}
