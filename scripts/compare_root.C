@@ -8,9 +8,38 @@
 #include <cmath>
 #include <cstring>
 #include <iostream>
+#include <set>
+#include <sstream>
 #include <string>
 
+// Uso:
+//   root -l -b -q 'scripts/compare_root.C("a.root","b.root")'
+//   root -l -b -q 'scripts/compare_root.C("a.root","b.root","git_commit,git_describe")'
+//
+// O terceiro argumento, opcional, lista branches da árvore metadata que não
+// entram na comparação de valores. Cada nome listado precisa existir nos dois
+// arquivos. As árvores events, hits e generator são sempre comparadas por
+// inteiro. Sem o terceiro argumento, o comportamento é o anterior.
+
 namespace {
+
+std::set<std::string> ParseExcludedBranches(const char* text) {
+  std::set<std::string> names;
+  if (text == nullptr) {
+    return names;
+  }
+  std::stringstream stream(text);
+  std::string token;
+  while (std::getline(stream, token, ',')) {
+    const auto first = token.find_first_not_of(" \t");
+    if (first == std::string::npos) {
+      continue;
+    }
+    const auto last = token.find_last_not_of(" \t");
+    names.insert(token.substr(first, last - first + 1));
+  }
+  return names;
+}
 
 bool SameDoubleBits(const double left, const double right) {
   return std::memcmp(&left, &right, sizeof(double)) == 0;
@@ -27,7 +56,8 @@ TLeaf* FindOnlyLeaf(TBranch& branch) {
   return nullptr;
 }
 
-bool CompareTree(TTree& left, TTree& right, int& differences) {
+bool CompareTree(TTree& left, TTree& right, int& differences,
+                 const std::set<std::string>& excluded = {}) {
   const std::string treeName = left.GetName();
   if (left.GetEntries() != right.GetEntries()) {
     std::cerr << "[DIFF] " << treeName << ": número de entradas\n";
@@ -54,12 +84,25 @@ bool CompareTree(TTree& left, TTree& right, int& differences) {
     }
   }
 
+  for (const auto& name : excluded) {
+    if (!left.GetBranch(name.c_str()) || !right.GetBranch(name.c_str())) {
+      std::cerr << "[DIFF] " << treeName
+                << ": branch excluído não existe nos dois arquivos: " << name
+                << '\n';
+      ++differences;
+      return false;
+    }
+  }
+
   for (Long64_t entry = 0; entry < left.GetEntries(); ++entry) {
     left.GetEntry(entry);
     right.GetEntry(entry);
 
     for (int index = 0; index < leftBranches->GetEntries(); ++index) {
       auto* leftBranch = static_cast<TBranch*>(leftBranches->At(index));
+      if (excluded.count(leftBranch->GetName()) != 0) {
+        continue;
+      }
       auto* rightBranch = right.GetBranch(leftBranch->GetName());
       TLeaf* leftLeaf = FindOnlyLeaf(*leftBranch);
       TLeaf* rightLeaf = FindOnlyLeaf(*rightBranch);
@@ -115,7 +158,20 @@ bool CompareTree(TTree& left, TTree& right, int& differences) {
 
 }  // namespace
 
-void compare_root(const char* leftFilename, const char* rightFilename) {
+void compare_root(const char* leftFilename, const char* rightFilename,
+                  const char* excludedMetadataBranches = "") {
+  const std::set<std::string> excluded =
+      ParseExcludedBranches(excludedMetadataBranches);
+  if (!excluded.empty()) {
+    std::cout << "COMPARE_EXCLUDED_METADATA=";
+    bool first = true;
+    for (const auto& name : excluded) {
+      std::cout << (first ? "" : ",") << name;
+      first = false;
+    }
+    std::cout << '\n';
+  }
+
   TFile leftFile(leftFilename, "READ");
   TFile rightFile(rightFilename, "READ");
   int differences = 0;
@@ -134,7 +190,11 @@ void compare_root(const char* leftFilename, const char* rightFilename) {
       ++differences;
       continue;
     }
-    CompareTree(*leftTree, *rightTree, differences);
+    if (std::strcmp(name, "metadata") == 0) {
+      CompareTree(*leftTree, *rightTree, differences, excluded);
+    } else {
+      CompareTree(*leftTree, *rightTree, differences);
+    }
   }
 
   if (differences == 0) {

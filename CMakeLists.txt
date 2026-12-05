@@ -618,6 +618,26 @@ if(BUILD_TESTING)
     COMMAND "${Python3_EXECUTABLE}" -B
       "${PROJECT_SOURCE_DIR}/tests/test_performance_reproducibility_executor.py"
   )
+
+  execute_process(
+    COMMAND "${ROOT_CONFIG_EXECUTABLE}" --bindir
+    OUTPUT_VARIABLE PG_ROOT_BINDIR
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    COMMAND_ERROR_IS_FATAL ANY
+  )
+  find_program(
+    ROOT_EXECUTABLE
+    NAMES root
+    HINTS "${PG_ROOT_BINDIR}"
+    REQUIRED
+  )
+
+  add_test(
+    NAME compare_root_exclusions
+    COMMAND "${Python3_EXECUTABLE}" -B
+      "${PROJECT_SOURCE_DIR}/tests/test_compare_root_exclusions.py"
+      --root "${ROOT_EXECUTABLE}"
+  )
 endif()
 
 install(TARGETS pythia_geant RUNTIME DESTINATION bin)
