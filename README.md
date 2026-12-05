@@ -179,13 +179,13 @@ com 100 eventos por caso, uma thread e sementes fixas. Antes do transporte,
 valide a matriz:
 
 ```bash
-./scripts/run_single_particle_campaign.sh --dry-run
+./validation/cycle-06/scripts/run_single_particle_campaign.sh --dry-run
 ```
 
 Após fazer commit das alterações rastreadas, execute a campanha completa:
 
 ```bash
-./scripts/run_single_particle_campaign.sh
+./validation/cycle-06/scripts/run_single_particle_campaign.sh
 ```
 
 O executor analisa cada ROOT duas vezes, confere a identidade byte a byte dos
@@ -208,7 +208,7 @@ sampling e os primeiros samplings que acumulam 90%, 95% e 99% da energia
 depositada observada. Para reproduzir a análise sem refazer o transporte:
 
 ```bash
-python3 scripts/analyze_longitudinal_containment.py \
+python3 validation/cycle-06/scripts/analyze_longitudinal_containment.py \
   --summary docs/cycle-6.4-statistical-validation/evidence/statistical_summary.csv \
   --samplings docs/cycle-6.4-statistical-validation/evidence/statistical_samplings.csv \
   --output outputs/cycle6-stage65-repeat/containment_summary.csv \

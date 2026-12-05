@@ -272,6 +272,8 @@ echo "=== Line report ==="
   --gcov-executable "$(command -v gcov)" \
   --filter "$PROJECT_ROOT/src/" \
   --filter "$PROJECT_ROOT/app/" \
+  --filter "$PROJECT_ROOT/validation/cycle-06/src/" \
+  --filter "$PROJECT_ROOT/validation/cycle-06/app/" \
   --exclude "$PROJECT_ROOT/tests/" \
   --txt "$REPORT_DIR/lines.txt"
 
@@ -287,6 +289,8 @@ echo "=== Branch report ==="
   --gcov-executable "$(command -v gcov)" \
   --filter "$PROJECT_ROOT/src/" \
   --filter "$PROJECT_ROOT/app/" \
+  --filter "$PROJECT_ROOT/validation/cycle-06/src/" \
+  --filter "$PROJECT_ROOT/validation/cycle-06/app/" \
   --exclude "$PROJECT_ROOT/tests/" \
   --txt-metric branch \
   --txt "$REPORT_DIR/branches.txt"
@@ -377,28 +381,28 @@ LINEAGE_BRANCHES_TOTAL="$(
 ANALYZER_LINES_TOTAL="$(
   numeric_field \
     "$REPORT_DIR/lines.txt" \
-    app/analyze_single_particle.cc \
+    validation/cycle-06/app/analyze_single_particle.cc \
     2
 )"
 
 ANALYZER_LINES_EXEC="$(
   numeric_field \
     "$REPORT_DIR/lines.txt" \
-    app/analyze_single_particle.cc \
+    validation/cycle-06/app/analyze_single_particle.cc \
     3
 )"
 
 ANALYZER_BRANCHES_TOTAL="$(
   numeric_field \
     "$REPORT_DIR/branches.txt" \
-    app/analyze_single_particle.cc \
+    validation/cycle-06/app/analyze_single_particle.cc \
     2
 )"
 
 ANALYZER_BRANCHES_TAKEN="$(
   numeric_field \
     "$REPORT_DIR/branches.txt" \
-    app/analyze_single_particle.cc \
+    validation/cycle-06/app/analyze_single_particle.cc \
     3
 )"
 

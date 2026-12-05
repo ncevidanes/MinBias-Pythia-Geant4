@@ -16,9 +16,10 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-if str(SCRIPT_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPT_DIR))
+# root_schema_contract.py fica em scripts/, na raiz do repositório.
+CORE_SCRIPTS_DIR = Path(__file__).resolve().parents[3] / "scripts"
+if str(CORE_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(CORE_SCRIPTS_DIR))
 
 from root_schema_contract import SUPPORTED_ROOT_SCHEMA_VERSIONS
 

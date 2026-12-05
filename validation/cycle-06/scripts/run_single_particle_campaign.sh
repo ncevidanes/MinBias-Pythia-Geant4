@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-config_file="${project_dir}/config/single_particle.conf"
+project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+config_file="${project_dir}/validation/cycle-06/single_particle.conf"
 output_dir="${project_dir}/outputs/cycle6-stage63d"
 build_jobs="${BUILD_JOBS:-2}"
 dry_run=false
@@ -10,7 +10,7 @@ dry_run=false
 usage() {
   cat <<'EOF'
 Uso:
-  ./scripts/run_single_particle_campaign.sh [opções]
+  ./validation/cycle-06/scripts/run_single_particle_campaign.sh [opções]
 
 Opções:
   --dry-run             valida build, testes e as nove configurações;
