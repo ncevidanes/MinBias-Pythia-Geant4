@@ -14,9 +14,10 @@ por um fluxo em memória:
 PYTHIA 8 → primárias Geant4 → calorímetro de amostragem → ROOT
 ```
 
-O usuário executa um único comando. Internamente, cada classe continua tendo
-uma responsabilidade: configuração, geração, geometria, transporte, scoring e
-persistência.
+O simulador é operado pelo comando `minbias`, na raiz do repositório, com
+quatro subcomandos: `build`, `run`, `check` e `inspect`. Internamente, cada
+classe continua tendo uma responsabilidade: configuração, geração, geometria,
+transporte, scoring e persistência.
 
 ## O que a simulação representa
 
@@ -53,38 +54,84 @@ O código é compatível com o ambiente já observado no projeto:
 PYTHIA 8.312 e Geant4 11.3.2. As versões efetivamente carregadas são gravadas
 na TTree `metadata` e devem permanecer também no log de cada campanha.
 
-## Comando único
+## Comandos
 
-Ative o ambiente que contém PYTHIA e Geant4 e execute:
-
-```bash
-chmod +x run.sh
-./run.sh config/smoke.conf
-```
-
-O script valida a configuração, configura o CMake, compila somente o necessário
-e inicia a simulação. Para produção:
+Ative o ambiente que contém PYTHIA, Geant4 e ROOT. A partir da raiz do
+repositório:
 
 ```bash
-./run.sh config/production.conf
+./minbias build
+./minbias check
+./minbias run --events 100 --mu 10 --output outputs/teste_mu10.root
+./minbias inspect outputs/teste_mu10.root
 ```
 
-Sobrescritas úteis:
+`./minbias --help` e `./minbias SUBCOMANDO --help` listam as opções.
+
+### `minbias build`
+
+Reconfigura o CMake e compila em `build/`, sempre. Assim o commit gravado no
+binário (`build/generated/BuildInfo.hh`) é o do `HEAD` no momento da
+compilação. `--jobs N` controla o paralelismo da compilação; o padrão é 2,
+para reduzir o risco de falta de memória.
+
+### `minbias run`
+
+Executa `build/pythia_geant` sem compilar. Recusa-se a executar, com saída 2,
+se `build/` não existir ou se o commit do build for diferente do `HEAD`; nesse
+caso, rode `minbias build` antes.
+
+| Opção | Efeito |
+|---|---|
+| `--config ARQUIVO` | arquivo `.conf`; o padrão é `config/production.conf` |
+| `--events N` | número de bunch crossings |
+| `--mu MU` | média de interações; força `interaction_mode = poisson` |
+| `--seed N` | `seed_base` |
+| `--threads N` | threads do Geant4 |
+| `--output ARQUIVO` | arquivo ROOT de saída |
+| `--dry-run` | valida e imprime a configuração efetiva, sem simular |
+
+Sem opções, `minbias run` executa a produção nominal de
+`config/production.conf`: 3000 bunch crossings com μ = 50. Os demais
+parâmetros, entre eles lista de física, corte de produção, sigmas do feixe,
+`first_bcid` e transporte de neutrinos, mudam só pelo arquivo `.conf`.
+
+Caminhos dentro do `.conf` são resolvidos a partir da pasta do próprio
+`.conf`. Caminhos passados em `--config` e `--output` são resolvidos a partir
+do diretório corrente.
+
+### `minbias check`
+
+Confere as ferramentas no `PATH` e o commit do build, valida
+`config/production.conf` e `config/smoke.conf`, faz o dry-run da produção,
+executa o smoke duas vezes com a mesma semente e exige manifestos idênticos,
+`AUDIT_RESULT=PASS` nos dois arquivos e igualdade bit a bit entre eles.
+Termina com `CHECK_RESULT=PASS commit=<SHA>`. Os arquivos ficam em
+`outputs/minbias-check-<data>/`.
+
+`minbias check --full` acrescenta o CTest completo e
+`scripts/audit_release.sh`. A auditoria de release só roda com a árvore limpa
+e o `HEAD` igual a `origin/master`.
+
+### `minbias inspect`
 
 ```bash
-./run.sh config/production.conf \
-  --events 100 \
-  --mu 10 \
-  --threads 2 \
-  --output outputs/teste_mu10.root
+./minbias inspect outputs/teste_mu10.root
+./minbias inspect depois.root --against antes.root
 ```
 
-`BUILD_JOBS` controla apenas a compilação. O padrão é 2 para reduzir o risco de
-OOM:
+Executa `scripts/inspect_root.C` e `scripts/audit_root.C`. Com `--against`,
+compara os dois arquivos com `scripts/compare_root.C`: `events`, `hits` e
+`generator` precisam ser idênticos bit a bit, e `metadata` também, exceto
+`git_commit` e `git_describe`. Termina com `INSPECT_RESULT=PASS` ou `FAIL`.
 
-```bash
-BUILD_JOBS=1 ./run.sh config/smoke.conf
-```
+### Chamada direta e `run.sh`
+
+`build/pythia_geant --help` lista todas as opções do binário, inclusive
+`--physics-list`, `--production-cut-mm`, `--generator-mode` e
+`--particle-*`, que o `minbias` não expõe. Elas continuam no binário porque as
+campanhas históricas as usam. `run.sh` também continua no repositório, como
+motor dessas campanhas. Para uso novo, prefira `minbias`.
 
 ## Saída ROOT
 
@@ -147,91 +194,22 @@ Mapeamento de `sampling`:
 | 8 | TileExt2 |
 | 9 | TileExt3 |
 
-## Análise ROOT de partículas únicas
+## Validação
 
-O executável `single_particle_analyzer` analisa, sem modificar, um ROOT com
-`schema_version` 2, 3 ou 4 e `generator_mode = single_particle`. O schema 4 é
-o formato corrente; 2 e 3 possuem interpretação histórica explícita:
+O simulador foi validado em ciclos. Os scripts, testes e arquivos `.conf` de
+cada ciclo ficam em `validation/cycle-XX/`, e os relatórios e evidências em
+`docs/cycle-*`. A tabela de ciclos, com o commit de cada campanha e a pasta
+correspondente, está em [`validation/README.md`](validation/README.md). O
+protocolo de validação está em [`docs/VALIDATION.md`](docs/VALIDATION.md).
 
-```bash
-./build/single_particle_analyzer \
-  --input outputs/single_particle.root \
-  --summary-csv outputs/single_particle_summary.csv \
-  --sampling-csv outputs/single_particle_samplings.csv
-```
+O modo de partícula única (elétrons, fótons e píons em energia, eta e phi
+fixos) é um modo de validação: continua no binário e é acessível por
+`./minbias run --config validation/cycle-06/single_particle.conf`. O
+analisador `single_particle_analyzer` é compilado junto com o simulador; o uso
+está em `validation/README.md`.
 
-Em caso de sucesso, o programa imprime `ANALYSIS_RESULT=PASS`. O primeiro CSV
-contém uma linha de resumo da execução, com proveniência, parâmetros da
-partícula incidente, contagens, resposta, resolução e larguras ponderadas. O
-segundo contém exatamente dez linhas de dados, uma para cada sampling, inclusive
-quando o depósito é zero.
-
-O analisador rejeita esquema, modo, branches, tipos ou valores incompatíveis e
-confere a soma das energias dos samplings contra `events.total_edep_mev`. As
-métricas são operacionais para a campanha de partículas únicas; não convertem
-o índice de sampling em profundidade física e não caracterizam esta geometria
-simplificada como resposta oficial do ATLAS.
-
-### Campanha controlada de partículas únicas
-
-A Etapa 6.3D executa elétrons, fótons e píons positivos em 1, 10 e 100 GeV,
-com 100 eventos por caso, uma thread e sementes fixas. Antes do transporte,
-valide a matriz:
-
-```bash
-./validation/cycle-06/scripts/run_single_particle_campaign.sh --dry-run
-```
-
-Após fazer commit das alterações rastreadas, execute a campanha completa:
-
-```bash
-./validation/cycle-06/scripts/run_single_particle_campaign.sh
-```
-
-O executor analisa cada ROOT duas vezes, confere a identidade byte a byte dos
-CSVs, verifica que o ROOT não foi modificado e agrega os nove resumos. Os
-resultados são gravados em `outputs/cycle6-stage63d/`, que não é versionado.
-Consulte `docs/cycle-6.3-single-particle-campaign/campaign-spec.md` para a
-matriz, as sementes, os critérios de aceite e os limites de interpretação.
-
-### Validação estatística e contenção longitudinal
-
-O Ciclo 6.4 ampliou a matriz para cinco sementes independentes por ponto,
-totalizando 45 execuções e 9.000 eventos. A precisão estatística operacional
-foi aprovada nos nove pontos; o maior semicomprimento relativo do IC95 foi
-2,060799%, abaixo do limite predefinido de 3%. Os resultados e a proveniência
-estão em
-[`docs/cycle-6.4-statistical-validation/campaign-report.md`](docs/cycle-6.4-statistical-validation/campaign-report.md).
-
-O Ciclo 6.5 deriva dessas evidências as frações de energia por grupo de
-sampling e os primeiros samplings que acumulam 90%, 95% e 99% da energia
-depositada observada. Para reproduzir a análise sem refazer o transporte:
-
-```bash
-python3 validation/cycle-06/scripts/analyze_longitudinal_containment.py \
-  --summary docs/cycle-6.4-statistical-validation/evidence/statistical_summary.csv \
-  --samplings docs/cycle-6.4-statistical-validation/evidence/statistical_samplings.csv \
-  --output outputs/cycle6-stage65-repeat/containment_summary.csv \
-  --validation outputs/cycle6-stage65-repeat/containment_validation.txt
-```
-
-O resultado operacional foi aprovado nos nove pontos. Elétrons e fótons
-alcançam 99% até `EMB3`; píons positivos de 10 e 100 GeV alcançam 99% em
-`TileCal3`. O ponto de píon positivo a 100 GeV requer o estudo sistemático da
-cauda externa no ciclo seguinte. Consulte o
-[`relatório do Ciclo 6.5`](docs/cycle-6.5-longitudinal-containment/analysis-report.md)
-para resultados, hashes, critérios e limites científicos.
-
-O Ciclo 6.6 investigou esse marcador com píons positivos de 100 GeV, cinco
-sementes pareadas, eta 0.0, 0.4 e 0.8 e cortes de produção 0.1, 1.0 e 10.0 mm.
-As 45 execuções e 9.000 eventos mostram que a variação do corte não explica a
-cauda em TileCal3. Em eta 0.8, a redução de TileCal3 acompanha o aumento de
-TileExt, caracterizando migração entre regiões na transição da geometria
-simplificada, não crescimento da fração externa combinada. Sete pontos mantêm
-um marcador de revisão de precisão da energia média, com pior meia-largura
-relativa do IC95 de 4,275269%; ele é documentado e não invalida a comparação
-pareada das frações. Consulte o
-[`relatório do Ciclo 6.6`](docs/cycle-6.6-hadronic-tail-systematics/analysis-report.md).
+O contrato físico da produção vigente é o do Ciclo 14, em
+[`docs/cycle-14-minimum-bias-physics-production/`](docs/cycle-14-minimum-bias-physics-production/).
 
 ## Reprodutibilidade
 
@@ -264,17 +242,7 @@ Os contratos canônicos de build, CTest, warnings, testes negativos, `clang-form
 
 A organização dos workflows de integração contínua está documentada em `docs/continuous-integration.md`.
 
-## Inspeção rápida
-
-```bash
-root -l -b -q 'scripts/inspect_root.C("outputs/minbias_smoke.root")'
-```
-
-Para verificar automaticamente o esquema e as invariantes contábeis:
-
-```bash
-root -l -b -q 'scripts/audit_root.C("outputs/minbias_smoke.root")'
-```
+## Auditoria de release
 
 Antes de criar uma tag de release, faça o commit da candidata, mantenha a
 árvore rastreada limpa e execute a auditoria integrada:
@@ -295,6 +263,8 @@ Leia também:
 - `docs/continuous-integration.md`;
 - `docs/ARCHITECTURE.md`;
 - `docs/VALIDATION.md`;
+- `validation/README.md`;
+- `docs/plano-reorganizacao.md`;
 - `docs/PROVENANCE_AUDIT.md`;
 - `docs/LICENSE_AUDIT.md`;
 - `docs/CITATION_AUDIT.md`;
