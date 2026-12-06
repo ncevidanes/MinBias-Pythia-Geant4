@@ -1,0 +1,17 @@
+{
+  "a": "<evidencia>/A/c7.root",
+  "b": "<evidencia>/B/c7.root",
+  "differing_keys": [
+    "config"
+  ],
+  "values": {
+    "config": [
+      "\"<worktree>/config/poisson_mu2.conf\"",
+      "\"<worktree>/validation/cycle-07/poisson_mu2.conf\""
+    ]
+  },
+  "expected": [
+    "config"
+  ],
+  "NC_RESULT": "PASS"
+}

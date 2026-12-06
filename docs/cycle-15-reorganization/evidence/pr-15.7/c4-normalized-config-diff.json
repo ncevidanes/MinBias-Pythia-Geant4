@@ -1,0 +1,17 @@
+{
+  "a": "<evidencia>/A/c4.root",
+  "b": "<evidencia>/B/c4.root",
+  "differing_keys": [
+    "config"
+  ],
+  "values": {
+    "config": [
+      "\"<worktree>/config/single_particle.conf\"",
+      "\"<worktree>/validation/cycle-06/single_particle.conf\""
+    ]
+  },
+  "expected": [
+    "config"
+  ],
+  "NC_RESULT": "PASS"
+}

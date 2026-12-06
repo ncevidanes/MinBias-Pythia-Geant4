@@ -29,6 +29,7 @@ void PrintUsage(const char* executable) {
   std::cout
       << "Uso: " << executable << " --config ARQUIVO [opções]\n"
       << "  --events N\n"
+      << "  --first-bcid N\n"
       << "  --mu VALOR\n"
       << "  --threads N\n"
       << "  --seed N\n"
@@ -99,7 +100,8 @@ int main(int argc, char** argv) {
         return 0;
       } else if (argument == "--dry-run") {
         dryRun = true;
-      } else if (argument == "--events" || argument == "--mu" ||
+      } else if (argument == "--events" || argument == "--first-bcid" ||
+                 argument == "--mu" ||
                  argument == "--threads" || argument == "--seed" ||
                  argument == "--output" ||
                  argument == "--physics-list" ||
@@ -132,6 +134,9 @@ int main(int argc, char** argv) {
         ++index;
       } else if (argument == "--events") {
         configuration.events =
+            ParseStrictIntOption(RequireValue(index, argc, argv, argument), argument);
+      } else if (argument == "--first-bcid") {
+        configuration.firstBcid =
             ParseStrictIntOption(RequireValue(index, argc, argv, argument), argument);
       } else if (argument == "--mu") {
         configuration.meanInteractions =

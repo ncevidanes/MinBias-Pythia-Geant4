@@ -54,6 +54,16 @@ def positive_int(text: str) -> int:
     return value
 
 
+def non_negative_int(text: str) -> int:
+    try:
+        value = int(text, 10)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"inteiro inválido: {text}") from None
+    if value < 0:
+        raise argparse.ArgumentTypeError(f"não pode ser negativo: {text}")
+    return value
+
+
 def non_negative_finite_float(text: str) -> float:
     try:
         value = float(text)
@@ -91,6 +101,8 @@ def build_parser() -> argparse.ArgumentParser:
         "run", help="executa a simulação com o build existente")
     run.add_argument("--config", type=safe_path, default=DEFAULT_RUN_CONFIG,
                      help="arquivo .conf (padrão: config/production.conf)")
+    run.add_argument("--first-bcid", type=non_negative_int,
+                     help="BCID do primeiro bunch crossing (first_bcid)")
     run.add_argument("--mu", type=non_negative_finite_float,
                      help="média de interações; força interaction_mode = poisson")
     run.add_argument("--events", type=positive_int,
@@ -176,6 +188,8 @@ def run_arguments(args: argparse.Namespace) -> list[str]:
     arguments = ["--config", str(absolute_from_cwd(args.config))]
     if args.events is not None:
         arguments += ["--events", str(args.events)]
+    if args.first_bcid is not None:
+        arguments += ["--first-bcid", str(args.first_bcid)]
     if args.mu is not None:
         arguments += ["--mu", repr(args.mu)]
     if args.threads is not None:

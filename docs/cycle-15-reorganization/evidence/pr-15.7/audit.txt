@@ -1,0 +1,44 @@
+== A c1
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+== A c2
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+== A c4
+AUDIT_RESULT=PASS schema=4 events=10 hits=1456 generator=10
+== A c5
+AUDIT_RESULT=PASS schema=4 events=5 hits=1001548 generator=0
+== A c6
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+== A c7
+AUDIT_RESULT=PASS schema=4 events=5 hits=11273 generator=1929
+== B c1
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+== B c2
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+== B c3
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+== B c4
+AUDIT_RESULT=PASS schema=4 events=10 hits=1456 generator=10
+== B c5
+AUDIT_RESULT=PASS schema=4 events=5 hits=1001548 generator=0
+== B c6
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+== B c7
+AUDIT_RESULT=PASS schema=4 events=5 hits=11273 generator=1929
+== B f1
+AUDIT_RESULT=PASS schema=4 events=20 hits=4002167 generator=0
+== B f2
+AUDIT_RESULT=PASS schema=4 events=10 hits=1922813 generator=0
+== B f3
+AUDIT_RESULT=PASS schema=4 events=5 hits=1001548 generator=0
+== B c1-minbias
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+== B c2-minbias
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+== B c3-minbias
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+== B c4-minbias
+AUDIT_RESULT=PASS schema=4 events=10 hits=1456 generator=10
+== B c5-minbias
+AUDIT_RESULT=PASS schema=4 events=5 hits=1001548 generator=0
+== B f1-minbias
+AUDIT_RESULT=PASS schema=4 events=20 hits=4002167 generator=0
