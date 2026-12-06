@@ -57,8 +57,13 @@ Há duas formas de reproduzi-los:
   reorganização e tem todos os arquivos nos caminhos antigos.
 - No `master`: use os caminhos novos. Os scripts localizam a raiz do
   repositório a partir da própria pasta, e os executores de campanha chamam
-  `run.sh` ou `build/pythia_geant`, como antes. Os `.conf` dos Ciclos 7 e 8 apontam para
+  `run.sh` (Ciclos 6.3, 6.4 e 6.6) ou `build/pythia_geant` (Ciclos 7 a 9),
+  como antes. Os `.conf` dos Ciclos 7 e 8 apontam para
   `../../config/pythia_minbias.cmnd` e gravam em `../../outputs/`.
+
+`run.sh` é mantido como motor dessas campanhas: valida o `.conf`, compila a
+cada chamada e repassa ao binário todas as opções, inclusive `--particle-*`.
+O cabeçalho do script descreve o uso.
 
 Vários executores de campanha recusam rodar com a árvore rastreada suja,
 porque gravam o commit como proveniência.

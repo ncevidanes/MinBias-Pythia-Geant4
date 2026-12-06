@@ -1,4 +1,22 @@
 #!/usr/bin/env bash
+#
+# Motor legado das campanhas históricas. Para uso novo, prefira ./minbias
+# (README.md, seção "Comandos").
+#
+# Uso: ./run.sh [ARQUIVO.conf] [opções de build/pythia_geant]
+#
+# Valida o .conf com scripts/validate_project.py, reconfigura e compila em
+# build/ (BUILD_JOBS processos, padrão 2) e executa build/pythia_geant com
+# --config ARQUIVO.conf e as demais opções repassadas sem filtro, inclusive
+# --generator-mode e --particle-*. Sem argumento, usa config/smoke.conf.
+#
+# Continua no repositório, sem mudança de comportamento, porque os
+# executores das campanhas dos Ciclos 6.3, 6.4 e 6.6, em
+# validation/cycle-06/scripts/, chamam este script. scripts/audit_release.sh
+# confere a sintaxe dele com bash -n.
+#
+# Diferença em relação a minbias: compila a cada chamada, e minbias run não
+# compila e recusa executar se o build for de outro commit.
 set -euo pipefail
 
 project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
