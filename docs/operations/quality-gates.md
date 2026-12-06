@@ -307,8 +307,11 @@ COVERAGE_ENFORCE_BASELINE=1
 The canonical baseline identifier is:
 
 ```text
-cycle-13.6F2-R1A-R1
+cycle-15.7
 ```
+
+It derives from `cycle-13.6F2-R1A-R1`; only the global counts changed in
+PR 15.7.
 
 The baseline expects:
 
@@ -316,12 +319,12 @@ The baseline expects:
 CTest count: 38
 
 global lines:
-  total:    1931
-  executed: 932
+  total:    1935
+  executed: 937
 
 global branches:
-  total: 3822
-  taken: 1232
+  total: 3830
+  taken: 1243
 ```
 
 The coverage baseline also records selected component-level line and
@@ -498,8 +501,12 @@ No single layer should be interpreted as replacing all others.
 
 The numerical guards documented here correspond to the Cycle 13.7
 repository baseline, with the CTest count updated in Cycle 15 (36 to 38).
-The other values did not change in Cycle 15: the files moved to
-`validation/` remain tracked, compiled and tested.
+The files moved to `validation/` in Cycle 15 remain tracked, compiled and
+tested. PR 15.7 added `--first-bcid` to `app/main.cc`: 4 new lines and 8
+new branches, all executed by the new CLI tests, which also reach the
+BCID-range error in `Configuration::Validate` for the first time (1 line,
+3 branches). Global lines went from 932/1931 to 937/1935 and branches from
+1232/3822 to 1243/3830; the component counts did not change.
 
 Current structural expectations are:
 
@@ -510,8 +517,8 @@ lightweight C++ tests:             12
 lightweight Python tests:          15
 lightweight total tests:           27
 clang-tidy translation units:      19
-coverage global lines:       932/1931
-coverage global branches:   1232/3822
+coverage global lines:       937/1935
+coverage global branches:   1243/3830
 ```
 
 These values are intentionally explicit.
