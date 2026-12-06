@@ -66,12 +66,16 @@ as meaningful.
 The top-level `CMakeLists.txt` defines the canonical project test
 suite.
 
-At the baseline documented by Cycle 13.7, the expected registered
-CTest count is:
+The expected registered CTest count is:
 
 ```text
-36
+38
 ```
+
+The Cycle 13.7 baseline had 36 tests. Cycle 15 added
+`compare_root_exclusions` (PR 15.1) and `minbias_cli` (PR 15.2). Of the 38
+tests, 20 exercise historical validation code under `validation/`; the list
+is in `docs/VALIDATION.md`, section 2.
 
 The suite can be enumerated without execution using:
 
@@ -92,7 +96,7 @@ ctest \
 The quality contract requires:
 
 ```text
-configured tests: 36
+configured tests: 38
 failed tests: 0
 ```
 
@@ -205,7 +209,7 @@ ctest \
 ```
 
 The lightweight suite complements rather than replaces the full
-scientific build and its canonical 36-test CTest suite.
+scientific build and its canonical 38-test CTest suite.
 
 ## 7. clang-format gate
 
@@ -273,7 +277,7 @@ AddressSanitizer and UndefinedBehaviorSanitizer are permanent tracked quality ga
 
 The top-level CMake option `PYTHIA_ENABLE_SANITIZERS` is disabled by default and enables `-fsanitize=address,undefined`, `-fno-omit-frame-pointer` and `-fno-sanitize-recover=all` for supported GNU GCC and Clang builds.
 
-The permanent CI implementation is `.github/workflows/sanitizer-ci.yml`. It uses the controlled HEP environment and requires the canonical 36-test full-project CTest inventory.
+The permanent CI implementation is `.github/workflows/sanitizer-ci.yml`. It uses the controlled HEP environment and requires the canonical 38-test full-project CTest inventory.
 
 ASan and UBSan operate in fail-fast mode. LeakSanitizer reporting is disabled because the executable links against externally built HEP libraries whose process-lifetime allocations are outside this repository ownership boundary. Address-safety checks remain enabled.
 
@@ -309,7 +313,7 @@ cycle-13.6F2-R1A-R1
 The baseline expects:
 
 ```text
-CTest count: 36
+CTest count: 38
 
 global lines:
   total:    1931
@@ -493,12 +497,14 @@ No single layer should be interpreted as replacing all others.
 ## 16. Baseline evolution
 
 The numerical guards documented here correspond to the Cycle 13.7
-repository baseline.
+repository baseline, with the CTest count updated in Cycle 15 (36 to 38).
+The other values did not change in Cycle 15: the files moved to
+`validation/` remain tracked, compiled and tested.
 
 Current structural expectations are:
 
 ```text
-full CTest tests:                  36
+full CTest tests:                  38
 tracked C/C++ files:               54
 lightweight C++ tests:             12
 lightweight Python tests:          15

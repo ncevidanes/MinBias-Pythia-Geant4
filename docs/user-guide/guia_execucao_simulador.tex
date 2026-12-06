@@ -23,6 +23,7 @@
   urlcolor=blue!60!black
 }
 \setlist{nosep}
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}
 \setlength{\headheight}{14pt}
 \fancyhf{}
@@ -32,6 +33,15 @@
 
 \definecolor{codebg}{RGB}{247,247,247}
 \definecolor{codeframe}{RGB}{210,210,210}
+
+% listings não aceita UTF-8 multibyte; os acentos usados nos blocos de código
+% são mapeados aqui.
+\lstset{literate=
+  {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+  {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1
+  {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c c}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Ç}{{\c C}}1
+}
 
 \lstdefinestyle{shell}{
   basicstyle=\ttfamily\small,
@@ -96,13 +106,13 @@ execução corrente.
 Antes da execução, devem estar disponíveis no ambiente:
 
 \begin{itemize}
-  \item PYTHIA 8;
-  \item Geant4;
-  \item ROOT;
+  \item PYTHIA 8, com \texttt{pythia8-config} no \texttt{PATH};
+  \item Geant4, com \texttt{geant4-config} no \texttt{PATH};
+  \item ROOT, com \texttt{root} e \texttt{root-config} no \texttt{PATH};
   \item CMake;
   \item compilador C++ compatível;
   \item Python 3;
-  \item Git, para desenvolvimento e auditoria do repositório.
+  \item Git.
 \end{itemize}
 
 No ambiente de desenvolvimento de referência, normalmente utiliza-se:
@@ -114,35 +124,50 @@ conda activate ambiente_fisica
 Entre no diretório do projeto:
 
 \begin{lstlisting}[style=shell]
-cd /caminho/para/PythiaGeantOneStage_V06
+cd /caminho/para/MinBias-Pythia-Geant4
 \end{lstlisting}
 
-\section{Interface recomendada: \texttt{run.sh}}
+\section{Interface: \texttt{minbias}}
 
-Para uso cotidiano, a interface recomendada é o script \texttt{run.sh}.
+O simulador é operado pelo script \texttt{minbias}, na raiz do repositório,
+com quatro subcomandos:
 
-Ele:
+\begin{longtable}{>{\ttfamily}p{3.2cm} p{11.8cm}}
+\toprule
+\textnormal{Subcomando} & O que faz \\
+\midrule
+\endhead
+build & Reconfigura o CMake e compila em \texttt{build/}. \\
+run & Executa \texttt{build/pythia\_geant} com o build existente, sem compilar. \\
+check & Verifica ambiente, build e reprodutibilidade com o smoke. \\
+inspect & Resume, audita e compara arquivos ROOT. \\
+\bottomrule
+\end{longtable}
 
-\begin{enumerate}
-  \item verifica a disponibilidade do PYTHIA;
-  \item verifica o ambiente Geant4;
-  \item valida o projeto e o arquivo de configuração;
-  \item configura o CMake;
-  \item compila o executável em modo \texttt{Release};
-  \item executa \texttt{build/pythia\_geant};
-  \item repassa ao simulador as opções adicionais fornecidas na CLI.
-\end{enumerate}
-
-A forma geral é:
+A ajuda de cada um está em:
 
 \begin{lstlisting}[style=shell]
-./run.sh ARQUIVO.conf [opcoes]
+./minbias --help
+./minbias run --help
 \end{lstlisting}
 
-Exemplo:
+\subsection{Compilar: \texttt{minbias build}}
 
 \begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
+./minbias build
+./minbias build --jobs 1
+\end{lstlisting}
+
+O \texttt{build} sempre reconfigura e compila. Assim o commit gravado no
+binário, em \texttt{build/generated/BuildInfo.hh}, é o do \texttt{HEAD} no
+momento da compilação. \texttt{--jobs} controla o paralelismo da compilação;
+o padrão é 2, para reduzir o risco de falta de memória. Em caso de sucesso, o
+comando imprime \texttt{BUILD\_RESULT=PASS commit=<SHA>}.
+
+\subsection{Executar: \texttt{minbias run}}
+
+\begin{lstlisting}[style=shell]
+./minbias run \
     --events 100 \
     --mu 1 \
     --threads 2 \
@@ -150,34 +175,84 @@ Exemplo:
     --output outputs/meu_minbias.root
 \end{lstlisting}
 
-\section{Execução direta do binário}
+O \texttt{run} não compila. Recusa-se a executar, com código de saída 2, se
+\texttt{build/} não existir ou se o commit do build for diferente do
+\texttt{HEAD}. Depois de um \texttt{git pull}, de um \texttt{git checkout} ou
+de um commit, rode \texttt{minbias build} de novo.
 
-Quando o projeto já está compilado, o executável também pode ser chamado
-diretamente:
-
-\begin{lstlisting}[style=shell]
-./build/pythia_geant \
-    --config config/production.conf \
-    --events 100 \
-    --mu 1 \
-    --threads 2 \
-    --seed 9512 \
-    --output outputs/meu_minbias.root
-\end{lstlisting}
-
-A opção \texttt{--config} é obrigatória na chamada direta do executável.
-
-Para consultar a ajuda:
+\subsection{Verificar: \texttt{minbias check}}
 
 \begin{lstlisting}[style=shell]
-./build/pythia_geant --help
+./minbias check
 \end{lstlisting}
 
-ou
+Confere as ferramentas no \texttt{PATH} e o commit do build, valida
+\texttt{config/production.conf} e \texttt{config/smoke.conf}, faz o dry run da
+produção e executa o smoke duas vezes com a mesma semente. Exige manifestos
+idênticos, \texttt{AUDIT\_RESULT=PASS} nos dois arquivos e igualdade bit a bit
+entre eles. Termina com \texttt{CHECK\_RESULT=PASS commit=<SHA>}. Os arquivos
+ficam em \texttt{outputs/minbias-check-<data>/}.
+
+Com \texttt{--full}, acrescenta o CTest completo e
+\texttt{scripts/audit\_release.sh}. A auditoria de release só roda com a
+árvore limpa e o \texttt{HEAD} igual a \texttt{origin/master}.
+
+\subsection{Inspecionar: \texttt{minbias inspect}}
 
 \begin{lstlisting}[style=shell]
-./build/pythia_geant -h
+./minbias inspect outputs/meu_minbias.root
+./minbias inspect depois.root --against antes.root
 \end{lstlisting}
+
+Executa \texttt{scripts/inspect\_root.C} e \texttt{scripts/audit\_root.C}. Com
+\texttt{--against}, compara os dois arquivos com
+\texttt{scripts/compare\_root.C}: \texttt{events}, \texttt{hits} e
+\texttt{generator} precisam ser idênticos bit a bit, e \texttt{metadata}
+também, exceto \texttt{git\_commit} e \texttt{git\_describe}. Termina com
+\texttt{INSPECT\_RESULT=PASS} ou \texttt{FAIL}.
+
+\section{Opções de \texttt{minbias run}}
+
+\begin{longtable}{>{\ttfamily}p{3.6cm} p{8.5cm} p{3.0cm}}
+\toprule
+\textnormal{Opção} & Significado & Exemplo \\
+\midrule
+\endhead
+
+--config &
+Arquivo de configuração-base. Padrão: \texttt{config/production.conf}. &
+config/smoke.conf \\
+
+--events &
+Número de bunch crossings, um evento Geant4 cada. &
+1000 \\
+
+--mu &
+Média Poisson de interações por bunch crossing. Também força
+\texttt{interaction\_mode = poisson}. &
+50 \\
+
+--threads &
+Número de threads do Geant4. &
+2 \\
+
+--seed &
+\texttt{seed\_base} da execução. &
+9512 \\
+
+--output &
+Arquivo ROOT de saída. &
+outputs/run.root \\
+
+--dry-run &
+Valida e imprime a configuração efetiva sem executar o transporte. &
+\\
+
+\bottomrule
+\end{longtable}
+
+Os caminhos passados em \texttt{--config} e \texttt{--output} são resolvidos a
+partir do diretório corrente.
 
 \section{Regra de precedência}
 
@@ -203,7 +278,7 @@ mean_interactions = 50.0
 mas a execução for:
 
 \begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
+./minbias run \
     --events 200 \
     --mu 2 \
     --threads 2 \
@@ -223,82 +298,12 @@ mean_interactions = 2
 
 Os demais parâmetros permanecem com os valores definidos no arquivo-base.
 
-\section{Opções atualmente disponíveis na linha de comando}
-
-\begin{longtable}{>{\ttfamily}p{4.5cm} p{7.6cm} p{3.0cm}}
-\toprule
-\textnormal{Opção} & Significado & Exemplo \\
-\midrule
-\endhead
-
---config &
-Arquivo de configuração-base. Obrigatório no executável direto. &
-config/production.conf \\
-
---events &
-Número de bunch crossings/eventos Geant4. &
-1000 \\
-
---mu &
-Média Poisson de interações por bunch crossing. Também força
-\texttt{interaction\_mode = poisson}. &
-50 \\
-
---threads &
-Número de workers Geant4. &
-2 \\
-
---seed &
-Seed-base da execução. &
-9512 \\
-
---output &
-Arquivo ROOT de saída. &
-outputs/run.root \\
-
---physics-list &
-Lista de física Geant4. &
-FTFP\_BERT\_ATL \\
-
---production-cut-mm &
-Production cut padrão, em milímetros. &
-1.0 \\
-
---generator-mode &
-Modo do gerador: \texttt{pythia} ou \texttt{single\_particle}. &
-pythia \\
-
---particle-pdg &
-Código PDG no modo de partícula única. &
-11 \\
-
---particle-kinetic-energy-gev &
-Energia cinética, em GeV, no modo de partícula única. &
-50 \\
-
---particle-eta &
-Pseudorapidez da partícula única. &
-0.5 \\
-
---particle-phi &
-Ângulo azimutal da partícula única, em radianos. &
-0.0 \\
-
---dry-run &
-Valida e imprime a configuração sem executar o transporte. &
---- \\
-
---help, -h &
-Exibe a ajuda do programa. &
---- \\
-
-\bottomrule
-\end{longtable}
-
 \section{Configuração-base de produção}
 
-O arquivo \texttt{config/production.conf} é o perfil de produção de referência.
-Sua estrutura atual é equivalente a:
+O arquivo \texttt{config/production.conf} é o perfil de produção de
+referência, congelado pelo contrato físico do Ciclo 14
+(\texttt{docs/cycle-14-minimum-bias-physics-production/}). Sua estrutura atual
+é equivalente a:
 
 \begin{lstlisting}[style=config]
 generator_mode = pythia
@@ -331,6 +336,8 @@ print_every = 10
 output = ../outputs/minbias_mu50.root
 \end{lstlisting}
 
+Sem opções, \texttt{./minbias run} executa exatamente esse perfil.
+
 \subsection{Caminhos relativos}
 
 Os caminhos definidos dentro do arquivo \texttt{.conf} são resolvidos
@@ -344,22 +351,24 @@ output = ../outputs/minbias_mu50.root
 \end{lstlisting}
 
 pode ser usado mesmo quando o programa é chamado a partir de outro diretório,
-desde que a estrutura relativa ao arquivo de configuração seja preservada.
+desde que a estrutura relativa ao arquivo de configuração seja preservada. Um
+\texttt{.conf} em \texttt{validation/cycle-08/}, por exemplo, usa
+\texttt{../../config/pythia\_minbias.cmnd}.
 
-\section{Parâmetros que ainda dependem do arquivo \texttt{.conf}}
+\section{Parâmetros que dependem do arquivo \texttt{.conf}}
 
-Na interface atual, os parâmetros abaixo são reconhecidos pelo arquivo de
-configuração, mas ainda não possuem sobrescrita própria pela CLI:
+Os parâmetros abaixo são reconhecidos pelo arquivo de configuração, mas não
+têm opção em \texttt{minbias run}:
 
 \begin{itemize}
   \item \texttt{first\_bcid};
   \item \texttt{interaction\_mode};
   \item \texttt{fixed\_interactions};
   \item \texttt{pythia\_config};
-  \item \texttt{beam\_sigma\_x\_mm};
-  \item \texttt{beam\_sigma\_y\_mm};
-  \item \texttt{beam\_sigma\_z\_mm};
-  \item \texttt{beam\_sigma\_t\_ns};
+  \item \texttt{physics\_list};
+  \item \texttt{production\_cut\_mm};
+  \item \texttt{beam\_sigma\_x\_mm}, \texttt{beam\_sigma\_y\_mm},
+        \texttt{beam\_sigma\_z\_mm} e \texttt{beam\_sigma\_t\_ns};
   \item \texttt{max\_abs\_eta};
   \item \texttt{transport\_neutrinos};
   \item \texttt{generator\_audit};
@@ -367,14 +376,11 @@ configuração, mas ainda não possuem sobrescrita própria pela CLI:
   \item \texttt{print\_every}.
 \end{itemize}
 
-Portanto, opções como
-
-\begin{lstlisting}[style=shell]
---transport-neutrinos true
-\end{lstlisting}
-
-\textbf{não existem na interface atual}. Para ativar esse comportamento, deve-se
-usar um arquivo de configuração apropriado.
+Lista de física e corte de produção fazem parte do contrato físico. Para
+mudá-los, ou qualquer outro desses parâmetros, copie
+\texttt{config/production.conf} para um novo arquivo, altere a linha e passe o
+arquivo em \texttt{--config}. A diferença fica registrada em
+\texttt{normalized\_config} e no manifesto.
 
 \section{Minimum-bias com pile-up Poisson}
 
@@ -385,19 +391,11 @@ interaction_mode = poisson
 mean_interactions = 50.0
 \end{lstlisting}
 
-Na linha de comando, a forma recomendada é:
+Na linha de comando, \texttt{--mu} atualiza a média e força o modo de
+interação para \texttt{poisson}:
 
 \begin{lstlisting}[style=shell]
---mu 50
-\end{lstlisting}
-
-A opção \texttt{--mu} atualiza a média e força o modo de interação para
-\texttt{poisson}.
-
-Exemplo de produção:
-
-\begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
+./minbias run \
     --events 3000 \
     --mu 50 \
     --threads 2 \
@@ -415,17 +413,17 @@ interaction_mode = fixed
 fixed_interactions = 5
 \end{lstlisting}
 
-Na interface atual, não existe a opção
-\texttt{--fixed-interactions}; portanto, esse modo deve ser configurado pelo
-arquivo \texttt{.conf}.
+Não há opção \texttt{--fixed-interactions}. Note que \texttt{--mu} volta o
+modo para \texttt{poisson}; não o use junto com um \texttt{.conf} de número
+fixo.
 
 \section{Dry run: validação antes do transporte}
 
-Antes de uma produção longa, recomenda-se executar exatamente o comando desejado
-com \texttt{--dry-run}:
+Antes de uma produção longa, execute exatamente o comando desejado com
+\texttt{--dry-run}:
 
 \begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
+./minbias run \
     --events 10000 \
     --mu 50 \
     --threads 2 \
@@ -434,40 +432,16 @@ com \texttt{--dry-run}:
     --dry-run
 \end{lstlisting}
 
-O programa imprime a configuração efetiva e encerra antes do transporte Geant4.
-
-Depois de conferir os parâmetros, execute novamente sem
-\texttt{--dry-run}:
-
-\begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
-    --events 10000 \
-    --mu 50 \
-    --threads 2 \
-    --seed 9512 \
-    --output outputs/minbias_mu50_10k.root
-\end{lstlisting}
-
-Fluxo recomendado:
-
-\[
-\text{montar comando}
-\rightarrow
-\texttt{--dry-run}
-\rightarrow
-\text{conferir}
-\rightarrow
-\text{remover \texttt{--dry-run}}
-\rightarrow
-\text{produção}.
-\]
+O programa imprime a configuração efetiva e encerra antes do transporte
+Geant4. Depois de conferir os parâmetros, execute de novo sem
+\texttt{--dry-run}.
 
 \section{Exemplos minimum-bias}
 
 \subsection{Teste pequeno, \texorpdfstring{$\mu=1$}{mu=1}}
 
 \begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
+./minbias run \
     --events 100 \
     --mu 1 \
     --threads 2 \
@@ -478,7 +452,7 @@ Fluxo recomendado:
 \subsection{Campanha com \texorpdfstring{$\mu=10$}{mu=10}}
 
 \begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
+./minbias run \
     --events 1000 \
     --mu 10 \
     --threads 2 \
@@ -486,21 +460,20 @@ Fluxo recomendado:
     --output outputs/minbias_mu10.root
 \end{lstlisting}
 
-\subsection{Campanha com \texorpdfstring{$\mu=50$}{mu=50}}
+\subsection{Produção nominal, \texorpdfstring{$\mu=50$}{mu=50}}
 
 \begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
-    --events 3000 \
-    --mu 50 \
-    --threads 2 \
-    --seed 50050 \
-    --output outputs/minbias_mu50.root
+./minbias run --dry-run
+./minbias run
 \end{lstlisting}
+
+Grava \texttt{outputs/minbias\_mu50.root}, como definido em
+\texttt{config/production.conf}.
 
 \subsection{Campanha maior}
 
 \begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
+./minbias run \
     --events 10000 \
     --mu 50 \
     --threads 2 \
@@ -508,48 +481,48 @@ Fluxo recomendado:
     --output outputs/minbias_mu50_10k.root
 \end{lstlisting}
 
-\section{Lista de física Geant4}
+\section{Execução direta do binário}
 
-O perfil de referência usa:
-
-\begin{lstlisting}[style=config]
-physics_list = FTFP_BERT_ATL
-\end{lstlisting}
-
-Pode-se sobrescrever a lista de física:
+O executável pode ser chamado diretamente. Nesse caso, \texttt{--config} é
+obrigatória e não há verificação do commit do build:
 
 \begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
+./build/pythia_geant \
+    --config config/production.conf \
     --events 100 \
     --mu 1 \
-    --threads 2 \
-    --physics-list FTFP_BERT \
-    --output outputs/minbias_ftfp_bert.root
+    --output outputs/meu_minbias.root
 \end{lstlisting}
 
-Para comparações científicas, deve-se registrar explicitamente qual lista foi
-utilizada. O perfil \texttt{FTFP\_BERT\_ATL} deve permanecer como referência
-enquanto não houver um estudo específico justificando outra escolha.
+O binário aceita, além das opções de \texttt{minbias run},
+\texttt{--physics-list}, \texttt{--production-cut-mm},
+\texttt{--generator-mode}, \texttt{--particle-pdg},
+\texttt{--particle-kinetic-energy-gev}, \texttt{--particle-eta} e
+\texttt{--particle-phi}. Elas continuam no binário porque as campanhas
+históricas as usam. A lista completa está em:
+
+\begin{lstlisting}[style=shell]
+./build/pythia_geant --help
+\end{lstlisting}
+
+O script \texttt{run.sh}, que valida, compila e executa em uma só chamada,
+também continua no repositório, como motor das campanhas históricas. Para uso
+novo, prefira \texttt{minbias}.
 
 \section{Modo de partícula única}
 
-O mesmo executável suporta \texttt{single\_particle}.
-
-Exemplo para um elétron de 50 GeV:
+O mesmo executável suporta \texttt{generator\_mode = single\_particle}, usado
+na validação com partículas únicas dos Ciclos 6.3 a 6.6. A configuração
+daqueles ciclos fica na pasta de validação:
 
 \begin{lstlisting}[style=shell]
-./run.sh validation/cycle-06/single_particle.conf \
-    --generator-mode single_particle \
-    --events 100 \
-    --threads 2 \
-    --particle-pdg 11 \
-    --particle-kinetic-energy-gev 50 \
-    --particle-eta 0.5 \
-    --particle-phi 0.0 \
-    --output outputs/electron_50gev.root
+./minbias run \
+    --config validation/cycle-06/single_particle.conf \
+    --output outputs/single_particle.root
 \end{lstlisting}
 
-As validações atuais exigem, entre outros critérios:
+Para outra partícula, energia, eta ou phi, copie o arquivo e altere as linhas
+\texttt{single\_particle\_*}. As validações exigem, entre outros critérios:
 
 \begin{itemize}
   \item PDG diferente de zero;
@@ -558,8 +531,9 @@ As validações atuais exigem, entre outros critérios:
   \item \(\phi \in [-\pi,\pi]\).
 \end{itemize}
 
-O modo de partícula única é útil para testes de resposta e validação. O foco de
-produção deste projeto permanece sendo minimum-bias com PYTHIA.
+O modo de partícula única serve a testes de resposta e validação. O foco do
+projeto é minimum-bias com PYTHIA. Os ciclos de validação estão descritos em
+\texttt{validation/README.md}.
 
 \section{Arquivo ROOT e manifesto}
 
@@ -635,6 +609,13 @@ independentemente da partição, da ordem dos jobs, do reinício do
 
 Seeds-base distintas continuam gerando realizações físicas distintas.
 
+Para comparar duas execuções que deveriam ser cientificamente idênticas, use
+\texttt{minbias inspect B.root --against A.root}. Se elas diferirem no número
+de threads, a comparação falha na \texttt{metadata}, porque
+\texttt{threads} e \texttt{normalized\_config} registram esse número como
+proveniência operacional; nesse caso, compare \texttt{events}, \texttt{hits} e
+\texttt{generator} como no Ciclo 11.
+
 As evidências estão documentadas em:
 
 \begin{lstlisting}[style=shell]
@@ -646,10 +627,12 @@ docs/cycle-11-partition-stable-production/
 Para toda campanha destinada a análise científica:
 
 \begin{enumerate}
-  \item mantenha o repositório em um commit conhecido;
+  \item mantenha o repositório em um commit conhecido e compile com
+        \texttt{minbias build} nesse commit;
+  \item rode \texttt{minbias check} antes da produção;
   \item registre o SHA do commit;
   \item registre o arquivo \texttt{.conf};
-  \item registre todas as sobrescritas da CLI;
+  \item registre todas as opções passadas na linha de comando;
   \item use uma seed explícita;
   \item registre o número de threads como parâmetro operacional;
   \item use \texttt{--dry-run} antes da produção;
@@ -679,42 +662,41 @@ Isso não substitui o manifesto, mas reduz ambiguidades durante a análise.
 
 \section{Erros comuns}
 
-\subsection{PYTHIA não encontrado}
+\subsection{Ferramentas não encontradas}
 
-Se aparecer uma mensagem semelhante a:
+Se aparecer:
 
-\begin{lstlisting}[style=shell]
-pythia8-config nao foi encontrado no PATH
-\end{lstlisting}
+\begin{quote}
+\texttt{minbias: erro: ferramentas não encontradas no PATH: ...}
+\end{quote}
 
-ative o ambiente que contém o PYTHIA antes de executar o simulador.
+ative o ambiente que contém PYTHIA, Geant4 e ROOT.
 
-\subsection{Geant4 não encontrado}
+\subsection{Build ausente ou de outro commit}
 
-Confirme \texttt{Geant4\_DIR}, \texttt{CMAKE\_PREFIX\_PATH} ou a existência de
-\texttt{geant4-config} no ambiente.
+Se aparecer:
+
+\begin{quote}
+\texttt{minbias: erro: o build é de outro commit (build: ..., HEAD: ...)}
+\end{quote}
+
+ou a indicação de que \texttt{build/} não existe, execute
+\texttt{./minbias build}.
 
 \subsection{Arquivo de configuração inexistente}
 
-Confirme o caminho fornecido a \texttt{--config} ou ao primeiro argumento de
-\texttt{run.sh}.
+Confirme o caminho passado em \texttt{--config}. Ele é resolvido a partir do
+diretório corrente.
 
 \subsection{Opção desconhecida}
 
-Se o programa informar:
+Opções que não estão na lista de \texttt{minbias run} são rejeitadas, por
+exemplo \texttt{--physics-list} e \texttt{--transport-neutrinos}. Esses
+parâmetros mudam pelo arquivo \texttt{.conf}. Consulte:
 
 \begin{lstlisting}[style=shell]
-Opcao desconhecida
+./minbias run --help
 \end{lstlisting}
-
-consulte:
-
-\begin{lstlisting}[style=shell]
-./build/pythia_geant --help
-\end{lstlisting}
-
-e verifique se o parâmetro pretendido ainda é exclusivo do arquivo
-\texttt{.conf}.
 
 \subsection{Número de threads maior que o suportado}
 
@@ -726,50 +708,27 @@ Se o Geant4 não tiver sido compilado com multithreading, apenas
 Para uma nova produção minimum-bias:
 
 \begin{enumerate}
+  \item faça checkout do commit desejado e execute \texttt{./minbias build};
+  \item execute \texttt{./minbias check};
   \item escolha o arquivo-base, normalmente
         \texttt{config/production.conf};
-  \item escolha número de eventos;
-  \item escolha \(\mu\);
-  \item escolha número de threads;
-  \item escolha seed;
+  \item escolha número de eventos, \(\mu\), número de threads e seed;
   \item escolha um nome de saída descritivo;
-  \item execute o dry run;
-  \item confira a configuração impressa;
+  \item execute o dry run e confira a configuração impressa;
   \item execute a produção;
+  \item inspecione o resultado com \texttt{./minbias inspect};
   \item preserve ROOT, manifesto, commit e comando utilizado.
 \end{enumerate}
-
-Exemplo de dry run:
-
-\begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
-    --events 10000 \
-    --mu 50 \
-    --threads 2 \
-    --seed 9512 \
-    --output outputs/minbias_mu50_nev10000_t2_seed9512.root \
-    --dry-run
-\end{lstlisting}
-
-Exemplo de produção:
-
-\begin{lstlisting}[style=shell]
-./run.sh config/production.conf \
-    --events 10000 \
-    --mu 50 \
-    --threads 2 \
-    --seed 9512 \
-    --output outputs/minbias_mu50_nev10000_t2_seed9512.root
-\end{lstlisting}
 
 \section{Resumo rápido}
 
 \begin{lstlisting}[style=shell]
-# Ajuda
-./build/pythia_geant --help
+# Compilar e verificar
+./minbias build
+./minbias check
 
 # Dry run
-./run.sh config/production.conf \
+./minbias run \
     --events 100 \
     --mu 1 \
     --threads 2 \
@@ -777,33 +736,17 @@ Exemplo de produção:
     --output outputs/teste.root \
     --dry-run
 
-# Producao
-./run.sh config/production.conf \
+# Execucao
+./minbias run \
     --events 100 \
     --mu 1 \
     --threads 2 \
     --seed 9512 \
     --output outputs/teste.root
+
+# Inspecao
+./minbias inspect outputs/teste.root
 \end{lstlisting}
-
-\section{Escopo e evolução da interface}
-
-Este guia descreve a interface operacional do simulador e foi atualizado
-com a política de reprodutibilidade validada no Ciclo 11.
-
-Uma evolução planejada é ampliar as sobrescritas pela linha de comando para que
-parâmetros hoje exclusivos do arquivo \texttt{.conf} também possam ser
-controlados explicitamente pela CLI.
-
-Até que essa extensão esteja implementada e validada, este documento distingue
-deliberadamente entre:
-
-\begin{itemize}
-  \item opções que realmente existem na CLI;
-  \item parâmetros que devem permanecer no arquivo \texttt{.conf}.
-\end{itemize}
-
-Essa distinção evita comandos inválidos e torna as campanhas mais auditáveis.
 
 \section{Referência do projeto}
 

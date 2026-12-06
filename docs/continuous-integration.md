@@ -94,7 +94,7 @@ and delegates the canonical run to:
 scripts/run_coverage.sh
 ```
 
-The coverage baseline expects the complete 36-test top-level CTest
+The coverage baseline expects the complete 38-test top-level CTest
 inventory.
 
 ## Canonical quality contracts
@@ -113,7 +113,7 @@ manual recovery are documented separately in:
 docs/operations/failure-contracts.md
 ```
 
-AddressSanitizer and UndefinedBehaviorSanitizer are now enforced by the tracked `sanitizer-ci.yml` workflow. The workflow enables `PYTHIA_ENABLE_SANITIZERS=ON`, verifies the canonical 36-test inventory and runs the full CTest suite under fail-fast ASan and UBSan settings. Normal builds remain unsanitized by default.
+AddressSanitizer and UndefinedBehaviorSanitizer are now enforced by the tracked `sanitizer-ci.yml` workflow. The workflow enables `PYTHIA_ENABLE_SANITIZERS=ON`, verifies the canonical 38-test inventory and runs the full CTest suite under fail-fast ASan and UBSan settings. Normal builds remain unsanitized by default.
 
 ## Rationale
 
