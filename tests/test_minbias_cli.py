@@ -71,6 +71,14 @@ class ParsingTest(unittest.TestCase):
             "--dry-run",
         ])
 
+    def test_first_bcid_is_passed_after_events(self) -> None:
+        args = parse("run", "--first-bcid", "100", "--events", "20")
+        self.assertEqual(minbias.run_arguments(args)[2:], [
+            "--events", "20", "--first-bcid", "100"])
+        self.assertEqual(
+            minbias.run_arguments(parse("run", "--first-bcid", "0"))[2:],
+            ["--first-bcid", "0"])
+
     def test_relative_config_is_resolved_from_cwd(self) -> None:
         args = parse("run", "--config", "config/smoke.conf")
         self.assertEqual(minbias.run_arguments(args)[1],
@@ -83,8 +91,7 @@ class ParsingTest(unittest.TestCase):
                               ("--particle-pdg", "11"),
                               ("--particle-kinetic-energy-gev", "10"),
                               ("--particle-eta", "0"),
-                              ("--particle-phi", "0"),
-                              ("--first-bcid", "100")):
+                              ("--particle-phi", "0")):
             with self.subTest(option=option):
                 self.assertIn("unrecognized arguments",
                               parse_error("run", option, value))
@@ -96,6 +103,8 @@ class ParsingTest(unittest.TestCase):
             ("run", "--threads", "0"), ("run", "--seed", "0"),
             ("run", "--mu", "nan"), ("run", "--mu", "inf"),
             ("run", "--mu", "-1"), ("run", "--mu", "x"),
+            ("run", "--first-bcid", "-1"), ("run", "--first-bcid", "abc"),
+            ("run", "--first-bcid", "2.5"),
             ("build", "--jobs", "0"), ("check", "--jobs", "-1"),
         ]
         for case in cases:
@@ -104,6 +113,7 @@ class ParsingTest(unittest.TestCase):
 
     def test_missing_values(self) -> None:
         for case in (("run", "--events"), ("run", "--config"),
+                     ("run", "--first-bcid"),
                      ("build", "--jobs"), ("inspect",),
                      ("inspect", "a.root", "--against")):
             with self.subTest(case=case):
