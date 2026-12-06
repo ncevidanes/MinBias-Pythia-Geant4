@@ -1,0 +1,3 @@
+Erro: HEAD (9467133bd7d687b046860b8181b206f3a01b193a) diverge de origin/master (764088a272f8075acaa5b9b110138a12f18da6c7).
+Atualize ou publique a candidata antes da auditoria A4.
+exit=2
