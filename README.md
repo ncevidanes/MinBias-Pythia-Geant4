@@ -85,6 +85,7 @@ caso, rode `minbias build` antes.
 |---|---|
 | `--config ARQUIVO` | arquivo `.conf`; o padrão é `config/production.conf` |
 | `--events N` | número de bunch crossings |
+| `--first-bcid N` | BCID do primeiro bunch crossing; o padrão vem do `.conf` |
 | `--mu MU` | média de interações; força `interaction_mode = poisson` |
 | `--seed N` | `seed_base` |
 | `--threads N` | threads do Geant4 |
@@ -93,8 +94,14 @@ caso, rode `minbias build` antes.
 
 Sem opções, `minbias run` executa a produção nominal de
 `config/production.conf`: 3000 bunch crossings com μ = 50. Os demais
-parâmetros, entre eles lista de física, corte de produção, sigmas do feixe,
-`first_bcid` e transporte de neutrinos, mudam só pelo arquivo `.conf`.
+parâmetros, entre eles lista de física, corte de produção, sigmas do feixe e
+transporte de neutrinos, mudam só pelo arquivo `.conf`.
+
+As sementes de cada bunch crossing derivam de `seed_base` e do BCID, não da
+posição do BC na execução (seção "Reprodutibilidade"). Por isso uma produção
+pode ser dividida em blocos com `--first-bcid` e `--events`: o bloco
+`--first-bcid 100 --events 100` reproduz os BCIDs 100 a 199 de uma execução
+única com a mesma configuração.
 
 Caminhos dentro do `.conf` são resolvidos a partir da pasta do próprio
 `.conf`. Caminhos passados em `--config` e `--output` são resolvidos a partir
