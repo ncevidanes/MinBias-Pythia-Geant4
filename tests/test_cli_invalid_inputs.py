@@ -77,6 +77,26 @@ def main() -> int:
             "Valor inteiro inválido para --events",
         ),
         NegativeCase(
+            "missing_first_bcid_value",
+            ("--first-bcid",),
+            "Valor ausente para --first-bcid",
+        ),
+        NegativeCase(
+            "first_bcid_trailing_junk",
+            ("--first-bcid", "100abc", "--dry-run"),
+            "Valor inteiro inválido para --first-bcid",
+        ),
+        NegativeCase(
+            "first_bcid_negative",
+            ("--first-bcid", "-1", "--dry-run"),
+            "o intervalo de BCIDs deve caber",
+        ),
+        NegativeCase(
+            "first_bcid_range_overflow",
+            ("--first-bcid", "2147483647", "--events", "2", "--dry-run"),
+            "o intervalo de BCIDs deve caber",
+        ),
+        NegativeCase(
             "threads_trailing_junk",
             ("--threads", "1abc", "--dry-run"),
             "Valor inteiro inválido para --threads",
@@ -167,6 +187,14 @@ def main() -> int:
         PositiveCase(
             "events_explicit_plus",
             ("--events", "+1", "--dry-run"),
+        ),
+        PositiveCase(
+            "first_bcid_zero",
+            ("--first-bcid", "0", "--dry-run"),
+        ),
+        PositiveCase(
+            "first_bcid_last_representable",
+            ("--first-bcid", "2147483647", "--events", "1", "--dry-run"),
         ),
         PositiveCase(
             "mu_zero",

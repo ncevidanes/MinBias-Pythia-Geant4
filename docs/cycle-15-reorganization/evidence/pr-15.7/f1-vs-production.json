@@ -1,0 +1,44 @@
+{
+  "candidate": "<evidencia>/B/f1.root",
+  "production": [
+    "<producao>/block-00.root"
+  ],
+  "trees": {
+    "events": {
+      "entries_candidate": 20,
+      "entries_production": 20,
+      "production_segments": [
+        [
+          "<producao>/block-00.root",
+          20,
+          40
+        ]
+      ],
+      "production_contiguous": true,
+      "branch_sets_equal": true,
+      "differing_branches": [],
+      "equal": true
+    },
+    "hits": {
+      "entries_candidate": 4002167,
+      "entries_production": 4002167,
+      "production_segments": [
+        [
+          "<producao>/block-00.root",
+          3806641,
+          7808808
+        ]
+      ],
+      "production_contiguous": true,
+      "branch_sets_equal": true,
+      "differing_branches": [],
+      "equal": true
+    }
+  },
+  "bcids": [
+    20,
+    39
+  ],
+  "candidate_bcids_contiguous": true,
+  "result": "PASS"
+}

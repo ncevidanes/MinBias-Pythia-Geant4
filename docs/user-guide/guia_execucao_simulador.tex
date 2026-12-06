@@ -227,6 +227,11 @@ config/smoke.conf \\
 Número de bunch crossings, um evento Geant4 cada. &
 1000 \\
 
+--first-bcid &
+BCID do primeiro bunch crossing. Sem a opção, vale o \texttt{first\_bcid}
+do \texttt{.conf}. &
+100 \\
+
 --mu &
 Média Poisson de interações por bunch crossing. Também força
 \texttt{interaction\_mode = poisson}. &
@@ -361,7 +366,6 @@ Os parâmetros abaixo são reconhecidos pelo arquivo de configuração, mas não
 têm opção em \texttt{minbias run}:
 
 \begin{itemize}
-  \item \texttt{first\_bcid};
   \item \texttt{interaction\_mode};
   \item \texttt{fixed\_interactions};
   \item \texttt{pythia\_config};
@@ -608,6 +612,18 @@ independentemente da partição, da ordem dos jobs, do reinício do
 \texttt{eventId} local e da topologia 1T/2T cobertas pela validação.
 
 Seeds-base distintas continuam gerando realizações físicas distintas.
+
+Por isso uma produção longa pode ser dividida em blocos independentes, com
+\texttt{--first-bcid} e \texttt{--events}:
+
+\begin{lstlisting}[style=shell]
+./minbias run --first-bcid 0   --events 100 --output outputs/block-00.root
+./minbias run --first-bcid 100 --events 100 --output outputs/block-01.root
+\end{lstlisting}
+
+Os dois blocos juntos reproduzem os BCIDs 0 a 199 de uma execução única com a
+mesma configuração. Os blocos não podem se sobrepor nem deixar BCIDs de fora;
+isso fica a cargo de quem os define.
 
 Para comparar duas execuções que deveriam ser cientificamente idênticas, use
 \texttt{minbias inspect B.root --against A.root}. Se elas diferirem no número

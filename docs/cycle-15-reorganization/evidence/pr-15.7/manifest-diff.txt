@@ -1,0 +1,37 @@
+== A c1 contra B c1
+== A c2 contra B c2
+== A c5 contra B c5
+== A c4 contra B c4, sem a linha config = (item 3)
+== A c6 contra B c6, sem a linha config = (item 3)
+== A c7 contra B c7, sem a linha config = (item 3)
+== A c2 contra B c3
+--- <evidencia>/A/c2.root.manifest.txt	2026-12-06 10:48:20.177834483 -0300
++++ <evidencia>/B/c3.root.manifest.txt	2026-12-06 12:07:07.666907758 -0300
+@@ -2,7 +2,7 @@
+ generator_mode = pythia
+ events = 20
+ first_bcid = 0
+-threads = 1
++threads = 2
+ seed_base = 512
+ interaction_mode = poisson
+ mean_interactions = 50
+== B c1 direto contra via minbias
+== B c2 direto contra via minbias
+== B c3 direto contra via minbias
+== B c4 direto contra via minbias
+== B c5 direto contra via minbias
+== B f1 direto contra via minbias
+== B c5 contra B f3
+== B c2 contra B f1 (esperado: so first_bcid)
+--- <evidencia>/B/c2.root.manifest.txt	2026-12-06 11:14:57.233789403 -0300
++++ <evidencia>/B/f1.root.manifest.txt	2026-12-06 12:42:02.299831064 -0300
+@@ -1,7 +1,7 @@
+ config = "<worktree>/config/production.conf"
+ generator_mode = pythia
+ events = 20
+-first_bcid = 0
++first_bcid = 20
+ threads = 1
+ seed_base = 512
+ interaction_mode = poisson
