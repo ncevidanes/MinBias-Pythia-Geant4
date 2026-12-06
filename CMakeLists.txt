@@ -548,77 +548,77 @@ if(BUILD_TESTING)
   add_test(
     NAME integrated_minbias_preflight
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_integrated_minbias_preflight.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-07/tests/test_integrated_minbias_preflight.py"
   )
 
   add_test(
     NAME integrated_minbias_executor
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_integrated_minbias_executor.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-07/tests/test_integrated_minbias_executor.py"
   )
 
   add_test(
     NAME neutrino_transport_preflight
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_neutrino_transport_preflight.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-08/tests/test_neutrino_transport_preflight.py"
   )
 
   add_test(
     NAME neutrino_transport_executor
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_neutrino_transport_executor.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-08/tests/test_neutrino_transport_executor.py"
   )
 
   add_test(
     NAME neutrino_transport_stage83_preflight
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_neutrino_transport_stage83_preflight.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-08/tests/test_neutrino_transport_stage83_preflight.py"
   )
 
   add_test(
     NAME neutrino_transport_stage83_executor
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_neutrino_transport_stage83_executor.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-08/tests/test_neutrino_transport_stage83_executor.py"
   )
   add_test(
     NAME performance_reproducibility_preflight
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_performance_reproducibility_preflight.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-09/tests/test_performance_reproducibility_preflight.py"
   )
   add_test(
     NAME performance_reproducibility_analyzer
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_performance_reproducibility_analyzer.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-09/tests/test_performance_reproducibility_analyzer.py"
   )
 
   add_test(
     NAME partition_stability_analyzer
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_partition_stability_analyzer.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-11/tests/test_partition_stability_analyzer.py"
   )
 
   add_test(
     NAME partition_root_adapter
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_partition_root_adapter.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-11/tests/test_partition_root_adapter.py"
   )
 
   add_test(
     NAME cycle10_metadata_analyzer
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_cycle10_metadata_analyzer.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-10/tests/test_cycle10_metadata_analyzer.py"
   )
 
   add_test(
     NAME cycle11_schema4_analyzer
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_cycle11_schema4_analyzer.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-11/tests/test_cycle11_schema4_analyzer.py"
   )
 
   add_test(
     NAME performance_reproducibility_executor
     COMMAND "${Python3_EXECUTABLE}" -B
-      "${PROJECT_SOURCE_DIR}/tests/test_performance_reproducibility_executor.py"
+      "${PROJECT_SOURCE_DIR}/validation/cycle-09/tests/test_performance_reproducibility_executor.py"
   )
 
   execute_process(

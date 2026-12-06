@@ -1,0 +1,38 @@
+== A c1 contra B c1, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c2 contra B c2, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c5 contra B c5, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c4 contra B c4, git_commit,git_describe (controle: config_file deve diferir)
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+[DIFF] metadata.config_file: tipo ou dimensão
+COMPARE_RESULT=FAIL differences=1
+== A c4 contra B c4, git_commit,git_describe,config_file,normalized_config (item 3, mudanca de pasta)
+COMPARE_EXCLUDED_METADATA=config_file,git_commit,git_describe,normalized_config
+COMPARE_RESULT=PASS
+== A c6 contra B c6, git_commit,git_describe (controle: config_file deve diferir)
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+[DIFF] metadata.config_file: tipo ou dimensão
+COMPARE_RESULT=FAIL differences=1
+== A c6 contra B c6, git_commit,git_describe,config_file,normalized_config (item 3, mudanca de pasta)
+COMPARE_EXCLUDED_METADATA=config_file,git_commit,git_describe,normalized_config
+COMPARE_RESULT=PASS
+== A c7 contra B c7, git_commit,git_describe (controle: config_file deve diferir)
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+[DIFF] metadata.config_file: tipo ou dimensão
+COMPARE_RESULT=FAIL differences=1
+== A c7 contra B c7, git_commit,git_describe,config_file,normalized_config (item 3, mudanca de pasta)
+COMPARE_EXCLUDED_METADATA=config_file,git_commit,git_describe,normalized_config
+COMPARE_RESULT=PASS
+== B c1 direto contra B c1 via minbias, sem exclusao
+COMPARE_RESULT=PASS
+== B c2 direto contra B c2 via minbias, sem exclusao
+COMPARE_RESULT=PASS
+== B c4 direto contra B c4 via minbias, sem exclusao
+COMPARE_RESULT=PASS
+== B c5 direto contra B c5 via minbias, sem exclusao
+COMPARE_RESULT=PASS

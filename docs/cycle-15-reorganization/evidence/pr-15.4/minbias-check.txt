@@ -1,0 +1,2834 @@
++ <home>/miniforge3/envs/ambiente_fisica/bin/python3 <worktree>/scripts/validate_project.py <worktree>/config/production.conf
+Configuração válida: <worktree>/config/production.conf
+Modo do gerador: pythia
+Arquivo PYTHIA: <worktree>/config/pythia_minbias.cmnd
+[OK] configuração config/production.conf
++ <home>/miniforge3/envs/ambiente_fisica/bin/python3 <worktree>/scripts/validate_project.py <worktree>/config/smoke.conf
+Configuração válida: <worktree>/config/smoke.conf
+Modo do gerador: pythia
+Arquivo PYTHIA: <worktree>/config/pythia_minbias.cmnd
+[OK] configuração config/smoke.conf
++ <worktree>/build/pythia_geant --config <worktree>/config/production.conf --dry-run
+G4PhysListFactory::GetReferencePhysList <FTFP_BERT_ATL>  EMoption= 0
+<<< Geant4 Physics List simulation engine: FTFP_BERT_ATL
+
+*=====================================================================
+*                                                                     
+*   The Physics list FTFP_BERT_ATL is an experimental physics list !   
+*                                                                      
+*   Please  report your use case for, and your experience with this    
+*    physics list on the Geant4 User Forum dedicated to physics lists: 
+*  http://hypernews.slac.stanford.edu/HyperNews/geant4/get/phys-list.html
+*                                                                      
+*=====================================================================*
+
+
+config = "<worktree>/config/production.conf"
+generator_mode = pythia
+events = 3000
+first_bcid = 0
+threads = 1
+seed_base = 512
+interaction_mode = poisson
+mean_interactions = 50
+fixed_interactions = 1
+pythia_config = "<worktree>/config/pythia_minbias.cmnd"
+physics_list = FTFP_BERT_ATL
+production_cut_mm = 1
+beam_sigma_x_mm = 0
+beam_sigma_y_mm = 0
+beam_sigma_z_mm = 0
+beam_sigma_t_ns = 0
+max_abs_eta = 1.8
+transport_neutrinos = false
+generator_audit = false
+check_overlaps = false
+print_every = 10
+single_particle_pdg = 11
+single_particle_kinetic_energy_gev = 10
+single_particle_eta = 0
+single_particle_phi = 0
+output = "<worktree>/outputs/minbias_mu50.root"
+Dry run concluído; nenhuma simulação foi executada.
+[OK] dry-run de config/production.conf
++ <worktree>/build/pythia_geant --config <worktree>/config/smoke.conf --output <worktree>/outputs/minbias-check-20261205-221258/smoke.root
+G4PhysListFactory::GetReferencePhysList <FTFP_BERT_ATL>  EMoption= 0
+<<< Geant4 Physics List simulation engine: FTFP_BERT_ATL
+
+*=====================================================================
+*                                                                     
+*   The Physics list FTFP_BERT_ATL is an experimental physics list !   
+*                                                                      
+*   Please  report your use case for, and your experience with this    
+*    physics list on the Geant4 User Forum dedicated to physics lists: 
+*  http://hypernews.slac.stanford.edu/HyperNews/geant4/get/phys-list.html
+*                                                                      
+*=====================================================================*
+
+
+config = "<worktree>/config/smoke.conf"
+generator_mode = pythia
+events = 3
+first_bcid = 0
+threads = 1
+seed_base = 512
+interaction_mode = poisson
+mean_interactions = 1
+fixed_interactions = 1
+pythia_config = "<worktree>/config/pythia_minbias.cmnd"
+physics_list = FTFP_BERT_ATL
+production_cut_mm = 1
+beam_sigma_x_mm = 0
+beam_sigma_y_mm = 0
+beam_sigma_z_mm = 0
+beam_sigma_t_ns = 0
+max_abs_eta = 1.8
+transport_neutrinos = false
+generator_audit = true
+check_overlaps = true
+print_every = 1
+single_particle_pdg = 11
+single_particle_kinetic_energy_gev = 10
+single_particle_eta = 0
+single_particle_phi = 0
+output = "<worktree>/outputs/minbias-check-20261205-221258/smoke.root"
+
+**************************************************************
+ Geant4 version Name: geant4-11-03-patch-02 [MT]   (25-April-2025)
+  << in Multi-threaded mode >> 
+                       Copyright : Geant4 Collaboration
+                      References : NIM A 506 (2003), 250-303
+                                 : IEEE-TNS 53 (2006), 270-278
+                                 : NIM A 835 (2016), 186-225
+                             WWW : http://geant4.org/
+**************************************************************
+
+Checking overlaps for volume PSB_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume PSB_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L9_AbsorberPhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L9_ActivePhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L10_AbsorberPhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L10_ActivePhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L11_AbsorberPhysical:11 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L11_ActivePhysical:11 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L12_AbsorberPhysical:12 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L12_ActivePhysical:12 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L13_AbsorberPhysical:13 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L13_ActivePhysical:13 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L14_AbsorberPhysical:14 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L14_ActivePhysical:14 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L15_AbsorberPhysical:15 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L15_ActivePhysical:15 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L9_AbsorberPhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L9_ActivePhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L10_AbsorberPhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L10_ActivePhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L11_AbsorberPhysical:11 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L11_ActivePhysical:11 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L12_AbsorberPhysical:12 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L12_ActivePhysical:12 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L13_AbsorberPhysical:13 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L13_ActivePhysical:13 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L14_AbsorberPhysical:14 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L14_ActivePhysical:14 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L15_AbsorberPhysical:15 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L15_ActivePhysical:15 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L16_AbsorberPhysical:16 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L16_ActivePhysical:16 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L17_AbsorberPhysical:17 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L17_ActivePhysical:17 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L18_AbsorberPhysical:18 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L18_ActivePhysical:18 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L19_AbsorberPhysical:19 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L19_ActivePhysical:19 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L20_AbsorberPhysical:20 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L20_ActivePhysical:20 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L21_AbsorberPhysical:21 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L21_ActivePhysical:21 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L22_AbsorberPhysical:22 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L22_ActivePhysical:22 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L23_AbsorberPhysical:23 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L23_ActivePhysical:23 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L24_AbsorberPhysical:24 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L24_ActivePhysical:24 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L25_AbsorberPhysical:25 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L25_ActivePhysical:25 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L26_AbsorberPhysical:26 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L26_ActivePhysical:26 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L27_AbsorberPhysical:27 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L27_ActivePhysical:27 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L28_AbsorberPhysical:28 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L28_ActivePhysical:28 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L29_AbsorberPhysical:29 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L29_ActivePhysical:29 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L30_AbsorberPhysical:30 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L30_ActivePhysical:30 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L31_AbsorberPhysical:31 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L31_ActivePhysical:31 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L32_AbsorberPhysical:32 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L32_ActivePhysical:32 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L33_AbsorberPhysical:33 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L33_ActivePhysical:33 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L34_AbsorberPhysical:34 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L34_ActivePhysical:34 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L35_AbsorberPhysical:35 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L35_ActivePhysical:35 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L36_AbsorberPhysical:36 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L36_ActivePhysical:36 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L37_AbsorberPhysical:37 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L37_ActivePhysical:37 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L38_AbsorberPhysical:38 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L38_ActivePhysical:38 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L39_AbsorberPhysical:39 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L39_ActivePhysical:39 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L40_AbsorberPhysical:40 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L40_ActivePhysical:40 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L41_AbsorberPhysical:41 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L41_ActivePhysical:41 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L42_AbsorberPhysical:42 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L42_ActivePhysical:42 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L43_AbsorberPhysical:43 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L43_ActivePhysical:43 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L44_AbsorberPhysical:44 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L44_ActivePhysical:44 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L45_AbsorberPhysical:45 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L45_ActivePhysical:45 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L46_AbsorberPhysical:46 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L46_ActivePhysical:46 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L47_AbsorberPhysical:47 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L47_ActivePhysical:47 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L48_AbsorberPhysical:48 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L48_ActivePhysical:48 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L49_AbsorberPhysical:49 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L49_ActivePhysical:49 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L50_AbsorberPhysical:50 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L50_ActivePhysical:50 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L51_AbsorberPhysical:51 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L51_ActivePhysical:51 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L52_AbsorberPhysical:52 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L52_ActivePhysical:52 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L53_AbsorberPhysical:53 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L53_ActivePhysical:53 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L54_AbsorberPhysical:54 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L54_ActivePhysical:54 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L9_AbsorberPhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L9_ActivePhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L10_AbsorberPhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L10_ActivePhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L9_AbsorberPhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L9_ActivePhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L10_AbsorberPhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L10_ActivePhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L9_AbsorberPhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L9_ActivePhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L10_AbsorberPhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L10_ActivePhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+
+ hInelastic FTFP_BERT_ATL : threshold between BERT and FTFP is over the interval 
+ for pions :   9 to 12 GeV
+ for kaons :   9 to 12 GeV
+ for proton :  9 to 12 GeV
+ for neutron : 9 to 12 GeV
+
+### Adding tracking cuts for neutron  TimeCut(ns)= 10000  KinEnergyCut(MeV)= 0
+=======================================================================
+======                 Electromagnetic Physics Parameters      ========
+=======================================================================
+LPM effect enabled                                 1
+Enable creation and use of sampling tables         0
+Apply cuts on all EM processes                     0
+Use combined TransportationWithMsc                 Disabled
+Use general process                                1
+Enable linear polarisation for gamma               0
+Enable photoeffect sampling below K-shell          1
+Enable sampling of quantum entanglement            0
+X-section factor for integral approach             0.8
+Min kinetic energy for tables                      100 eV 
+Max kinetic energy for tables                      100 TeV
+Number of bins per decade of a table               7
+Verbose level                                      1
+Verbose level for worker thread                    0
+Bremsstrahlung energy threshold above which 
+  primary e+- is added to the list of secondary    100 TeV
+Bremsstrahlung energy threshold above which primary
+  muon/hadron is added to the list of secondary    100 TeV
+Positron annihilation at rest model                SimplePositronium
+Enable 3 gamma annihilation on fly                 0
+Lowest triplet kinetic energy                      1 MeV
+Enable sampling of gamma linear polarisation       0
+5D gamma conversion model type                     0
+5D gamma conversion model on isolated ion          0
+Use Ricardo-Gerardo pair production model          0
+Livermore data directory                           epics_2017
+=======================================================================
+======                 Ionisation Parameters                   ========
+=======================================================================
+Step function for e+-                              (0.2, 1 mm)
+Step function for muons/hadrons                    (0.2, 0.1 mm)
+Step function for light ions                       (0.2, 0.1 mm)
+Step function for general ions                     (0.2, 0.1 mm)
+Lowest e+e- kinetic energy                         1 keV
+Lowest muon/hadron kinetic energy                  1 keV
+Use ICRU90 data                                    0
+Fluctuations of dE/dx are enabled                  1
+Type of fluctuation model for leptons and hadrons  Urban
+Use built-in Birks satuaration                     0
+Build CSDA range enabled                           0
+Use cut as a final range enabled                   0
+Enable angular generator interface                 0
+Max kinetic energy for CSDA tables                 1 GeV
+Max kinetic energy for NIEL computation            0 eV 
+Linear loss limit                                  0.01
+Read data from file for e+e- pair production by mu 0
+=======================================================================
+======                 Multiple Scattering Parameters          ========
+=======================================================================
+Type of msc step limit algorithm for e+-           1
+Type of msc step limit algorithm for muons/hadrons 0
+Msc lateral displacement for e+- enabled           1
+Msc lateral displacement for muons and hadrons     0
+Urban msc model lateral displacement alg96         1
+Range factor for msc step limit for e+-            0.04
+Range factor for msc step limit for muons/hadrons  0.2
+Geometry factor for msc step limitation of e+-     2.5
+Safety factor for msc step limit for e+-           0.6
+Skin parameter for msc step limitation of e+-      1
+Lambda limit for msc step limit for e+-            1 mm
+Use Mott correction for e- scattering              0
+Factor used for dynamic computation of angular 
+  limit between single and multiple scattering     1
+Fixed angular limit between single 
+  and multiple scattering                          3.1416 rad
+Upper energy limit for e+- multiple scattering     100 MeV
+Type of electron single scattering model           0
+Type of nuclear form-factor                        1
+Screening factor                                   1
+=======================================================================
+
+phot:  for gamma SubType=12 BuildTable=0
+      LambdaPrime table from 200 keV to 100 TeV in 61 bins 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+ LivermorePhElectric : Emin=    0 eV  Emax=  100 TeV  SauterGavrila Fluo
+
+compt:  for gamma SubType=13 BuildTable=1
+      Lambda table from 100 eV  to 1 MeV, 7 bins/decade, spline: 1
+      LambdaPrime table from 1 MeV to 100 TeV in 56 bins 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+       Klein-Nishina : Emin=    0 eV  Emax=  100 TeV
+
+conv:  for gamma SubType=14 BuildTable=1
+      Lambda table from 1.022 MeV to 100 TeV, 18 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+     BetheHeitlerLPM : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+
+Rayl:  for gamma SubType=11 BuildTable=1
+      Lambda table from 100 eV  to 150 keV, 7 bins/decade, spline: 0
+      LambdaPrime table from 150 keV to 100 TeV in 62 bins 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   LivermoreRayleigh : Emin=    0 eV  Emax=  100 TeV  CullenGenerator
+
+msc:  for e-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+eIoni:  for e-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        MollerBhabha : Emin=    0 eV  Emax=  100 TeV
+
+eBrem:  for e-  XStype:4  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      LPM flag: 1 for E > 1 GeV,  VertexHighEnergyTh(GeV)= 100000
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+             eBremSB : Emin=    0 eV  Emax=    1 GeV  ModifiedTsai
+            eBremLPM : Emin=    1 GeV Emax=  100 TeV  ModifiedTsai
+
+CoulombScat:  for e- XStype:1 SubType=1 BuildTable=1
+      Lambda table from 100 MeV to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=  100 MeV Emax=  100 TeV
+
+msc:  for e+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+eIoni:  for e+  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        MollerBhabha : Emin=    0 eV  Emax=  100 TeV
+
+eBrem:  for e+  XStype:4  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      LPM flag: 1 for E > 1 GeV,  VertexHighEnergyTh(GeV)= 100000
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+             eBremSB : Emin=    0 eV  Emax=    1 GeV  ModifiedTsai
+            eBremLPM : Emin=    1 GeV Emax=  100 TeV  ModifiedTsai
+
+annihil:  for e+ XStype:2 SubType=5 AtRestModel:Simple BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            eplus2gg : Emin=    0 eV  Emax=  100 TeV
+
+CoulombScat:  for e+ XStype:1 SubType=1 BuildTable=1
+      Lambda table from 100 MeV to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=  100 MeV Emax=  100 TeV
+
+msc:  for proton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for proton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=    2 MeV
+          BetheBloch : Emin=    2 MeV Emax=  100 TeV
+
+hBrems:  for proton  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for proton  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 17x1001; from 7.50618 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
+      Lambda table from threshold  to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for GenericIon  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for GenericIon  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=    2 MeV
+          BetheBloch : Emin=    2 MeV Emax=  100 TeV
+
+msc:  for alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            BraggIon : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_proton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_proton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=    2 MeV
+          BetheBloch : Emin=    2 MeV Emax=  100 TeV
+
+hBrems:  for anti_proton  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for anti_proton  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 17x1001; from 7.50618 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
+      Lambda table from threshold  to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for kaon+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for kaon+  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=1.05231 MeV
+          BetheBloch : Emin=1.05231 MeV Emax=  100 TeV
+
+hBrems:  for kaon+  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for kaon+  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 18x1001; from 3.94942 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for kaon+ XStype:1 SubType=1 BuildTable=1
+      Lambda table from threshold  to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for kaon-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for kaon-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=1.05231 MeV
+          BetheBloch : Emin=1.05231 MeV Emax=  100 TeV
+
+hBrems:  for kaon-  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for kaon-  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 18x1001; from 3.94942 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for kaon- XStype:1 SubType=1 BuildTable=1
+      Used Lambda table of kaon+
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for mu+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+muIoni:  for mu+  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=  200 keV
+        MuBetheBloch : Emin=  200 keV Emax=  100 TeV
+
+muBrems:  for mu+  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+              MuBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+muPairProd:  for mu+  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 21x1001; from 0.85 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          muPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for mu+ XStype:1 SubType=1 BuildTable=1
+      Lambda table from threshold  to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for mu-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+muIoni:  for mu-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=  200 keV
+        MuBetheBloch : Emin=  200 keV Emax=  100 TeV
+
+muBrems:  for mu-  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+              MuBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+muPairProd:  for mu-  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 21x1001; from 0.85 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          muPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for mu- XStype:1 SubType=1 BuildTable=1
+      Used Lambda table of mu+
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for pi+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for pi+  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=297.505 keV
+          BetheBloch : Emin=297.505 keV Emax=  100 TeV
+
+hBrems:  for pi+  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for pi+  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 20x1001; from 1.11656 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for pi+ XStype:1 SubType=1 BuildTable=1
+      Lambda table from threshold  to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for pi-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for pi-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=297.505 keV
+          BetheBloch : Emin=297.505 keV Emax=  100 TeV
+
+hBrems:  for pi-  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for pi-  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 20x1001; from 1.11656 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
+      Used Lambda table of pi+
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+====================================================================
+                  HADRONIC PROCESSES SUMMARY (verbose level 1)
+-----------------------------------------------------------------------
+                           Hadronic Processes for neutron
+  Process: hadElastic
+        Model:             hElasticCHIPS: 0 eV  ---> 100 TeV
+     Cr_sctns:        G4NeutronElasticXS: 0 eV  ---> 100 TeV
+  Process: neutronInelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:      G4NeutronInelasticXS: 0 eV  ---> 100 TeV
+  Process: nCapture
+        Model:               nRadCapture: 0 eV  ---> 100 TeV
+     Cr_sctns:        G4NeutronCaptureXS: 0 eV  ---> 100 TeV
+  Process: nKiller
+-----------------------------------------------------------------------
+                           Hadronic Processes for B-
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: B-Inelastic
+        Model:                      FTFP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for D-
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: D-Inelastic
+        Model:                      FTFP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for GenericIon
+  Process: ionInelastic
+        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for He3
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+  Process: He3Inelastic
+        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for alpha
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+  Process: alphaInelastic
+        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_He3
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100.1 MeV/n
+        Model:              AntiAElastic: 100 MeV/n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_He3Inelastic
+        Model:                      FTFP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_alpha
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100.1 MeV/n
+        Model:              AntiAElastic: 100 MeV/n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_alphaInelastic
+        Model:                      FTFP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_deuteron
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100.1 MeV/n
+        Model:              AntiAElastic: 100 MeV/n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_deuteronInelastic
+        Model:                      FTFP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-------------------------------------------------------------------------
+                           Hadronic Processes for anti_hypertriton
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_lambda
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: anti_lambdaInelastic
+        Model:                      FTFP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_neutron
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100.1 MeV
+        Model:              AntiAElastic: 100 MeV ---> 100 TeV
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_neutronInelastic
+        Model:                      FTFP: 0 eV  ---> 100 TeV
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_proton
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100.1 MeV
+        Model:              AntiAElastic: 100 MeV ---> 100 TeV
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_protonInelastic
+        Model:                      FTFP: 0 eV  ---> 100 TeV
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_triton
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100.1 MeV/n
+        Model:              AntiAElastic: 100 MeV/n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_tritonInelastic
+        Model:                      FTFP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for deuteron
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+  Process: dInelastic
+        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for e+
+  Process: positronNuclear
+        Model:   G4ElectroVDNuclearModel: 0 eV  ---> 1 PeV
+     Cr_sctns:          ElectroNuclearXS: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for e-
+  Process: electronNuclear
+        Model:   G4ElectroVDNuclearModel: 0 eV  ---> 1 PeV
+     Cr_sctns:          ElectroNuclearXS: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for gamma
+  Process: photonNuclear
+        Model:               GammaNPreco: 0 eV  ---> 200 MeV
+        Model:            BertiniCascade: 199 MeV ---> 6 GeV
+        Model:           TheoFSGenerator: 3 GeV ---> 100 TeV
+     Cr_sctns:            GammaNuclearXS: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for kaon+
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: kaon+Inelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for kaon-
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: kaon-Inelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: hBertiniCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for lambda
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: lambdaInelastic
+        Model:                      FTFP: 3 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 6 GeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for mu+
+  Process: muonNuclear
+        Model:      G4MuonVDNuclearModel: 0 eV  ---> 1 PeV
+     Cr_sctns:     KokoulinMuonNuclearXS: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for mu-
+  Process: muonNuclear
+        Model:      G4MuonVDNuclearModel: 0 eV  ---> 1 PeV
+     Cr_sctns:     KokoulinMuonNuclearXS: 0 eV  ---> 100 TeV
+  Process: muMinusCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for pi+
+  Process: hadElastic
+        Model:           hElasticGlauber: 0 eV  ---> 100 TeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+  Process: pi+Inelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for pi-
+  Process: hadElastic
+        Model:           hElasticGlauber: 0 eV  ---> 100 TeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+  Process: pi-Inelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+  Process: hBertiniCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for proton
+  Process: hadElastic
+        Model:             hElasticCHIPS: 0 eV  ---> 100 TeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+  Process: protonInelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for sigma-
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: sigma-Inelastic
+        Model:                      FTFP: 3 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 6 GeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: hBertiniCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for triton
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+  Process: tInelastic
+        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+=======================================================================
+======       Geant4 Native Pre-compound Model Parameters       ========
+=======================================================================
+Type of pre-compound inverse x-section              1
+Pre-compound model active                           1
+Pre-compound excitation low energy                  100 keV
+Pre-compound excitation high energy                 30 MeV
+Angular generator for pre-compound model            1
+Use NeverGoBack option for pre-compound model       0
+Use SoftCutOff option for pre-compound model        0
+Use CEM transitions for pre-compound model          1
+Use GNASH transitions for pre-compound model        0
+Use HETC submodel for pre-compound model            0
+=======================================================================
+======       Nuclear De-excitation Module Parameters           ========
+=======================================================================
+Type of de-excitation inverse x-section             3
+Type of de-excitation factory                       Evaporation+GEM
+Number of de-excitation channels                    68
+Min excitation energy                               10 eV 
+Min energy per nucleon for multifragmentation       200 GeV
+Limit excitation energy for Fermi BreakUp           20 MeV
+Level density (1/MeV)                               0.075
+Use simple level density model                      1
+Use discrete excitation energy of the residual      0
+Time limit for long lived isomeres                  1 ns 
+Isomer production flag                              1
+Internal e- conversion flag                         1
+Store e- internal conversion data                   1
+Correlated gamma emission flag                      0
+Max 2J for sampling of angular correlations         10
+=======================================================================
+
+=========================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Initializing workers...
+=========================================================================
+
+
+ *------------------------------------------------------------------------------------* 
+ |                                                                                    | 
+ |  *------------------------------------------------------------------------------*  | 
+ |  |                                                                              |  | 
+ |  |                                                                              |  | 
+ |  |   PPP   Y   Y  TTTTT  H   H  III    A      Welcome to the Lund Monte Carlo!  |  | 
+ |  |   P  P   Y Y     T    H   H   I    A A     This is PYTHIA version 8.312      |  | 
+ |  |   PPP     Y      T    HHHHH   I   AAAAA    Last date of change: 23 May 2024  |  | 
+ |  |   P       Y      T    H   H   I   A   A                                      |  | 
+ |  |   P       Y      T    H   H  III  A   A    Now is 05 Dec 2026 at 22:12:59    |  | 
+ |  |                                                                              |  | 
+ |  |   Program documentation and an archive of historic versions is found on:     |  | 
+ |  |                                                                              |  | 
+ |  |                               https://pythia.org/                            |  | 
+ |  |                                                                              |  | 
+ |  |   PYTHIA is authored by a collaboration consisting of:                       |  | 
+ |  |                                                                              |  | 
+ |  |   Javira Altmann, Christian Bierlich, Naomi Cooke, Nishita Desai,            |  | 
+ |  |   Leif Gellersen, Ilkka Helenius, Philip Ilten, Leif Lonnblad,               |  | 
+ |  |   Stephen Mrenna, Christian Preuss, Torbjorn Sjostrand, Peter Skands,        |  | 
+ |  |   Marius Utheim, and Rob Verheyen.                                           |  | 
+ |  |                                                                              |  | 
+ |  |   The complete list of authors, including contact information and            |  | 
+ |  |   affiliations, can be found on https://pythia.org/.                         |  | 
+ |  |   Problems or bugs should be reported on email at authors@pythia.org.        |  | 
+ |  |                                                                              |  | 
+ |  |   The main program reference is C. Bierlich et al,                           |  | 
+ |  |   'A comprehensive guide to the physics and usage of Pythia 8.3',            |  | 
+ |  |   SciPost Phys. Codebases 8-r8.3 (2022) [arXiv:2203.11601 [hep-ph]]          |  | 
+ |  |                                                                              |  | 
+ |  |   PYTHIA is released under the GNU General Public Licence version 2 or later.|  | 
+ |  |   Please respect the MCnet Guidelines for Event Generator Authors and Users. |  | 
+ |  |                                                                              |  | 
+ |  |   Disclaimer: this program comes without any guarantees.                     |  | 
+ |  |   Beware of errors and use common sense when interpreting results.           |  | 
+ |  |                                                                              |  | 
+ |  |   Copyright (C) 2024 Torbjorn Sjostrand                                      |  | 
+ |  |                                                                              |  | 
+ |  |                                                                              |  | 
+ |  *------------------------------------------------------------------------------*  | 
+ |                                                                                    | 
+ *------------------------------------------------------------------------------------* 
+
+
+ *-------  PYTHIA Process Initialization  --------------------------*
+ |                                                                  |
+ | We collide p+ with p+ at a CM energy of 1.400e+04 GeV            |
+ |                                                                  |
+ |------------------------------------------------------------------|
+ |                                                    |             |
+ | Subprocess                                    Code |   Estimated |
+ |                                                    |    max (mb) |
+ |                                                    |             |
+ |------------------------------------------------------------------|
+ |                                                    |             |
+ | non-diffractive                                101 |   5.717e+01 |
+ | A B -> X B single diffractive                  103 |   6.442e+00 |
+ | A B -> A X single diffractive                  104 |   6.442e+00 |
+ | A B -> X X double diffractive                  105 |   8.881e+00 |
+ | A B -> A X B central diffractive               106 |   0.000e+00 |
+ |                                                                  |
+ *-------  End PYTHIA Process Initialization -----------------------*
+
+ *-------  PYTHIA Multiparton Interactions Initialization  ---------* 
+ |                                                                  | 
+ |                   sigmaNonDiffractive =    57.17 mb              | 
+ |                                                                  | 
+ |    pT0 =  2.65 gives sigmaInteraction =   326.49 mb: accepted    | 
+ |                                                                  | 
+ *-------  End PYTHIA Multiparton Interactions Initialization  -----* 
+
+ *-------  PYTHIA Multiparton Interactions Initialization  ---------* 
+ |                                                                  | 
+ |   diffraction XB for p+ on p+                                    | 
+ |                                                                  | 
+ |   diffractive mass = 1.00e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.56 gives sigmaInteraction =    25.22 mb: accepted    | 
+ |   diffractive mass = 1.62e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.62 gives sigmaInteraction =    24.10 mb: accepted    | 
+ |   diffractive mass = 2.63e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.69 gives sigmaInteraction =    22.19 mb: accepted    | 
+ |   diffractive mass = 4.26e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.76 gives sigmaInteraction =    19.92 mb: accepted    | 
+ |   diffractive mass = 6.90e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.84 gives sigmaInteraction =    18.17 mb: accepted    | 
+ |   diffractive mass = 1.12e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.94 gives sigmaInteraction =    16.87 mb: accepted    | 
+ |   diffractive mass = 1.81e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.04 gives sigmaInteraction =    16.54 mb: accepted    | 
+ |   diffractive mass = 2.94e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.15 gives sigmaInteraction =    17.19 mb: accepted    | 
+ |   diffractive mass = 4.76e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.28 gives sigmaInteraction =    18.67 mb: accepted    | 
+ |   diffractive mass = 7.72e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.42 gives sigmaInteraction =    21.62 mb: accepted    | 
+ |   diffractive mass = 1.25e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.57 gives sigmaInteraction =    25.50 mb: accepted    | 
+ |   diffractive mass = 2.03e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.75 gives sigmaInteraction =    30.60 mb: accepted    | 
+ |   diffractive mass = 3.29e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.94 gives sigmaInteraction =    37.26 mb: accepted    | 
+ |   diffractive mass = 5.33e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.15 gives sigmaInteraction =    44.80 mb: accepted    | 
+ |   diffractive mass = 8.64e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.39 gives sigmaInteraction =    53.22 mb: accepted    | 
+ |   diffractive mass = 1.40e+04 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.65 gives sigmaInteraction =    62.68 mb: accepted    | 
+ |                                                                  | 
+ *-------  End PYTHIA Multiparton Interactions Initialization  -----* 
+ PYTHIA Warning in MultipartonInteractions::init: maximum increased by factor 4.139
+
+ *-------  PYTHIA Multiparton Interactions Initialization  ---------* 
+ |                                                                  | 
+ |   diffraction AX for p+ on p+                                    | 
+ |                                                                  | 
+ |   diffractive mass = 1.00e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.56 gives sigmaInteraction =    25.21 mb: accepted    | 
+ |   diffractive mass = 1.62e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.62 gives sigmaInteraction =    24.31 mb: accepted    | 
+ |   diffractive mass = 2.63e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.69 gives sigmaInteraction =    22.12 mb: accepted    | 
+ |   diffractive mass = 4.26e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.76 gives sigmaInteraction =    20.04 mb: accepted    | 
+ |   diffractive mass = 6.90e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.84 gives sigmaInteraction =    18.16 mb: accepted    | 
+ |   diffractive mass = 1.12e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.94 gives sigmaInteraction =    16.90 mb: accepted    | 
+ |   diffractive mass = 1.81e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.04 gives sigmaInteraction =    16.55 mb: accepted    | 
+ |   diffractive mass = 2.94e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.15 gives sigmaInteraction =    17.13 mb: accepted    | 
+ |   diffractive mass = 4.76e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.28 gives sigmaInteraction =    18.83 mb: accepted    | 
+ |   diffractive mass = 7.72e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.42 gives sigmaInteraction =    21.63 mb: accepted    | 
+ |   diffractive mass = 1.25e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.57 gives sigmaInteraction =    25.72 mb: accepted    | 
+ |   diffractive mass = 2.03e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.75 gives sigmaInteraction =    30.49 mb: accepted    | 
+ |   diffractive mass = 3.29e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.94 gives sigmaInteraction =    36.84 mb: accepted    | 
+ |   diffractive mass = 5.33e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.15 gives sigmaInteraction =    44.83 mb: accepted    | 
+ |   diffractive mass = 8.64e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.39 gives sigmaInteraction =    53.08 mb: accepted    | 
+ |   diffractive mass = 1.40e+04 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.65 gives sigmaInteraction =    62.49 mb: accepted    | 
+ |                                                                  | 
+ *-------  End PYTHIA Multiparton Interactions Initialization  -----* 
+
+ *-------  PYTHIA Multiparton Interactions Initialization  ---------* 
+ |                                                                  | 
+ |   diffraction AXB for p+ on p+                                   | 
+ |                                                                  | 
+ |   diffractive mass = 1.00e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.56 gives sigmaInteraction =     5.88 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =     8.77 mb: rejected    | 
+ |    pT0 =  0.45 gives sigmaInteraction =    13.15 mb: accepted    | 
+ |   diffractive mass = 1.62e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.62 gives sigmaInteraction =     4.81 mb: rejected    | 
+ |    pT0 =  0.56 gives sigmaInteraction =     7.00 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =    10.20 mb: rejected    | 
+ |    pT0 =  0.45 gives sigmaInteraction =    15.15 mb: accepted    | 
+ |   diffractive mass = 2.63e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.69 gives sigmaInteraction =     3.82 mb: rejected    | 
+ |    pT0 =  0.62 gives sigmaInteraction =     5.46 mb: rejected    | 
+ |    pT0 =  0.56 gives sigmaInteraction =     7.88 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =    11.35 mb: accepted    | 
+ |   diffractive mass = 4.26e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     3.14 mb: rejected    | 
+ |    pT0 =  0.69 gives sigmaInteraction =     4.37 mb: rejected    | 
+ |    pT0 =  0.62 gives sigmaInteraction =     6.09 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =     8.56 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =    12.24 mb: accepted    | 
+ |   diffractive mass = 6.90e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     2.71 mb: rejected    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     3.60 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =     4.87 mb: rejected    | 
+ |    pT0 =  0.62 gives sigmaInteraction =     6.70 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =     9.28 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =    13.08 mb: accepted    | 
+ |   diffractive mass = 1.12e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.94 gives sigmaInteraction =     2.51 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     3.22 mb: rejected    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     4.22 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =     5.60 mb: rejected    | 
+ |    pT0 =  0.61 gives sigmaInteraction =     7.48 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =    10.05 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =    13.95 mb: accepted    | 
+ |   diffractive mass = 1.81e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.04 gives sigmaInteraction =     2.54 mb: rejected    | 
+ |    pT0 =  0.94 gives sigmaInteraction =     3.14 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     3.94 mb: rejected    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     4.96 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =     6.41 mb: rejected    | 
+ |    pT0 =  0.61 gives sigmaInteraction =     8.32 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =    11.12 mb: accepted    | 
+ |   diffractive mass = 2.94e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.15 gives sigmaInteraction =     2.75 mb: rejected    | 
+ |    pT0 =  1.04 gives sigmaInteraction =     3.32 mb: rejected    | 
+ |    pT0 =  0.93 gives sigmaInteraction =     4.00 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     4.90 mb: rejected    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     6.00 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =     7.51 mb: rejected    | 
+ |    pT0 =  0.61 gives sigmaInteraction =     9.51 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =    12.44 mb: accepted    | 
+ |   diffractive mass = 4.76e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.28 gives sigmaInteraction =     3.08 mb: rejected    | 
+ |    pT0 =  1.15 gives sigmaInteraction =     3.70 mb: rejected    | 
+ |    pT0 =  1.04 gives sigmaInteraction =     4.34 mb: rejected    | 
+ |    pT0 =  0.93 gives sigmaInteraction =     5.15 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     6.08 mb: rejected    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     7.29 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =     8.87 mb: rejected    | 
+ |    pT0 =  0.61 gives sigmaInteraction =    10.94 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =    13.75 mb: accepted    | 
+ |   diffractive mass = 7.72e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.42 gives sigmaInteraction =     3.57 mb: rejected    | 
+ |    pT0 =  1.28 gives sigmaInteraction =     4.21 mb: rejected    | 
+ |    pT0 =  1.15 gives sigmaInteraction =     4.86 mb: rejected    | 
+ |    pT0 =  1.03 gives sigmaInteraction =     5.67 mb: rejected    | 
+ |    pT0 =  0.93 gives sigmaInteraction =     6.57 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     7.69 mb: rejected    | 
+ |    pT0 =  0.75 gives sigmaInteraction =     9.02 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =    10.58 mb: rejected    | 
+ |    pT0 =  0.61 gives sigmaInteraction =    12.82 mb: accepted    | 
+ |   diffractive mass = 1.25e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.57 gives sigmaInteraction =     4.11 mb: rejected    | 
+ |    pT0 =  1.42 gives sigmaInteraction =     4.80 mb: rejected    | 
+ |    pT0 =  1.28 gives sigmaInteraction =     5.60 mb: rejected    | 
+ |    pT0 =  1.15 gives sigmaInteraction =     6.43 mb: rejected    | 
+ |    pT0 =  1.03 gives sigmaInteraction =     7.33 mb: rejected    | 
+ |    pT0 =  0.93 gives sigmaInteraction =     8.42 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     9.66 mb: rejected    | 
+ |    pT0 =  0.75 gives sigmaInteraction =    11.02 mb: accepted    | 
+ |   diffractive mass = 2.03e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.75 gives sigmaInteraction =     4.71 mb: rejected    | 
+ |    pT0 =  1.57 gives sigmaInteraction =     5.51 mb: rejected    | 
+ |    pT0 =  1.42 gives sigmaInteraction =     6.45 mb: rejected    | 
+ |    pT0 =  1.27 gives sigmaInteraction =     7.34 mb: rejected    | 
+ |    pT0 =  1.15 gives sigmaInteraction =     8.29 mb: rejected    | 
+ |    pT0 =  1.03 gives sigmaInteraction =     9.47 mb: rejected    | 
+ |    pT0 =  0.93 gives sigmaInteraction =    10.68 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =    12.08 mb: accepted    | 
+ |   diffractive mass = 3.29e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.94 gives sigmaInteraction =     5.41 mb: rejected    | 
+ |    pT0 =  1.74 gives sigmaInteraction =     6.26 mb: rejected    | 
+ |    pT0 =  1.57 gives sigmaInteraction =     7.33 mb: rejected    | 
+ |    pT0 =  1.41 gives sigmaInteraction =     8.35 mb: rejected    | 
+ |    pT0 =  1.27 gives sigmaInteraction =     9.48 mb: rejected    | 
+ |    pT0 =  1.14 gives sigmaInteraction =    10.69 mb: rejected    | 
+ |    pT0 =  1.03 gives sigmaInteraction =    12.07 mb: accepted    | 
+ |   diffractive mass = 5.33e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.15 gives sigmaInteraction =     6.05 mb: rejected    | 
+ |    pT0 =  1.94 gives sigmaInteraction =     7.09 mb: rejected    | 
+ |    pT0 =  1.74 gives sigmaInteraction =     8.29 mb: rejected    | 
+ |    pT0 =  1.57 gives sigmaInteraction =     9.41 mb: rejected    | 
+ |    pT0 =  1.41 gives sigmaInteraction =    10.67 mb: rejected    | 
+ |    pT0 =  1.27 gives sigmaInteraction =    12.09 mb: accepted    | 
+ |   diffractive mass = 8.64e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.39 gives sigmaInteraction =     6.71 mb: rejected    | 
+ |    pT0 =  2.15 gives sigmaInteraction =     7.94 mb: rejected    | 
+ |    pT0 =  1.93 gives sigmaInteraction =     9.24 mb: rejected    | 
+ |    pT0 =  1.74 gives sigmaInteraction =    10.60 mb: rejected    | 
+ |    pT0 =  1.57 gives sigmaInteraction =    11.92 mb: accepted    | 
+ |   diffractive mass = 1.40e+04 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.65 gives sigmaInteraction =     7.35 mb: rejected    | 
+ |    pT0 =  2.38 gives sigmaInteraction =     8.59 mb: rejected    | 
+ |    pT0 =  2.14 gives sigmaInteraction =    10.09 mb: rejected    | 
+ |    pT0 =  1.93 gives sigmaInteraction =    11.53 mb: accepted    | 
+ |                                                                  | 
+ *-------  End PYTHIA Multiparton Interactions Initialization  -----* 
+
+ *-------  PYTHIA Flag + Mode + Parm + Word + FVec + MVec + PVec + WVec Settings (changes only)  ------------------* 
+ |                                                                                                                 | 
+ | Name                                          |                      Now |      Default         Min         Max | 
+ |                                               |                          |                                      | 
+ | Init:showChangedParticleData                  |                      off |           on                         | 
+ | Next:numberShowEvent                          |                        0 |            1           0             | 
+ | Next:numberShowProcess                        |                        0 |            1           0             | 
+ | Random:seed                                   |                 48292683 |           -1               900000000 | 
+ | Random:setSeed                                |                       on |          off                         | 
+ | SoftQCD:inelastic                             |                       on |          off                         | 
+ |                                                                                                                 | 
+ *-------  End PYTHIA Flag + Mode + Parm + Word + FVec + MVec + PVec + WVec Settings  -----------------------------* 
+... set ntuple merging row mode : row-wise - done
+... create file : <worktree>/outputs/minbias-check-20261205-221258/.smoke.root.partial.root - done
+... open analysis file : <worktree>/outputs/minbias-check-20261205-221258/.smoke.root.partial.root - done
+... open main analysis file : <worktree>/outputs/minbias-check-20261205-221258/.smoke.root.partial.root - done
+
+========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 3 tasks with 1 events/task...
+========================================================================================
+
+G4WT0 >      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+... set ntuple merging row mode : row-wise - done
+
+ --------  PYTHIA Info Listing  ---------------------------------------- 
+ 
+ Beam A: id =   2212, pz =  7.000e+03, e =  7.000e+03, m =  9.383e-01.
+ Beam B: id =   2212, pz = -7.000e+03, e =  7.000e+03, m =  9.383e-01.
+
+ In 1: id =   21, x =  2.225e-05, pdf =  5.815e+01 at Q2 =  2.249e+01.
+ In 2: id =   21, x =  2.065e-02, pdf =  3.910e+00 at same Q2.
+
+ Process non-diffractive with code 101 is 2 -> 2.
+ Subprocess g g -> g g with code 111 is 2 -> 2.
+ It has sHat =  9.005e+01,    tHat = -4.372e+01,    uHat = -4.633e+01,
+       pTHat =  4.743e+00,   m3Hat =  0.000e+00,   m4Hat =  0.000e+00,
+    thetaHat =  1.542e+00,  phiHat =  4.460e+00.
+     alphaEM =  7.577e-03,  alphaS =  2.353e-01    at Q2 =  2.950e+01.
+
+ Impact parameter b =  1.351e+00 gives enhancement factor =  1.460e-01.
+ Max pT scale for MPI =  4.743e+00, ISR =  4.743e+00, FSR =  4.743e+00.
+ Number of MPI =     1, ISR =     2, FSRproc =    15, FSRreson =     0.
+
+ --------  End PYTHIA Info Listing  ------------------------------------
+G4WT0 > [BC 0] interações 1/1, primárias transportadas 13, células/subeventos 347
+G4WT0 > [BC 1] interações 4/4, primárias transportadas 466, células/subeventos 34548
+G4WT0 > [BC 2] interações 2/2, primárias transportadas 101, células/subeventos 6054
+... write file : <worktree>/outputs/minbias-check-20261205-221258/.smoke.root.partial.root - done
+... close file : <worktree>/outputs/minbias-check-20261205-221258/.smoke.root.partial.root - done
+Simulação concluída: "<worktree>/outputs/minbias-check-20261205-221258/smoke.root"
+[OK] smoke a
++ <worktree>/build/pythia_geant --config <worktree>/config/smoke.conf --output <worktree>/outputs/minbias-check-20261205-221258/smoke.root
+G4PhysListFactory::GetReferencePhysList <FTFP_BERT_ATL>  EMoption= 0
+<<< Geant4 Physics List simulation engine: FTFP_BERT_ATL
+
+*=====================================================================
+*                                                                     
+*   The Physics list FTFP_BERT_ATL is an experimental physics list !   
+*                                                                      
+*   Please  report your use case for, and your experience with this    
+*    physics list on the Geant4 User Forum dedicated to physics lists: 
+*  http://hypernews.slac.stanford.edu/HyperNews/geant4/get/phys-list.html
+*                                                                      
+*=====================================================================*
+
+
+config = "<worktree>/config/smoke.conf"
+generator_mode = pythia
+events = 3
+first_bcid = 0
+threads = 1
+seed_base = 512
+interaction_mode = poisson
+mean_interactions = 1
+fixed_interactions = 1
+pythia_config = "<worktree>/config/pythia_minbias.cmnd"
+physics_list = FTFP_BERT_ATL
+production_cut_mm = 1
+beam_sigma_x_mm = 0
+beam_sigma_y_mm = 0
+beam_sigma_z_mm = 0
+beam_sigma_t_ns = 0
+max_abs_eta = 1.8
+transport_neutrinos = false
+generator_audit = true
+check_overlaps = true
+print_every = 1
+single_particle_pdg = 11
+single_particle_kinetic_energy_gev = 10
+single_particle_eta = 0
+single_particle_phi = 0
+output = "<worktree>/outputs/minbias-check-20261205-221258/smoke.root"
+
+**************************************************************
+ Geant4 version Name: geant4-11-03-patch-02 [MT]   (25-April-2025)
+  << in Multi-threaded mode >> 
+                       Copyright : Geant4 Collaboration
+                      References : NIM A 506 (2003), 250-303
+                                 : IEEE-TNS 53 (2006), 270-278
+                                 : NIM A 835 (2016), 186-225
+                             WWW : http://geant4.org/
+**************************************************************
+
+Checking overlaps for volume PSB_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume PSB_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L9_AbsorberPhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L9_ActivePhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L10_AbsorberPhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L10_ActivePhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L11_AbsorberPhysical:11 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L11_ActivePhysical:11 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L12_AbsorberPhysical:12 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L12_ActivePhysical:12 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L13_AbsorberPhysical:13 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L13_ActivePhysical:13 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L14_AbsorberPhysical:14 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L14_ActivePhysical:14 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L15_AbsorberPhysical:15 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB1_L15_ActivePhysical:15 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L9_AbsorberPhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L9_ActivePhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L10_AbsorberPhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L10_ActivePhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L11_AbsorberPhysical:11 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L11_ActivePhysical:11 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L12_AbsorberPhysical:12 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L12_ActivePhysical:12 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L13_AbsorberPhysical:13 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L13_ActivePhysical:13 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L14_AbsorberPhysical:14 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L14_ActivePhysical:14 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L15_AbsorberPhysical:15 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L15_ActivePhysical:15 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L16_AbsorberPhysical:16 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L16_ActivePhysical:16 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L17_AbsorberPhysical:17 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L17_ActivePhysical:17 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L18_AbsorberPhysical:18 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L18_ActivePhysical:18 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L19_AbsorberPhysical:19 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L19_ActivePhysical:19 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L20_AbsorberPhysical:20 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L20_ActivePhysical:20 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L21_AbsorberPhysical:21 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L21_ActivePhysical:21 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L22_AbsorberPhysical:22 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L22_ActivePhysical:22 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L23_AbsorberPhysical:23 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L23_ActivePhysical:23 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L24_AbsorberPhysical:24 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L24_ActivePhysical:24 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L25_AbsorberPhysical:25 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L25_ActivePhysical:25 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L26_AbsorberPhysical:26 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L26_ActivePhysical:26 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L27_AbsorberPhysical:27 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L27_ActivePhysical:27 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L28_AbsorberPhysical:28 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L28_ActivePhysical:28 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L29_AbsorberPhysical:29 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L29_ActivePhysical:29 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L30_AbsorberPhysical:30 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L30_ActivePhysical:30 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L31_AbsorberPhysical:31 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L31_ActivePhysical:31 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L32_AbsorberPhysical:32 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L32_ActivePhysical:32 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L33_AbsorberPhysical:33 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L33_ActivePhysical:33 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L34_AbsorberPhysical:34 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L34_ActivePhysical:34 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L35_AbsorberPhysical:35 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L35_ActivePhysical:35 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L36_AbsorberPhysical:36 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L36_ActivePhysical:36 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L37_AbsorberPhysical:37 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L37_ActivePhysical:37 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L38_AbsorberPhysical:38 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L38_ActivePhysical:38 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L39_AbsorberPhysical:39 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L39_ActivePhysical:39 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L40_AbsorberPhysical:40 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L40_ActivePhysical:40 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L41_AbsorberPhysical:41 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L41_ActivePhysical:41 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L42_AbsorberPhysical:42 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L42_ActivePhysical:42 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L43_AbsorberPhysical:43 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L43_ActivePhysical:43 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L44_AbsorberPhysical:44 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L44_ActivePhysical:44 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L45_AbsorberPhysical:45 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L45_ActivePhysical:45 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L46_AbsorberPhysical:46 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L46_ActivePhysical:46 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L47_AbsorberPhysical:47 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L47_ActivePhysical:47 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L48_AbsorberPhysical:48 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L48_ActivePhysical:48 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L49_AbsorberPhysical:49 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L49_ActivePhysical:49 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L50_AbsorberPhysical:50 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L50_ActivePhysical:50 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L51_AbsorberPhysical:51 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L51_ActivePhysical:51 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L52_AbsorberPhysical:52 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L52_ActivePhysical:52 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L53_AbsorberPhysical:53 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L53_ActivePhysical:53 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L54_AbsorberPhysical:54 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB2_L54_ActivePhysical:54 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume EMB3_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal1_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L9_AbsorberPhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L9_ActivePhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L10_AbsorberPhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal2_L10_ActivePhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileCal3_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_B_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L9_AbsorberPhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L9_ActivePhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L10_AbsorberPhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_B_L10_ActivePhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_B_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt1_A_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L5_AbsorberPhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L5_ActivePhysical:5 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L6_AbsorberPhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L6_ActivePhysical:6 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L7_AbsorberPhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L7_ActivePhysical:7 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L8_AbsorberPhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L8_ActivePhysical:8 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L9_AbsorberPhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L9_ActivePhysical:9 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L10_AbsorberPhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt2_A_L10_ActivePhysical:10 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L0_AbsorberPhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L0_ActivePhysical:0 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L1_AbsorberPhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L1_ActivePhysical:1 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L2_AbsorberPhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L2_ActivePhysical:2 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L3_AbsorberPhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L3_ActivePhysical:3 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L4_AbsorberPhysical:4 (G4Tubs) ... OK! 
+Checking overlaps for volume TileExt3_A_L4_ActivePhysical:4 (G4Tubs) ... OK! 
+
+ hInelastic FTFP_BERT_ATL : threshold between BERT and FTFP is over the interval 
+ for pions :   9 to 12 GeV
+ for kaons :   9 to 12 GeV
+ for proton :  9 to 12 GeV
+ for neutron : 9 to 12 GeV
+
+### Adding tracking cuts for neutron  TimeCut(ns)= 10000  KinEnergyCut(MeV)= 0
+=======================================================================
+======                 Electromagnetic Physics Parameters      ========
+=======================================================================
+LPM effect enabled                                 1
+Enable creation and use of sampling tables         0
+Apply cuts on all EM processes                     0
+Use combined TransportationWithMsc                 Disabled
+Use general process                                1
+Enable linear polarisation for gamma               0
+Enable photoeffect sampling below K-shell          1
+Enable sampling of quantum entanglement            0
+X-section factor for integral approach             0.8
+Min kinetic energy for tables                      100 eV 
+Max kinetic energy for tables                      100 TeV
+Number of bins per decade of a table               7
+Verbose level                                      1
+Verbose level for worker thread                    0
+Bremsstrahlung energy threshold above which 
+  primary e+- is added to the list of secondary    100 TeV
+Bremsstrahlung energy threshold above which primary
+  muon/hadron is added to the list of secondary    100 TeV
+Positron annihilation at rest model                SimplePositronium
+Enable 3 gamma annihilation on fly                 0
+Lowest triplet kinetic energy                      1 MeV
+Enable sampling of gamma linear polarisation       0
+5D gamma conversion model type                     0
+5D gamma conversion model on isolated ion          0
+Use Ricardo-Gerardo pair production model          0
+Livermore data directory                           epics_2017
+=======================================================================
+======                 Ionisation Parameters                   ========
+=======================================================================
+Step function for e+-                              (0.2, 1 mm)
+Step function for muons/hadrons                    (0.2, 0.1 mm)
+Step function for light ions                       (0.2, 0.1 mm)
+Step function for general ions                     (0.2, 0.1 mm)
+Lowest e+e- kinetic energy                         1 keV
+Lowest muon/hadron kinetic energy                  1 keV
+Use ICRU90 data                                    0
+Fluctuations of dE/dx are enabled                  1
+Type of fluctuation model for leptons and hadrons  Urban
+Use built-in Birks satuaration                     0
+Build CSDA range enabled                           0
+Use cut as a final range enabled                   0
+Enable angular generator interface                 0
+Max kinetic energy for CSDA tables                 1 GeV
+Max kinetic energy for NIEL computation            0 eV 
+Linear loss limit                                  0.01
+Read data from file for e+e- pair production by mu 0
+=======================================================================
+======                 Multiple Scattering Parameters          ========
+=======================================================================
+Type of msc step limit algorithm for e+-           1
+Type of msc step limit algorithm for muons/hadrons 0
+Msc lateral displacement for e+- enabled           1
+Msc lateral displacement for muons and hadrons     0
+Urban msc model lateral displacement alg96         1
+Range factor for msc step limit for e+-            0.04
+Range factor for msc step limit for muons/hadrons  0.2
+Geometry factor for msc step limitation of e+-     2.5
+Safety factor for msc step limit for e+-           0.6
+Skin parameter for msc step limitation of e+-      1
+Lambda limit for msc step limit for e+-            1 mm
+Use Mott correction for e- scattering              0
+Factor used for dynamic computation of angular 
+  limit between single and multiple scattering     1
+Fixed angular limit between single 
+  and multiple scattering                          3.1416 rad
+Upper energy limit for e+- multiple scattering     100 MeV
+Type of electron single scattering model           0
+Type of nuclear form-factor                        1
+Screening factor                                   1
+=======================================================================
+
+phot:  for gamma SubType=12 BuildTable=0
+      LambdaPrime table from 200 keV to 100 TeV in 61 bins 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+ LivermorePhElectric : Emin=    0 eV  Emax=  100 TeV  SauterGavrila Fluo
+
+compt:  for gamma SubType=13 BuildTable=1
+      Lambda table from 100 eV  to 1 MeV, 7 bins/decade, spline: 1
+      LambdaPrime table from 1 MeV to 100 TeV in 56 bins 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+       Klein-Nishina : Emin=    0 eV  Emax=  100 TeV
+
+conv:  for gamma SubType=14 BuildTable=1
+      Lambda table from 1.022 MeV to 100 TeV, 18 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+     BetheHeitlerLPM : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+
+Rayl:  for gamma SubType=11 BuildTable=1
+      Lambda table from 100 eV  to 150 keV, 7 bins/decade, spline: 0
+      LambdaPrime table from 150 keV to 100 TeV in 62 bins 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   LivermoreRayleigh : Emin=    0 eV  Emax=  100 TeV  CullenGenerator
+
+msc:  for e-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+eIoni:  for e-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        MollerBhabha : Emin=    0 eV  Emax=  100 TeV
+
+eBrem:  for e-  XStype:4  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      LPM flag: 1 for E > 1 GeV,  VertexHighEnergyTh(GeV)= 100000
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+             eBremSB : Emin=    0 eV  Emax=    1 GeV  ModifiedTsai
+            eBremLPM : Emin=    1 GeV Emax=  100 TeV  ModifiedTsai
+
+CoulombScat:  for e- XStype:1 SubType=1 BuildTable=1
+      Lambda table from 100 MeV to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=  100 MeV Emax=  100 TeV
+
+msc:  for e+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+eIoni:  for e+  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        MollerBhabha : Emin=    0 eV  Emax=  100 TeV
+
+eBrem:  for e+  XStype:4  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      LPM flag: 1 for E > 1 GeV,  VertexHighEnergyTh(GeV)= 100000
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+             eBremSB : Emin=    0 eV  Emax=    1 GeV  ModifiedTsai
+            eBremLPM : Emin=    1 GeV Emax=  100 TeV  ModifiedTsai
+
+annihil:  for e+ XStype:2 SubType=5 AtRestModel:Simple BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            eplus2gg : Emin=    0 eV  Emax=  100 TeV
+
+CoulombScat:  for e+ XStype:1 SubType=1 BuildTable=1
+      Lambda table from 100 MeV to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=  100 MeV Emax=  100 TeV
+
+msc:  for proton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for proton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=    2 MeV
+          BetheBloch : Emin=    2 MeV Emax=  100 TeV
+
+hBrems:  for proton  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for proton  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 17x1001; from 7.50618 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
+      Lambda table from threshold  to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for GenericIon  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for GenericIon  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=    2 MeV
+          BetheBloch : Emin=    2 MeV Emax=  100 TeV
+
+msc:  for alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            BraggIon : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_proton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_proton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=    2 MeV
+          BetheBloch : Emin=    2 MeV Emax=  100 TeV
+
+hBrems:  for anti_proton  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for anti_proton  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 17x1001; from 7.50618 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
+      Lambda table from threshold  to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for kaon+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for kaon+  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=1.05231 MeV
+          BetheBloch : Emin=1.05231 MeV Emax=  100 TeV
+
+hBrems:  for kaon+  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for kaon+  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 18x1001; from 3.94942 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for kaon+ XStype:1 SubType=1 BuildTable=1
+      Lambda table from threshold  to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for kaon-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for kaon-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=1.05231 MeV
+          BetheBloch : Emin=1.05231 MeV Emax=  100 TeV
+
+hBrems:  for kaon-  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for kaon-  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 18x1001; from 3.94942 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for kaon- XStype:1 SubType=1 BuildTable=1
+      Used Lambda table of kaon+
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for mu+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+muIoni:  for mu+  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=  200 keV
+        MuBetheBloch : Emin=  200 keV Emax=  100 TeV
+
+muBrems:  for mu+  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+              MuBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+muPairProd:  for mu+  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 21x1001; from 0.85 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          muPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for mu+ XStype:1 SubType=1 BuildTable=1
+      Lambda table from threshold  to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for mu-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+muIoni:  for mu-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=  200 keV
+        MuBetheBloch : Emin=  200 keV Emax=  100 TeV
+
+muBrems:  for mu-  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+              MuBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+muPairProd:  for mu-  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 21x1001; from 0.85 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          muPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for mu- XStype:1 SubType=1 BuildTable=1
+      Used Lambda table of mu+
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for pi+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for pi+  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=297.505 keV
+          BetheBloch : Emin=297.505 keV Emax=  100 TeV
+
+hBrems:  for pi+  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for pi+  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 20x1001; from 1.11656 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for pi+ XStype:1 SubType=1 BuildTable=1
+      Lambda table from threshold  to 100 TeV, 7 bins/decade, spline: 0
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for pi-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=84 100 eV  - 100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for pi-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=297.505 keV
+          BetheBloch : Emin=297.505 keV Emax=  100 TeV
+
+hBrems:  for pi-  XStype:1  SubType=3
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+hPairProd:  for pi-  XStype:1  SubType=4
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      Sampling table 20x1001; from 1.11656 GeV to 100 TeV 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+           hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
+      Used Lambda table of pi+
+      ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+====================================================================
+                  HADRONIC PROCESSES SUMMARY (verbose level 1)
+-----------------------------------------------------------------------
+                           Hadronic Processes for neutron
+  Process: hadElastic
+        Model:             hElasticCHIPS: 0 eV  ---> 100 TeV
+     Cr_sctns:        G4NeutronElasticXS: 0 eV  ---> 100 TeV
+  Process: neutronInelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:      G4NeutronInelasticXS: 0 eV  ---> 100 TeV
+  Process: nCapture
+        Model:               nRadCapture: 0 eV  ---> 100 TeV
+     Cr_sctns:        G4NeutronCaptureXS: 0 eV  ---> 100 TeV
+  Process: nKiller
+-----------------------------------------------------------------------
+                           Hadronic Processes for B-
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: B-Inelastic
+        Model:                      FTFP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for D-
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: D-Inelastic
+        Model:                      FTFP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for GenericIon
+  Process: ionInelastic
+        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for He3
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+  Process: He3Inelastic
+        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for alpha
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+  Process: alphaInelastic
+        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_He3
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100.1 MeV/n
+        Model:              AntiAElastic: 100 MeV/n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_He3Inelastic
+        Model:                      FTFP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_alpha
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100.1 MeV/n
+        Model:              AntiAElastic: 100 MeV/n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_alphaInelastic
+        Model:                      FTFP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_deuteron
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100.1 MeV/n
+        Model:              AntiAElastic: 100 MeV/n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_deuteronInelastic
+        Model:                      FTFP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-------------------------------------------------------------------------
+                           Hadronic Processes for anti_hypertriton
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_lambda
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: anti_lambdaInelastic
+        Model:                      FTFP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_neutron
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100.1 MeV
+        Model:              AntiAElastic: 100 MeV ---> 100 TeV
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_neutronInelastic
+        Model:                      FTFP: 0 eV  ---> 100 TeV
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_proton
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100.1 MeV
+        Model:              AntiAElastic: 100 MeV ---> 100 TeV
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_protonInelastic
+        Model:                      FTFP: 0 eV  ---> 100 TeV
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for anti_triton
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100.1 MeV/n
+        Model:              AntiAElastic: 100 MeV/n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: anti_tritonInelastic
+        Model:                      FTFP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:              AntiAGlauber: 0 eV  ---> 25.6 PeV
+  Process: hFritiofCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for deuteron
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+  Process: dInelastic
+        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for e+
+  Process: positronNuclear
+        Model:   G4ElectroVDNuclearModel: 0 eV  ---> 1 PeV
+     Cr_sctns:          ElectroNuclearXS: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for e-
+  Process: electronNuclear
+        Model:   G4ElectroVDNuclearModel: 0 eV  ---> 1 PeV
+     Cr_sctns:          ElectroNuclearXS: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for gamma
+  Process: photonNuclear
+        Model:               GammaNPreco: 0 eV  ---> 200 MeV
+        Model:            BertiniCascade: 199 MeV ---> 6 GeV
+        Model:           TheoFSGenerator: 3 GeV ---> 100 TeV
+     Cr_sctns:            GammaNuclearXS: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for kaon+
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: kaon+Inelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for kaon-
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: kaon-Inelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: hBertiniCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for lambda
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: lambdaInelastic
+        Model:                      FTFP: 3 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 6 GeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for mu+
+  Process: muonNuclear
+        Model:      G4MuonVDNuclearModel: 0 eV  ---> 1 PeV
+     Cr_sctns:     KokoulinMuonNuclearXS: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for mu-
+  Process: muonNuclear
+        Model:      G4MuonVDNuclearModel: 0 eV  ---> 1 PeV
+     Cr_sctns:     KokoulinMuonNuclearXS: 0 eV  ---> 100 TeV
+  Process: muMinusCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for pi+
+  Process: hadElastic
+        Model:           hElasticGlauber: 0 eV  ---> 100 TeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+  Process: pi+Inelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for pi-
+  Process: hadElastic
+        Model:           hElasticGlauber: 0 eV  ---> 100 TeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+  Process: pi-Inelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+  Process: hBertiniCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for proton
+  Process: hadElastic
+        Model:             hElasticCHIPS: 0 eV  ---> 100 TeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+  Process: protonInelastic
+        Model:                      FTFP: 9 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 12 GeV
+     Cr_sctns:  BarashenkovGlauberGribov: 0 eV  ---> 100 TeV
+-----------------------------------------------------------------------
+                           Hadronic Processes for sigma-
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV  ---> 100 TeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: sigma-Inelastic
+        Model:                      FTFP: 3 GeV ---> 100 TeV
+        Model:            BertiniCascade: 0 eV  ---> 6 GeV
+     Cr_sctns:            Glauber-Gribov: 0 eV  ---> 100 TeV
+  Process: hBertiniCaptureAtRest
+-----------------------------------------------------------------------
+                           Hadronic Processes for triton
+  Process: hadElastic
+        Model:              hElasticLHEP: 0 eV /n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+  Process: tInelastic
+        Model:  Binary Light Ion Cascade: 0 eV /n ---> 6 GeV/n
+        Model:                      FTFP: 3 GeV/n ---> 100 TeV/n
+     Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+=======================================================================
+======       Geant4 Native Pre-compound Model Parameters       ========
+=======================================================================
+Type of pre-compound inverse x-section              1
+Pre-compound model active                           1
+Pre-compound excitation low energy                  100 keV
+Pre-compound excitation high energy                 30 MeV
+Angular generator for pre-compound model            1
+Use NeverGoBack option for pre-compound model       0
+Use SoftCutOff option for pre-compound model        0
+Use CEM transitions for pre-compound model          1
+Use GNASH transitions for pre-compound model        0
+Use HETC submodel for pre-compound model            0
+=======================================================================
+======       Nuclear De-excitation Module Parameters           ========
+=======================================================================
+Type of de-excitation inverse x-section             3
+Type of de-excitation factory                       Evaporation+GEM
+Number of de-excitation channels                    68
+Min excitation energy                               10 eV 
+Min energy per nucleon for multifragmentation       200 GeV
+Limit excitation energy for Fermi BreakUp           20 MeV
+Level density (1/MeV)                               0.075
+Use simple level density model                      1
+Use discrete excitation energy of the residual      0
+Time limit for long lived isomeres                  1 ns 
+Isomer production flag                              1
+Internal e- conversion flag                         1
+Store e- internal conversion data                   1
+Correlated gamma emission flag                      0
+Max 2J for sampling of angular correlations         10
+=======================================================================
+
+=========================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Initializing workers...
+=========================================================================
+
+
+ *------------------------------------------------------------------------------------* 
+ |                                                                                    | 
+ |  *------------------------------------------------------------------------------*  | 
+ |  |                                                                              |  | 
+ |  |                                                                              |  | 
+ |  |   PPP   Y   Y  TTTTT  H   H  III    A      Welcome to the Lund Monte Carlo!  |  | 
+ |  |   P  P   Y Y     T    H   H   I    A A     This is PYTHIA version 8.312      |  | 
+ |  |   PPP     Y      T    HHHHH   I   AAAAA    Last date of change: 23 May 2024  |  | 
+ |  |   P       Y      T    H   H   I   A   A                                      |  | 
+ |  |   P       Y      T    H   H  III  A   A    Now is 05 Dec 2026 at 22:13:38    |  | 
+ |  |                                                                              |  | 
+ |  |   Program documentation and an archive of historic versions is found on:     |  | 
+ |  |                                                                              |  | 
+ |  |                               https://pythia.org/                            |  | 
+ |  |                                                                              |  | 
+ |  |   PYTHIA is authored by a collaboration consisting of:                       |  | 
+ |  |                                                                              |  | 
+ |  |   Javira Altmann, Christian Bierlich, Naomi Cooke, Nishita Desai,            |  | 
+ |  |   Leif Gellersen, Ilkka Helenius, Philip Ilten, Leif Lonnblad,               |  | 
+ |  |   Stephen Mrenna, Christian Preuss, Torbjorn Sjostrand, Peter Skands,        |  | 
+ |  |   Marius Utheim, and Rob Verheyen.                                           |  | 
+ |  |                                                                              |  | 
+ |  |   The complete list of authors, including contact information and            |  | 
+ |  |   affiliations, can be found on https://pythia.org/.                         |  | 
+ |  |   Problems or bugs should be reported on email at authors@pythia.org.        |  | 
+ |  |                                                                              |  | 
+ |  |   The main program reference is C. Bierlich et al,                           |  | 
+ |  |   'A comprehensive guide to the physics and usage of Pythia 8.3',            |  | 
+ |  |   SciPost Phys. Codebases 8-r8.3 (2022) [arXiv:2203.11601 [hep-ph]]          |  | 
+ |  |                                                                              |  | 
+ |  |   PYTHIA is released under the GNU General Public Licence version 2 or later.|  | 
+ |  |   Please respect the MCnet Guidelines for Event Generator Authors and Users. |  | 
+ |  |                                                                              |  | 
+ |  |   Disclaimer: this program comes without any guarantees.                     |  | 
+ |  |   Beware of errors and use common sense when interpreting results.           |  | 
+ |  |                                                                              |  | 
+ |  |   Copyright (C) 2024 Torbjorn Sjostrand                                      |  | 
+ |  |                                                                              |  | 
+ |  |                                                                              |  | 
+ |  *------------------------------------------------------------------------------*  | 
+ |                                                                                    | 
+ *------------------------------------------------------------------------------------* 
+
+
+ *-------  PYTHIA Process Initialization  --------------------------*
+ |                                                                  |
+ | We collide p+ with p+ at a CM energy of 1.400e+04 GeV            |
+ |                                                                  |
+ |------------------------------------------------------------------|
+ |                                                    |             |
+ | Subprocess                                    Code |   Estimated |
+ |                                                    |    max (mb) |
+ |                                                    |             |
+ |------------------------------------------------------------------|
+ |                                                    |             |
+ | non-diffractive                                101 |   5.717e+01 |
+ | A B -> X B single diffractive                  103 |   6.442e+00 |
+ | A B -> A X single diffractive                  104 |   6.442e+00 |
+ | A B -> X X double diffractive                  105 |   8.881e+00 |
+ | A B -> A X B central diffractive               106 |   0.000e+00 |
+ |                                                                  |
+ *-------  End PYTHIA Process Initialization -----------------------*
+
+ *-------  PYTHIA Multiparton Interactions Initialization  ---------* 
+ |                                                                  | 
+ |                   sigmaNonDiffractive =    57.17 mb              | 
+ |                                                                  | 
+ |    pT0 =  2.65 gives sigmaInteraction =   326.49 mb: accepted    | 
+ |                                                                  | 
+ *-------  End PYTHIA Multiparton Interactions Initialization  -----* 
+
+ *-------  PYTHIA Multiparton Interactions Initialization  ---------* 
+ |                                                                  | 
+ |   diffraction XB for p+ on p+                                    | 
+ |                                                                  | 
+ |   diffractive mass = 1.00e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.56 gives sigmaInteraction =    25.22 mb: accepted    | 
+ |   diffractive mass = 1.62e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.62 gives sigmaInteraction =    24.10 mb: accepted    | 
+ |   diffractive mass = 2.63e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.69 gives sigmaInteraction =    22.19 mb: accepted    | 
+ |   diffractive mass = 4.26e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.76 gives sigmaInteraction =    19.92 mb: accepted    | 
+ |   diffractive mass = 6.90e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.84 gives sigmaInteraction =    18.17 mb: accepted    | 
+ |   diffractive mass = 1.12e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.94 gives sigmaInteraction =    16.87 mb: accepted    | 
+ |   diffractive mass = 1.81e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.04 gives sigmaInteraction =    16.54 mb: accepted    | 
+ |   diffractive mass = 2.94e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.15 gives sigmaInteraction =    17.19 mb: accepted    | 
+ |   diffractive mass = 4.76e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.28 gives sigmaInteraction =    18.67 mb: accepted    | 
+ |   diffractive mass = 7.72e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.42 gives sigmaInteraction =    21.62 mb: accepted    | 
+ |   diffractive mass = 1.25e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.57 gives sigmaInteraction =    25.50 mb: accepted    | 
+ |   diffractive mass = 2.03e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.75 gives sigmaInteraction =    30.60 mb: accepted    | 
+ |   diffractive mass = 3.29e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.94 gives sigmaInteraction =    37.26 mb: accepted    | 
+ |   diffractive mass = 5.33e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.15 gives sigmaInteraction =    44.80 mb: accepted    | 
+ |   diffractive mass = 8.64e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.39 gives sigmaInteraction =    53.22 mb: accepted    | 
+ |   diffractive mass = 1.40e+04 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.65 gives sigmaInteraction =    62.68 mb: accepted    | 
+ |                                                                  | 
+ *-------  End PYTHIA Multiparton Interactions Initialization  -----* 
+ PYTHIA Warning in MultipartonInteractions::init: maximum increased by factor 4.139
+
+ *-------  PYTHIA Multiparton Interactions Initialization  ---------* 
+ |                                                                  | 
+ |   diffraction AX for p+ on p+                                    | 
+ |                                                                  | 
+ |   diffractive mass = 1.00e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.56 gives sigmaInteraction =    25.21 mb: accepted    | 
+ |   diffractive mass = 1.62e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.62 gives sigmaInteraction =    24.31 mb: accepted    | 
+ |   diffractive mass = 2.63e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.69 gives sigmaInteraction =    22.12 mb: accepted    | 
+ |   diffractive mass = 4.26e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.76 gives sigmaInteraction =    20.04 mb: accepted    | 
+ |   diffractive mass = 6.90e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.84 gives sigmaInteraction =    18.16 mb: accepted    | 
+ |   diffractive mass = 1.12e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.94 gives sigmaInteraction =    16.90 mb: accepted    | 
+ |   diffractive mass = 1.81e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.04 gives sigmaInteraction =    16.55 mb: accepted    | 
+ |   diffractive mass = 2.94e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.15 gives sigmaInteraction =    17.13 mb: accepted    | 
+ |   diffractive mass = 4.76e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.28 gives sigmaInteraction =    18.83 mb: accepted    | 
+ |   diffractive mass = 7.72e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.42 gives sigmaInteraction =    21.63 mb: accepted    | 
+ |   diffractive mass = 1.25e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.57 gives sigmaInteraction =    25.72 mb: accepted    | 
+ |   diffractive mass = 2.03e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.75 gives sigmaInteraction =    30.49 mb: accepted    | 
+ |   diffractive mass = 3.29e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.94 gives sigmaInteraction =    36.84 mb: accepted    | 
+ |   diffractive mass = 5.33e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.15 gives sigmaInteraction =    44.83 mb: accepted    | 
+ |   diffractive mass = 8.64e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.39 gives sigmaInteraction =    53.08 mb: accepted    | 
+ |   diffractive mass = 1.40e+04 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.65 gives sigmaInteraction =    62.49 mb: accepted    | 
+ |                                                                  | 
+ *-------  End PYTHIA Multiparton Interactions Initialization  -----* 
+
+ *-------  PYTHIA Multiparton Interactions Initialization  ---------* 
+ |                                                                  | 
+ |   diffraction AXB for p+ on p+                                   | 
+ |                                                                  | 
+ |   diffractive mass = 1.00e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.56 gives sigmaInteraction =     5.88 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =     8.77 mb: rejected    | 
+ |    pT0 =  0.45 gives sigmaInteraction =    13.15 mb: accepted    | 
+ |   diffractive mass = 1.62e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.62 gives sigmaInteraction =     4.81 mb: rejected    | 
+ |    pT0 =  0.56 gives sigmaInteraction =     7.00 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =    10.20 mb: rejected    | 
+ |    pT0 =  0.45 gives sigmaInteraction =    15.15 mb: accepted    | 
+ |   diffractive mass = 2.63e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.69 gives sigmaInteraction =     3.82 mb: rejected    | 
+ |    pT0 =  0.62 gives sigmaInteraction =     5.46 mb: rejected    | 
+ |    pT0 =  0.56 gives sigmaInteraction =     7.88 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =    11.35 mb: accepted    | 
+ |   diffractive mass = 4.26e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     3.14 mb: rejected    | 
+ |    pT0 =  0.69 gives sigmaInteraction =     4.37 mb: rejected    | 
+ |    pT0 =  0.62 gives sigmaInteraction =     6.09 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =     8.56 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =    12.24 mb: accepted    | 
+ |   diffractive mass = 6.90e+01 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     2.71 mb: rejected    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     3.60 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =     4.87 mb: rejected    | 
+ |    pT0 =  0.62 gives sigmaInteraction =     6.70 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =     9.28 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =    13.08 mb: accepted    | 
+ |   diffractive mass = 1.12e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  0.94 gives sigmaInteraction =     2.51 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     3.22 mb: rejected    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     4.22 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =     5.60 mb: rejected    | 
+ |    pT0 =  0.61 gives sigmaInteraction =     7.48 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =    10.05 mb: rejected    | 
+ |    pT0 =  0.50 gives sigmaInteraction =    13.95 mb: accepted    | 
+ |   diffractive mass = 1.81e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.04 gives sigmaInteraction =     2.54 mb: rejected    | 
+ |    pT0 =  0.94 gives sigmaInteraction =     3.14 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     3.94 mb: rejected    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     4.96 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =     6.41 mb: rejected    | 
+ |    pT0 =  0.61 gives sigmaInteraction =     8.32 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =    11.12 mb: accepted    | 
+ |   diffractive mass = 2.94e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.15 gives sigmaInteraction =     2.75 mb: rejected    | 
+ |    pT0 =  1.04 gives sigmaInteraction =     3.32 mb: rejected    | 
+ |    pT0 =  0.93 gives sigmaInteraction =     4.00 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     4.90 mb: rejected    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     6.00 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =     7.51 mb: rejected    | 
+ |    pT0 =  0.61 gives sigmaInteraction =     9.51 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =    12.44 mb: accepted    | 
+ |   diffractive mass = 4.76e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.28 gives sigmaInteraction =     3.08 mb: rejected    | 
+ |    pT0 =  1.15 gives sigmaInteraction =     3.70 mb: rejected    | 
+ |    pT0 =  1.04 gives sigmaInteraction =     4.34 mb: rejected    | 
+ |    pT0 =  0.93 gives sigmaInteraction =     5.15 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     6.08 mb: rejected    | 
+ |    pT0 =  0.76 gives sigmaInteraction =     7.29 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =     8.87 mb: rejected    | 
+ |    pT0 =  0.61 gives sigmaInteraction =    10.94 mb: rejected    | 
+ |    pT0 =  0.55 gives sigmaInteraction =    13.75 mb: accepted    | 
+ |   diffractive mass = 7.72e+02 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.42 gives sigmaInteraction =     3.57 mb: rejected    | 
+ |    pT0 =  1.28 gives sigmaInteraction =     4.21 mb: rejected    | 
+ |    pT0 =  1.15 gives sigmaInteraction =     4.86 mb: rejected    | 
+ |    pT0 =  1.03 gives sigmaInteraction =     5.67 mb: rejected    | 
+ |    pT0 =  0.93 gives sigmaInteraction =     6.57 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     7.69 mb: rejected    | 
+ |    pT0 =  0.75 gives sigmaInteraction =     9.02 mb: rejected    | 
+ |    pT0 =  0.68 gives sigmaInteraction =    10.58 mb: rejected    | 
+ |    pT0 =  0.61 gives sigmaInteraction =    12.82 mb: accepted    | 
+ |   diffractive mass = 1.25e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.57 gives sigmaInteraction =     4.11 mb: rejected    | 
+ |    pT0 =  1.42 gives sigmaInteraction =     4.80 mb: rejected    | 
+ |    pT0 =  1.28 gives sigmaInteraction =     5.60 mb: rejected    | 
+ |    pT0 =  1.15 gives sigmaInteraction =     6.43 mb: rejected    | 
+ |    pT0 =  1.03 gives sigmaInteraction =     7.33 mb: rejected    | 
+ |    pT0 =  0.93 gives sigmaInteraction =     8.42 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =     9.66 mb: rejected    | 
+ |    pT0 =  0.75 gives sigmaInteraction =    11.02 mb: accepted    | 
+ |   diffractive mass = 2.03e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.75 gives sigmaInteraction =     4.71 mb: rejected    | 
+ |    pT0 =  1.57 gives sigmaInteraction =     5.51 mb: rejected    | 
+ |    pT0 =  1.42 gives sigmaInteraction =     6.45 mb: rejected    | 
+ |    pT0 =  1.27 gives sigmaInteraction =     7.34 mb: rejected    | 
+ |    pT0 =  1.15 gives sigmaInteraction =     8.29 mb: rejected    | 
+ |    pT0 =  1.03 gives sigmaInteraction =     9.47 mb: rejected    | 
+ |    pT0 =  0.93 gives sigmaInteraction =    10.68 mb: rejected    | 
+ |    pT0 =  0.84 gives sigmaInteraction =    12.08 mb: accepted    | 
+ |   diffractive mass = 3.29e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  1.94 gives sigmaInteraction =     5.41 mb: rejected    | 
+ |    pT0 =  1.74 gives sigmaInteraction =     6.26 mb: rejected    | 
+ |    pT0 =  1.57 gives sigmaInteraction =     7.33 mb: rejected    | 
+ |    pT0 =  1.41 gives sigmaInteraction =     8.35 mb: rejected    | 
+ |    pT0 =  1.27 gives sigmaInteraction =     9.48 mb: rejected    | 
+ |    pT0 =  1.14 gives sigmaInteraction =    10.69 mb: rejected    | 
+ |    pT0 =  1.03 gives sigmaInteraction =    12.07 mb: accepted    | 
+ |   diffractive mass = 5.33e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.15 gives sigmaInteraction =     6.05 mb: rejected    | 
+ |    pT0 =  1.94 gives sigmaInteraction =     7.09 mb: rejected    | 
+ |    pT0 =  1.74 gives sigmaInteraction =     8.29 mb: rejected    | 
+ |    pT0 =  1.57 gives sigmaInteraction =     9.41 mb: rejected    | 
+ |    pT0 =  1.41 gives sigmaInteraction =    10.67 mb: rejected    | 
+ |    pT0 =  1.27 gives sigmaInteraction =    12.09 mb: accepted    | 
+ |   diffractive mass = 8.64e+03 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.39 gives sigmaInteraction =     6.71 mb: rejected    | 
+ |    pT0 =  2.15 gives sigmaInteraction =     7.94 mb: rejected    | 
+ |    pT0 =  1.93 gives sigmaInteraction =     9.24 mb: rejected    | 
+ |    pT0 =  1.74 gives sigmaInteraction =    10.60 mb: rejected    | 
+ |    pT0 =  1.57 gives sigmaInteraction =    11.92 mb: accepted    | 
+ |   diffractive mass = 1.40e+04 GeV and sigmaNorm =    10.00 mb    | 
+ |    pT0 =  2.65 gives sigmaInteraction =     7.35 mb: rejected    | 
+ |    pT0 =  2.38 gives sigmaInteraction =     8.59 mb: rejected    | 
+ |    pT0 =  2.14 gives sigmaInteraction =    10.09 mb: rejected    | 
+ |    pT0 =  1.93 gives sigmaInteraction =    11.53 mb: accepted    | 
+ |                                                                  | 
+ *-------  End PYTHIA Multiparton Interactions Initialization  -----* 
+
+ *-------  PYTHIA Flag + Mode + Parm + Word + FVec + MVec + PVec + WVec Settings (changes only)  ------------------* 
+ |                                                                                                                 | 
+ | Name                                          |                      Now |      Default         Min         Max | 
+ |                                               |                          |                                      | 
+ | Init:showChangedParticleData                  |                      off |           on                         | 
+ | Next:numberShowEvent                          |                        0 |            1           0             | 
+ | Next:numberShowProcess                        |                        0 |            1           0             | 
+ | Random:seed                                   |                 48292683 |           -1               900000000 | 
+ | Random:setSeed                                |                       on |          off                         | 
+ | SoftQCD:inelastic                             |                       on |          off                         | 
+ |                                                                                                                 | 
+ *-------  End PYTHIA Flag + Mode + Parm + Word + FVec + MVec + PVec + WVec Settings  -----------------------------* 
+... set ntuple merging row mode : row-wise - done
+... create file : <worktree>/outputs/minbias-check-20261205-221258/.smoke.root.partial.root - done
+... open analysis file : <worktree>/outputs/minbias-check-20261205-221258/.smoke.root.partial.root - done
+... open main analysis file : <worktree>/outputs/minbias-check-20261205-221258/.smoke.root.partial.root - done
+
+========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 3 tasks with 1 events/task...
+========================================================================================
+
+G4WT0 >      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+... set ntuple merging row mode : row-wise - done
+
+ --------  PYTHIA Info Listing  ---------------------------------------- 
+ 
+ Beam A: id =   2212, pz =  7.000e+03, e =  7.000e+03, m =  9.383e-01.
+ Beam B: id =   2212, pz = -7.000e+03, e =  7.000e+03, m =  9.383e-01.
+
+ In 1: id =   21, x =  2.225e-05, pdf =  5.815e+01 at Q2 =  2.249e+01.
+ In 2: id =   21, x =  2.065e-02, pdf =  3.910e+00 at same Q2.
+
+ Process non-diffractive with code 101 is 2 -> 2.
+ Subprocess g g -> g g with code 111 is 2 -> 2.
+ It has sHat =  9.005e+01,    tHat = -4.372e+01,    uHat = -4.633e+01,
+       pTHat =  4.743e+00,   m3Hat =  0.000e+00,   m4Hat =  0.000e+00,
+    thetaHat =  1.542e+00,  phiHat =  4.460e+00.
+     alphaEM =  7.577e-03,  alphaS =  2.353e-01    at Q2 =  2.950e+01.
+
+ Impact parameter b =  1.351e+00 gives enhancement factor =  1.460e-01.
+ Max pT scale for MPI =  4.743e+00, ISR =  4.743e+00, FSR =  4.743e+00.
+ Number of MPI =     1, ISR =     2, FSRproc =    15, FSRreson =     0.
+
+ --------  End PYTHIA Info Listing  ------------------------------------
+G4WT0 > [BC 0] interações 1/1, primárias transportadas 13, células/subeventos 347
+G4WT0 > [BC 1] interações 4/4, primárias transportadas 466, células/subeventos 34548
+G4WT0 > [BC 2] interações 2/2, primárias transportadas 101, células/subeventos 6054
+... write file : <worktree>/outputs/minbias-check-20261205-221258/.smoke.root.partial.root - done
+... close file : <worktree>/outputs/minbias-check-20261205-221258/.smoke.root.partial.root - done
+Simulação concluída: "<worktree>/outputs/minbias-check-20261205-221258/smoke.root"
+[OK] smoke b
+[OK] manifestos idênticos
++ root -l -b -q <worktree>/scripts/audit_root.C("<worktree>/outputs/minbias-check-20261205-221258/smoke-a.root","9467133bd7d687b046860b8181b206f3a01b193a")
+
+Processing <worktree>/scripts/audit_root.C("<worktree>/outputs/minbias-check-20261205-221258/smoke-a.root","9467133bd7d687b046860b8181b206f3a01b193a")...
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+[OK] audit_root smoke-a.root
++ root -l -b -q <worktree>/scripts/audit_root.C("<worktree>/outputs/minbias-check-20261205-221258/smoke-b.root","9467133bd7d687b046860b8181b206f3a01b193a")
+
+Processing <worktree>/scripts/audit_root.C("<worktree>/outputs/minbias-check-20261205-221258/smoke-b.root","9467133bd7d687b046860b8181b206f3a01b193a")...
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+[OK] audit_root smoke-b.root
++ root -l -b -q <worktree>/scripts/compare_root.C("<worktree>/outputs/minbias-check-20261205-221258/smoke-a.root","<worktree>/outputs/minbias-check-20261205-221258/smoke-b.root")
+
+Processing <worktree>/scripts/compare_root.C("<worktree>/outputs/minbias-check-20261205-221258/smoke-a.root","<worktree>/outputs/minbias-check-20261205-221258/smoke-b.root")...
+COMPARE_RESULT=PASS
+[OK] smoke a contra smoke b, bit a bit
+Arquivos do smoke: <worktree>/outputs/minbias-check-20261205-221258
+CHECK_RESULT=PASS commit=9467133bd7d687b046860b8181b206f3a01b193a
+exit=0

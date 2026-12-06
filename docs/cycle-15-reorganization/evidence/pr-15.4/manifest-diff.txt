@@ -1,0 +1,32 @@
+== A c1 contra B c1
+== A c2 contra B c2
+== A c5 contra B c5
+== A c4 contra B c4, sem a linha config = (item 3)
+== A c6 contra B c6, sem a linha config = (item 3)
+== A c7 contra B c7, sem a linha config = (item 3)
+== A c4 contra B c4, completo (controle)
+--- <evidencia>/A/c4.root.manifest.txt	2026-12-05 20:21:36.479297737 -0300
++++ <evidencia>/B/c4.root.manifest.txt	2026-12-05 20:48:20.293038479 -0300
+@@ -1,4 +1,4 @@
+-config = "<worktree>/config/single_particle.conf"
++config = "<worktree>/validation/cycle-06/single_particle.conf"
+ generator_mode = single_particle
+ events = 10
+ first_bcid = 0
+== A c2 contra B c3
+--- <evidencia>/A/c2.root.manifest.txt	2026-12-05 20:20:57.658181308 -0300
++++ <evidencia>/B/c3.root.manifest.txt	2026-12-05 21:39:37.383557390 -0300
+@@ -2,7 +2,7 @@
+ generator_mode = pythia
+ events = 20
+ first_bcid = 0
+-threads = 1
++threads = 2
+ seed_base = 512
+ interaction_mode = poisson
+ mean_interactions = 50
+== B c1 direto contra via minbias
+== B c2 direto contra via minbias
+== B c3 direto contra via minbias
+== B c4 direto contra via minbias
+== B c5 direto contra via minbias

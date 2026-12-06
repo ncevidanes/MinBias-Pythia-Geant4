@@ -139,16 +139,16 @@ set(
   LIGHTWEIGHT_PYTHON_TESTS
   validation/cycle-06/tests/test_hadronic_tail_aggregator.py
   validation/cycle-06/tests/test_hadronic_tail_systematics.py
-  test_integrated_minbias_executor.py
-  test_integrated_minbias_preflight.py
+  validation/cycle-07/tests/test_integrated_minbias_executor.py
+  validation/cycle-07/tests/test_integrated_minbias_preflight.py
   validation/cycle-06/tests/test_longitudinal_containment.py
-  test_neutrino_transport_executor.py
-  test_neutrino_transport_preflight.py
-  test_neutrino_transport_stage83_executor.py
-  test_neutrino_transport_stage83_preflight.py
-  test_performance_reproducibility_executor.py
-  test_performance_reproducibility_preflight.py
-  test_partition_stability_analyzer.py
+  validation/cycle-08/tests/test_neutrino_transport_executor.py
+  validation/cycle-08/tests/test_neutrino_transport_preflight.py
+  validation/cycle-08/tests/test_neutrino_transport_stage83_executor.py
+  validation/cycle-08/tests/test_neutrino_transport_stage83_preflight.py
+  validation/cycle-09/tests/test_performance_reproducibility_executor.py
+  validation/cycle-09/tests/test_performance_reproducibility_preflight.py
+  validation/cycle-11/tests/test_partition_stability_analyzer.py
   test_root_schema_contract.py
   validation/cycle-06/tests/test_statistical_aggregator.py
   validation/cycle-06/tests/test_statistical_campaign_executor.py

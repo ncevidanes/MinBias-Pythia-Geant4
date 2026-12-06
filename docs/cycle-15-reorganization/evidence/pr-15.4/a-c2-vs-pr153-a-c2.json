@@ -1,0 +1,40 @@
+{
+  "a": "<evidencia>/A/c2.root",
+  "b": "<disco>/cycle15-acceptance/pr-15.3/A/c2.root",
+  "metadata_excluded": [],
+  "trees": {
+    "events": {
+      "entries": [
+        20,
+        20
+      ],
+      "same_branches": true,
+      "unique_keys": true,
+      "order_identical": true,
+      "differing_branches": [],
+      "equal": true
+    },
+    "hits": {
+      "entries": [
+        3806641,
+        3806641
+      ],
+      "same_branches": true,
+      "unique_keys": true,
+      "order_identical": true,
+      "differing_branches": [],
+      "equal": true
+    },
+    "generator": {
+      "entries": [
+        0,
+        0
+      ],
+      "same_branches": true,
+      "differing_branches": [],
+      "equal": true
+    }
+  },
+  "metadata_differences": [],
+  "KEYED_RESULT": "PASS"
+}

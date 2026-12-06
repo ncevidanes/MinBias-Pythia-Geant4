@@ -1,0 +1,12 @@
+== laco de validacao de scripts/audit_release.sh (linhas 60-63), em B 9467133
+  while IFS= read -r config; do
+    python3 "${project_dir}/scripts/validate_project.py" \
+      "${project_dir}/${config}"
+  done < <(git -C "${project_dir}" ls-files 'config/*.conf' 'validation/*/*.conf')
+config/production.conf exit=0
+config/smoke.conf exit=0
+validation/cycle-06/single_particle.conf exit=0
+validation/cycle-07/poisson_mu2.conf exit=0
+validation/cycle-08/neutrinos_off_100.conf exit=0
+validation/cycle-08/neutrinos_on_100.conf exit=0
+validation/cycle-08/neutrinos_smoke.conf exit=0

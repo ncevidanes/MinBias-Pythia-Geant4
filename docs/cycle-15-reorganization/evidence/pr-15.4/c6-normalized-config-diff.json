@@ -1,0 +1,17 @@
+{
+  "a": "<evidencia>/A/c6.root",
+  "b": "<evidencia>/B/c6.root",
+  "differing_keys": [
+    "config"
+  ],
+  "values": {
+    "config": [
+      "\"<worktree>/config/neutrinos_smoke.conf\"",
+      "\"<worktree>/validation/cycle-08/neutrinos_smoke.conf\""
+    ]
+  },
+  "expected": [
+    "config"
+  ],
+  "NC_RESULT": "PASS"
+}
