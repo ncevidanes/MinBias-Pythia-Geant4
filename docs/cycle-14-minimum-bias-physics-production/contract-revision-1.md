@@ -2,10 +2,13 @@
 
 ## Situação do gate
 
-PENDENTE. O responsável pelo projeto declara o fechamento depois de ler a
-evidência abaixo, e a data da declaração é registrada nesta seção antes do
-merge do PR 15.7. Enquanto isso não acontecer, nenhuma produção deve usar um
-commit que contenha esta revisão.
+FECHADO. Depois de ler a evidência abaixo, o responsável pelo projeto
+declarou em 2026-12-06 que o gate da revisão 1 passou. A declaração foi feita
+antes do merge do PR 15.7.
+
+A autorização vale para qualquer commit em que os 19 arquivos tenham os
+hashes de `evidence/revision-1/physics-contract-files.sha256`. No `master`, o
+primeiro desses commits é o merge do PR 15.7.
 
 ## Motivo
 
