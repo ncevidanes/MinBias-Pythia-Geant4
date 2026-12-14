@@ -70,9 +70,11 @@ repositório:
 
 ### `minbias build`
 
-Reconfigura o CMake e compila em `build/`, sempre. Assim o commit gravado no
+Reconfigura o CMake e compila em `build/`, sempre. O commit gravado no
 binário (`build/generated/BuildInfo.hh`) é o do `HEAD` no momento da
-compilação. `--jobs N` controla o paralelismo da compilação; o padrão é 2,
+compilação; desde o PR 16.1 isso vale também para `cmake --build` sem
+reconfigurar, e `git_describe` termina em `-dirty` quando a árvore tem
+mudanças não commitadas. `--jobs N` controla o paralelismo da compilação; o padrão é 2,
 para reduzir o risco de falta de memória.
 
 ### `minbias run`
