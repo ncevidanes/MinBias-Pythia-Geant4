@@ -103,7 +103,8 @@ As sementes de cada bunch crossing derivam de `seed_base` e do BCID, não da
 posição do BC na execução (seção "Reprodutibilidade"). Por isso uma produção
 pode ser dividida em blocos com `--first-bcid` e `--events`: o bloco
 `--first-bcid 100 --events 100` reproduz os BCIDs 100 a 199 de uma execução
-única com a mesma configuração.
+única com a mesma configuração. `minbias inspect --blocks` confere se um
+conjunto de blocos forma uma produção só.
 
 Caminhos dentro do `.conf` são resolvidos a partir da pasta do próprio
 `.conf`. Caminhos passados em `--config` e `--output` são resolvidos a partir
@@ -127,12 +128,30 @@ e o `HEAD` igual a `origin/master`.
 ```bash
 ./minbias inspect outputs/teste_mu10.root
 ./minbias inspect depois.root --against antes.root
+./minbias inspect --blocks outputs/block-*.root
 ```
 
 Executa `scripts/inspect_root.C` e `scripts/audit_root.C`. Com `--against`,
 compara os dois arquivos com `scripts/compare_root.C`: `events`, `hits` e
 `generator` precisam ser idênticos bit a bit, e `metadata` também, exceto
 `git_commit` e `git_describe`. Termina com `INSPECT_RESULT=PASS` ou `FAIL`.
+
+Com `--blocks`, executa `scripts/check_blocks.C` sobre os arquivos, em
+qualquer ordem, e verifica se formam uma produção dividida com
+`--first-bcid`:
+
+- cada bloco cobre exatamente os BCIDs `first_bcid` a
+  `first_bcid + events - 1` em `events`, e `hits` e `generator` não têm BCID
+  fora desse intervalo;
+- ordenados por `first_bcid`, os blocos são contíguos, sem lacuna nem
+  sobreposição;
+- `metadata` é igual em todos, inclusive `git_commit` e `git_describe`,
+  exceto `events`, `first_bcid`, `threads`, `output_file`, `config_file` e as
+  linhas correspondentes de `normalized_config`.
+
+Lê só a coluna `bcid` e a `metadata`, sem carregar os arquivos na memória, e
+não junta os blocos num arquivo. Não substitui `audit_root.C`, que confere o
+esquema de cada arquivo.
 
 ### Chamada direta e `run.sh`
 

@@ -122,6 +122,7 @@ class ParsingTest(unittest.TestCase):
     def test_paths_with_quotes_are_rejected(self) -> None:
         for case in (("inspect", 'a".root'), ("inspect", "a.root",
                                                 "--against", "b\\c.root"),
+                     ("inspect", "--blocks", "a.root", 'b".root'),
                      ("run", "--output", 'x".root')):
             with self.subTest(case=case):
                 self.assertIn("aspas", parse_error(*case))
@@ -132,8 +133,11 @@ class ParsingTest(unittest.TestCase):
         self.assertFalse(parse("check").full)
         self.assertTrue(parse("check", "--full").full)
         args = parse("inspect", "a.root", "--against", "b.root")
-        self.assertEqual((args.file, args.against),
-                         (Path("a.root"), Path("b.root")))
+        self.assertEqual((args.file, args.against, args.blocks),
+                         ([Path("a.root")], Path("b.root"), False))
+        args = parse("inspect", "--blocks", "a.root", "b.root")
+        self.assertEqual((args.file, args.blocks),
+                         ([Path("a.root"), Path("b.root")], True))
 
 
 class BuildCommitTest(unittest.TestCase):
@@ -230,6 +234,28 @@ class ScriptTest(unittest.TestCase):
         result = self.run_script("inspect", "/nao/existe.root")
         self.assertEqual(result.returncode, 2)
         self.assertIn("arquivo não encontrado", result.stderr)
+
+    def test_inspect_usage_errors_exit_2(self) -> None:
+        if not any((Path(p) / "root").is_file()
+                   for p in os.environ.get("PATH", "").split(os.pathsep)):
+            self.skipTest("root não está no PATH")
+        with tempfile.TemporaryDirectory() as temporary:
+            first = Path(temporary) / "a.root"
+            second = Path(temporary) / "b.root"
+            first.write_bytes(b"")
+            second.write_bytes(b"")
+            cases = (
+                (("inspect", str(first), str(second)), "use --blocks"),
+                (("inspect", "--blocks", str(first), "--against", str(second)),
+                 "--blocks não aceita --against"),
+                (("inspect", "--blocks", str(first), "/nao/existe.root"),
+                 "arquivo não encontrado"),
+            )
+            for argv, message in cases:
+                with self.subTest(argv=argv):
+                    result = self.run_script(*argv)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn(message, result.stderr)
 
 
 if __name__ == "__main__":
