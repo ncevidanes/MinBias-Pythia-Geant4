@@ -2,9 +2,10 @@
 
 ## Status
 
-Proposta em revisão. Nenhuma alteração de código, configuração ou evidência
-é feita por este documento. As decisões D1 a D4 foram tomadas em 2026-11-26
-e estão registradas na seção 7. A ordem escolhida é produzir antes (P).
+Concluído em 2026-12-14. Todos os PRs da seção 6, inclusive o 15.7, foram
+mergeados; o fechamento está em `docs/cycle-15-reorganization/closure.md`. As
+decisões D1 a D4 foram tomadas em 2026-11-26 e estão registradas na seção 7.
+A ordem escolhida foi produzir antes (P).
 
 Objetivo: um simulador de minimum bias completo e focado, com comandos
 simples e inteligíveis.
