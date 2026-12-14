@@ -1,0 +1,83 @@
+Test project <scratch>/repo/build
+      Start  1: particle_decision
+ 1/39 Test  #1: particle_decision .......................   Passed    0.00 sec
+      Start  2: cell_segmentation
+ 2/39 Test  #2: cell_segmentation .......................   Passed    0.03 sec
+      Start  3: seed_policy
+ 3/39 Test  #3: seed_policy .............................   Passed    0.02 sec
+      Start  4: root_schema
+ 4/39 Test  #4: root_schema .............................   Passed    0.00 sec
+      Start  5: transport_seed_policy
+ 5/39 Test  #5: transport_seed_policy ...................   Passed    0.01 sec
+      Start  6: event_state_transport_seed
+ 6/39 Test  #6: event_state_transport_seed ..............   Passed    0.00 sec
+      Start  7: event_state_behavior
+ 7/39 Test  #7: event_state_behavior ....................   Passed    0.00 sec
+      Start  8: lineage_info
+ 8/39 Test  #8: lineage_info ............................   Passed    0.00 sec
+      Start  9: stable_random
+ 9/39 Test  #9: stable_random ...........................   Passed    0.00 sec
+      Start 10: pythia_reseed
+10/39 Test #10: pythia_reseed ...........................   Passed  127.16 sec
+      Start 11: configuration
+11/39 Test #11: configuration ...........................   Passed    0.01 sec
+      Start 12: output_transaction
+12/39 Test #12: output_transaction ......................   Passed    0.00 sec
+      Start 13: interruption
+13/39 Test #13: interruption ............................   Passed    0.00 sec
+      Start 14: cli_invalid_inputs
+14/39 Test #14: cli_invalid_inputs ......................   Passed    0.98 sec
+      Start 15: single_particle_kinematics
+15/39 Test #15: single_particle_kinematics ..............   Passed    0.00 sec
+      Start 16: single_particle_analysis
+16/39 Test #16: single_particle_analysis ................   Passed    0.00 sec
+      Start 17: single_particle_analyzer_cli
+17/39 Test #17: single_particle_analyzer_cli ............   Passed    0.33 sec
+      Start 18: statistical_aggregator
+18/39 Test #18: statistical_aggregator ..................   Passed    0.07 sec
+      Start 19: root_schema_contract
+19/39 Test #19: root_schema_contract ....................   Passed    0.03 sec
+      Start 20: statistical_campaign_executor
+20/39 Test #20: statistical_campaign_executor ...........   Passed    0.08 sec
+      Start 21: longitudinal_containment
+21/39 Test #21: longitudinal_containment ................   Passed    0.07 sec
+      Start 22: hadronic_tail_systematics
+22/39 Test #22: hadronic_tail_systematics ...............   Passed    0.07 sec
+      Start 23: hadronic_tail_aggregator
+23/39 Test #23: hadronic_tail_aggregator ................   Passed    0.08 sec
+      Start 24: integrated_minbias_preflight
+24/39 Test #24: integrated_minbias_preflight ............   Passed    0.07 sec
+      Start 25: integrated_minbias_executor
+25/39 Test #25: integrated_minbias_executor .............   Passed    0.07 sec
+      Start 26: neutrino_transport_preflight
+26/39 Test #26: neutrino_transport_preflight ............   Passed    0.07 sec
+      Start 27: neutrino_transport_executor
+27/39 Test #27: neutrino_transport_executor .............   Passed    0.07 sec
+      Start 28: neutrino_transport_stage83_preflight
+28/39 Test #28: neutrino_transport_stage83_preflight ....   Passed    0.07 sec
+      Start 29: neutrino_transport_stage83_executor
+29/39 Test #29: neutrino_transport_stage83_executor .....   Passed    0.15 sec
+      Start 30: performance_reproducibility_preflight
+30/39 Test #30: performance_reproducibility_preflight ...   Passed    0.07 sec
+      Start 31: performance_reproducibility_analyzer
+31/39 Test #31: performance_reproducibility_analyzer ....   Passed    1.01 sec
+      Start 32: partition_stability_analyzer
+32/39 Test #32: partition_stability_analyzer ............   Passed    0.06 sec
+      Start 33: partition_root_adapter
+33/39 Test #33: partition_root_adapter ..................   Passed    0.98 sec
+      Start 34: cycle10_metadata_analyzer
+34/39 Test #34: cycle10_metadata_analyzer ...............   Passed    0.91 sec
+      Start 35: cycle11_schema4_analyzer
+35/39 Test #35: cycle11_schema4_analyzer ................   Passed    0.91 sec
+      Start 36: performance_reproducibility_executor
+36/39 Test #36: performance_reproducibility_executor ....   Passed    0.10 sec
+      Start 37: compare_root_exclusions
+37/39 Test #37: compare_root_exclusions .................   Passed    7.39 sec
+      Start 38: minbias_cli
+38/39 Test #38: minbias_cli .............................   Passed    0.41 sec
+      Start 39: build_info_generation
+39/39 Test #39: build_info_generation ...................   Passed    0.23 sec
+
+100% tests passed, 0 tests failed out of 39
+
+Total Test time (real) = 141.53 sec

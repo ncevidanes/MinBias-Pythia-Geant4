@@ -1,0 +1,6 @@
+A commit fdce54c417675070d6e1a1465ac4a89af100a356
+A binario pythia_geant 331523c7515ef362f89f92ac9b1a272c56e4f866f38e62d31339181fc1ceb96f
+A worktree limpo: sim
+B commit ba7c302f18c4e5ee9ea4b6b71f328b01e5c38d73
+B binario pythia_geant 09ec9772daeb799e98e75d1b239b242e8d9569ab0c0ed087e0632e8edba3725c
+B worktree limpo: sim

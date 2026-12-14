@@ -1,0 +1,28 @@
+2026-12-14T19:40:40-03:00
+A c1 exit=0
+A c4 exit=0
+A c1 AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+A c4 AUDIT_RESULT=PASS schema=4 events=10 hits=1456 generator=10
+B c1 exit=0
+B c4 exit=0
+B c1 AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+B c4 AUDIT_RESULT=PASS schema=4 events=10 hits=1456 generator=10
+== A c1 contra B c1, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c1 contra B c1, sem exclusão (controle: deve diferir em git_commit)
+[DIFF] metadata.git_commit na entrada 0
+COMPARE_RESULT=FAIL differences=1
+== A c4 contra B c4, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c4 contra B c4, sem exclusão (controle: deve diferir em git_commit)
+[DIFF] metadata.git_commit na entrada 0
+COMPARE_RESULT=FAIL differences=1
+A *        0 *      fdce54c417675070d6e1a1465ac4a89af100a356 *                       cycle-15-reorganization *
+B *        0 *      ba7c302f18c4e5ee9ea4b6b71f328b01e5c38d73 *            cycle-15-reorganization-1-gba7c302 *
+== manifesto c1 A contra B
+MANIFEST_c1=IDENTICO
+== manifesto c4 A contra B
+MANIFEST_c4=IDENTICO
+2026-12-14T19:42:26-03:00
