@@ -101,43 +101,38 @@ execute_process(
   COMMAND_ERROR_IS_FATAL ANY
 )
 
-set(PG_GIT_COMMIT "unknown")
-set(PG_GIT_DESCRIBE "unknown")
+# git_commit e git_describe são lidos no build, não só no configure
+# (lacuna 12 do plano de reorganização): cmake/GenerateBuildInfo.cmake roda
+# aqui, para o cabeçalho existir desde o configure, e de novo a cada build
+# pelo alvo pythia_build_info. O cabeçalho só é reescrito quando muda.
 find_package(Git QUIET)
 
-if(Git_FOUND)
-  execute_process(
-    COMMAND "${GIT_EXECUTABLE}" rev-parse HEAD
-    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
-    OUTPUT_VARIABLE PG_GIT_COMMIT
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-    ERROR_QUIET
-    RESULT_VARIABLE PG_GIT_COMMIT_RESULT
-  )
-
-  if(NOT PG_GIT_COMMIT_RESULT EQUAL 0)
-    set(PG_GIT_COMMIT "unknown")
-  endif()
-
-  execute_process(
-    COMMAND "${GIT_EXECUTABLE}" describe --always --dirty --tags
-    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
-    OUTPUT_VARIABLE PG_GIT_DESCRIBE
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-    ERROR_QUIET
-    RESULT_VARIABLE PG_GIT_DESCRIBE_RESULT
-  )
-
-  if(NOT PG_GIT_DESCRIBE_RESULT EQUAL 0)
-    set(PG_GIT_DESCRIBE "unknown")
-  endif()
-endif()
+set(PG_BUILD_INFO_HEADER "${PROJECT_BINARY_DIR}/generated/BuildInfo.hh")
+set(PG_BUILD_INFO_ARGS
+  "-DPG_SOURCE_DIR=${PROJECT_SOURCE_DIR}"
+  "-DPG_TEMPLATE=${PROJECT_SOURCE_DIR}/cmake/BuildInfo.hh.in"
+  "-DPG_OUTPUT=${PG_BUILD_INFO_HEADER}"
+  "-DGIT_EXECUTABLE=${GIT_EXECUTABLE}"
+  "-DPROJECT_VERSION=${PROJECT_VERSION}"
+  "-DPG_ROOT_VERSION=${PG_ROOT_VERSION}"
+  "-DGeant4_VERSION=${Geant4_VERSION}"
+  "-DPG_PYTHIA_VERSION=${PG_PYTHIA_VERSION}"
+)
 
 file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/generated")
-configure_file(
-  cmake/BuildInfo.hh.in
-  "${PROJECT_BINARY_DIR}/generated/BuildInfo.hh"
-  @ONLY
+execute_process(
+  COMMAND "${CMAKE_COMMAND}" ${PG_BUILD_INFO_ARGS}
+    -P "${PROJECT_SOURCE_DIR}/cmake/GenerateBuildInfo.cmake"
+  COMMAND_ERROR_IS_FATAL ANY
+)
+
+add_custom_target(
+  pythia_build_info
+  COMMAND "${CMAKE_COMMAND}" ${PG_BUILD_INFO_ARGS}
+    -P "${PROJECT_SOURCE_DIR}/cmake/GenerateBuildInfo.cmake"
+  BYPRODUCTS "${PG_BUILD_INFO_HEADER}"
+  COMMENT "Atualizando generated/BuildInfo.hh com o commit atual"
+  VERBATIM
 )
 
 separate_arguments(PYTHIA8_CXXFLAGS NATIVE_COMMAND "${PYTHIA8_CXXFLAGS_RAW}")
@@ -209,6 +204,7 @@ target_compile_options(
     ${PYTHIA8_CXXFLAGS}
 )
 pythia_enable_project_warnings(pythia_geant)
+add_dependencies(pythia_geant pythia_build_info)
 target_link_libraries(
   pythia_geant
   PRIVATE
@@ -645,6 +641,12 @@ if(BUILD_TESTING)
     NAME minbias_cli
     COMMAND "${Python3_EXECUTABLE}" -B
       "${PROJECT_SOURCE_DIR}/tests/test_minbias_cli.py"
+  )
+
+  add_test(
+    NAME build_info_generation
+    COMMAND "${Python3_EXECUTABLE}" -B
+      "${PROJECT_SOURCE_DIR}/tests/test_build_info.py"
   )
 endif()
 

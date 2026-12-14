@@ -1,0 +1,29 @@
+== configure
+inline constexpr std::string_view kGitCommit = "ba7c302f18c4e5ee9ea4b6b71f328b01e5c38d73";
+inline constexpr std::string_view kGitDescribe = "cycle-15-reorganization-1-gba7c302";
+build inicial exit=0
+== 1. rebuild sem mudança (nada recompila)
+[  5%] Atualizando generated/BuildInfo.hh com o commit atual
+inline constexpr std::string_view kGitCommit = "ba7c302f18c4e5ee9ea4b6b71f328b01e5c38d73";
+inline constexpr std::string_view kGitDescribe = "cycle-15-reorganization-1-gba7c302";
+HEAD=8b5fe465cb20ab0925adf90dd081ae4ef5f12775
+== 2. commit novo, sem reconfigurar
+[  5%] Atualizando generated/BuildInfo.hh com o commit atual
+[ 11%] Building CXX object CMakeFiles/pythia_geant.dir/src/RootOutput.cc.o
+[ 16%] Linking CXX executable pythia_geant
+inline constexpr std::string_view kGitCommit = "8b5fe465cb20ab0925adf90dd081ae4ef5f12775";
+inline constexpr std::string_view kGitDescribe = "cycle-15-reorganization-2-g8b5fe46";
+== 3. árvore suja
+[  5%] Atualizando generated/BuildInfo.hh com o commit atual
+[ 11%] Building CXX object CMakeFiles/pythia_geant.dir/src/RootOutput.cc.o
+[ 16%] Linking CXX executable pythia_geant
+inline constexpr std::string_view kGitCommit = "8b5fe465cb20ab0925adf90dd081ae4ef5f12775";
+inline constexpr std::string_view kGitDescribe = "cycle-15-reorganization-2-g8b5fe46-dirty";
+== 4. árvore limpa de novo
+[  5%] Atualizando generated/BuildInfo.hh com o commit atual
+[ 11%] Building CXX object CMakeFiles/pythia_geant.dir/src/RootOutput.cc.o
+[ 16%] Linking CXX executable pythia_geant
+inline constexpr std::string_view kGitCommit = "8b5fe465cb20ab0925adf90dd081ae4ef5f12775";
+inline constexpr std::string_view kGitDescribe = "cycle-15-reorganization-2-g8b5fe46";
+smoke exit=0
+*        0 *      8b5fe465cb20ab0925adf90dd081ae4ef5f12775 *            cycle-15-reorganization-2-g8b5fe46 *

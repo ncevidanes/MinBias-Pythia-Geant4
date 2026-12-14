@@ -158,9 +158,11 @@ A ajuda de cada um está em:
 ./minbias build --jobs 1
 \end{lstlisting}
 
-O \texttt{build} sempre reconfigura e compila. Assim o commit gravado no
-binário, em \texttt{build/generated/BuildInfo.hh}, é o do \texttt{HEAD} no
-momento da compilação. \texttt{--jobs} controla o paralelismo da compilação;
+O \texttt{build} sempre reconfigura e compila. O commit gravado no
+binário, em \texttt{build/\allowbreak generated/\allowbreak BuildInfo.hh}, é o do
+\texttt{HEAD} no momento da compilação; desde o PR 16.1 isso vale também para
+\texttt{cmake --build} sem reconfigurar, e \texttt{git\_describe} termina em
+\texttt{-dirty} quando a árvore tem mudanças não commitadas. \texttt{--jobs} controla o paralelismo da compilação;
 o padrão é 2, para reduzir o risco de falta de memória. Em caso de sucesso, o
 comando imprime \texttt{BUILD\_RESULT=PASS commit=<SHA>}.
 
