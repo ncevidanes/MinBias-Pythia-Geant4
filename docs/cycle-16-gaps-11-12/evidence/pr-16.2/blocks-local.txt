@@ -1,0 +1,88 @@
+commit do verificador: 9aa804c9d1fbfba61058e6e801cdcb1f71e954fc
+blocos: config/smoke.conf, 2 BCs cada, gerados por build/pythia_geant do commit local d36ee80 (C++ igual ao de ba7c302; a árvore tinha mudanças não commitadas só em documentação, testes e no registro de um teste no CMakeLists.txt, por isso git_describe termina em -dirty)
+== três blocos fora de ordem
+BLOCK 0 bcid=0..1 events=2 file=<scratch>/blocks/b0.root
+BLOCK 1 bcid=2..3 events=2 file=<scratch>/blocks/b2.root
+BLOCK 2 bcid=4..5 events=2 file=<scratch>/blocks/b4.root
+BLOCKS_RANGE=0..5
+BLOCKS_COMMIT=d36ee804f8db98f0b835e1bde76b0d639695ce24
+BLOCKS_RESULT=PASS blocks=3 bcids=6
+INSPECT_RESULT=PASS
+exit=0
+== bloco com --threads 2 (events fora de ordem)
+BLOCK 0 bcid=0..1 events=2 file=<scratch>/blocks/b0.root
+BLOCK 1 bcid=2..3 events=2 file=<scratch>/blocks/b2.root
+BLOCK 2 bcid=4..5 events=2 file=<scratch>/blocks/thr2-4.root
+BLOCKS_RANGE=0..5
+BLOCKS_COMMIT=d36ee804f8db98f0b835e1bde76b0d639695ce24
+BLOCKS_RESULT=PASS blocks=3 bcids=6
+INSPECT_RESULT=PASS
+exit=0
+== execução única de 6 BCs
+BLOCK 0 bcid=0..5 events=6 file=<scratch>/blocks/mono.root
+BLOCKS_RANGE=0..5
+BLOCKS_COMMIT=d36ee804f8db98f0b835e1bde76b0d639695ce24
+BLOCKS_RESULT=PASS blocks=1 bcids=6
+INSPECT_RESULT=PASS
+exit=0
+== lacuna
+BLOCK 0 bcid=0..1 events=2 file=<scratch>/blocks/b0.root
+BLOCK 1 bcid=4..5 events=2 file=<scratch>/blocks/b4.root
+[FAIL] lacuna: BCIDs 2 a 3 ausentes entre <scratch>/blocks/b0.root e <scratch>/blocks/b4.root
+BLOCKS_RANGE=0..5
+BLOCKS_COMMIT=d36ee804f8db98f0b835e1bde76b0d639695ce24
+BLOCKS_RESULT=FAIL failures=1
+INSPECT_RESULT=FAIL
+exit=1
+== sobreposição
+BLOCK 0 bcid=0..1 events=2 file=<scratch>/blocks/b0.root
+BLOCK 1 bcid=2..3 events=2 file=<scratch>/blocks/b2.root
+BLOCK 2 bcid=3..4 events=2 file=<scratch>/blocks/overlap3.root
+[FAIL] sobreposição: <scratch>/blocks/overlap3.root começa em 3, antes do fim de <scratch>/blocks/b2.root (3)
+BLOCKS_RANGE=0..4
+BLOCKS_COMMIT=d36ee804f8db98f0b835e1bde76b0d639695ce24
+BLOCKS_RESULT=FAIL failures=1
+INSPECT_RESULT=FAIL
+exit=1
+== arquivo repetido
+[FAIL] a lista repete um arquivo
+BLOCK 0 bcid=0..1 events=2 file=<scratch>/blocks/b0.root
+BLOCK 1 bcid=2..3 events=2 file=<scratch>/blocks/b2.root
+BLOCK 2 bcid=2..3 events=2 file=<scratch>/blocks/b2.root
+[FAIL] sobreposição: <scratch>/blocks/b2.root começa em 2, antes do fim de <scratch>/blocks/b2.root (3)
+BLOCKS_RANGE=0..3
+BLOCKS_COMMIT=d36ee804f8db98f0b835e1bde76b0d639695ce24
+BLOCKS_RESULT=FAIL failures=2
+INSPECT_RESULT=FAIL
+exit=1
+== --mu 2 num bloco
+BLOCK 0 bcid=0..1 events=2 file=<scratch>/blocks/b0.root
+BLOCK 1 bcid=2..3 events=2 file=<scratch>/blocks/b2.root
+BLOCK 2 bcid=4..5 events=2 file=<scratch>/blocks/mu2-4.root
+[FAIL] metadata.mean_interactions difere: <scratch>/blocks/mu2-4.root tem '2', <scratch>/blocks/b0.root tem '1'
+[FAIL] normalized_config difere fora das linhas operacionais: <scratch>/blocks/mu2-4.root contra <scratch>/blocks/b0.root
+BLOCKS_RANGE=0..5
+BLOCKS_COMMIT=d36ee804f8db98f0b835e1bde76b0d639695ce24
+BLOCKS_RESULT=FAIL failures=2
+INSPECT_RESULT=FAIL
+exit=1
+== commit diferente (C1 do aceite do PR 16.1, lado A, mesmos BCIDs 0..2)
+BLOCK 0 bcid=0..2 events=3 file=<scratch>/acc161/A/c1.root
+BLOCKS_RANGE=0..2
+BLOCKS_COMMIT=fdce54c417675070d6e1a1465ac4a89af100a356
+BLOCKS_RESULT=PASS blocks=1 bcids=3
+INSPECT_RESULT=PASS
+exit=0
+== commit diferente junto de blocos do outro commit
+BLOCK 0 bcid=0..2 events=3 file=<scratch>/acc161/A/c1.root
+BLOCK 1 bcid=4..5 events=2 file=<scratch>/blocks/b4.root
+[FAIL] lacuna: BCIDs 3 a 3 ausentes entre <scratch>/acc161/A/c1.root e <scratch>/blocks/b4.root
+[FAIL] metadata.git_commit difere: <scratch>/blocks/b4.root tem 'd36ee804f8db98f0b835e1bde76b0d639695ce24', <scratch>/acc161/A/c1.root tem 'fdce54c417675070d6e1a1465ac4a89af100a356'
+[FAIL] metadata.git_describe difere: <scratch>/blocks/b4.root tem 'cycle-15-reorganization-1-gd36ee80-dirty', <scratch>/acc161/A/c1.root tem 'cycle-15-reorganization'
+[FAIL] metadata.pythia_config difere: <scratch>/blocks/b4.root tem '<scratch>/repo/config/pythia_minbias.cmnd', <scratch>/acc161/A/c1.root tem '<scratch>/acc-wt/config/pythia_minbias.cmnd'
+[FAIL] normalized_config difere fora das linhas operacionais: <scratch>/blocks/b4.root contra <scratch>/acc161/A/c1.root
+BLOCKS_RANGE=0..5
+BLOCKS_COMMIT=fdce54c417675070d6e1a1465ac4a89af100a356
+BLOCKS_RESULT=FAIL failures=5
+INSPECT_RESULT=FAIL
+exit=1
