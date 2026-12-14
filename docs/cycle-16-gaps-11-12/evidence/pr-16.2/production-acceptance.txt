@@ -1,0 +1,203 @@
+commit do verificador: c2325d8842c9b9148202a1579906fc66fc6b9768
+2026-12-14T19:55:46-03:00
+== producao-completa
+BLOCKS_RANGE=0..2999
+BLOCKS_COMMIT=51240a8641426e8f4a48cac49da0a8accbb97224
+BLOCKS_RESULT=PASS blocks=30 bcids=3000
+INSPECT_RESULT=PASS
+tempo=425.78 s memoria_max=512324 kB
+exit=0
+== sem-block-15
+BLOCKS_RANGE=0..2999
+BLOCKS_COMMIT=51240a8641426e8f4a48cac49da0a8accbb97224
+BLOCKS_RESULT=FAIL failures=1
+INSPECT_RESULT=FAIL
+[FAIL] lacuna: BCIDs 1500 a 1599 ausentes entre <producao>/block-14.root e <producao>/block-16.root
+tempo=410.30 s memoria_max=539880 kB
+exit=1
+== block-03-repetido
+BLOCKS_RANGE=0..2999
+BLOCKS_COMMIT=51240a8641426e8f4a48cac49da0a8accbb97224
+BLOCKS_RESULT=FAIL failures=2
+INSPECT_RESULT=FAIL
+[FAIL] a lista repete um arquivo
+[FAIL] sobreposição: <producao>/block-03.root começa em 300, antes do fim de <producao>/block-03.root (399)
+tempo=450.27 s memoria_max=513484 kB
+exit=1
+== bloco-de-outro-commit
+BLOCKS_RANGE=0..3000
+BLOCKS_COMMIT=51240a8641426e8f4a48cac49da0a8accbb97224
+BLOCKS_RESULT=FAIL failures=4
+INSPECT_RESULT=FAIL
+[FAIL] metadata.git_commit difere: <scratch>/acc162/prod/other-commit-3000.root tem '9aa804c9d1fbfba61058e6e801cdcb1f71e954fc', <producao>/block-00.root tem '51240a8641426e8f4a48cac49da0a8accbb97224'
+[FAIL] metadata.git_describe difere: <scratch>/acc162/prod/other-commit-3000.root tem 'cycle-15-reorganization-3-g9aa804c', <producao>/block-00.root tem 'cycle-14.1-pre-reorganization'
+[FAIL] metadata.pythia_config difere: <scratch>/acc162/prod/other-commit-3000.root tem '<scratch>/repo/config/pythia_minbias.cmnd', <producao>/block-00.root tem '<disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/config/pythia_minbias.cmnd'
+[FAIL] normalized_config difere fora das linhas operacionais: <scratch>/acc162/prod/other-commit-3000.root contra <producao>/block-00.root
+tempo=423.78 s memoria_max=540068 kB
+exit=1
+blocos listados na completa: 30
+2026-12-14T20:24:16-03:00
+
+### producao-completa.log
++ root -l -b -q <scratch>/repo/scripts/check_blocks.C("/tmp/tmpzcxmodb4/blocks.txt")
+
+Processing <scratch>/repo/scripts/check_blocks.C("/tmp/tmpzcxmodb4/blocks.txt")...
+BLOCK 0 bcid=0..99 events=100 file=<producao>/block-00.root
+BLOCK 1 bcid=100..199 events=100 file=<producao>/block-01.root
+BLOCK 2 bcid=200..299 events=100 file=<producao>/block-02.root
+BLOCK 3 bcid=300..399 events=100 file=<producao>/block-03.root
+BLOCK 4 bcid=400..499 events=100 file=<producao>/block-04.root
+BLOCK 5 bcid=500..599 events=100 file=<producao>/block-05.root
+BLOCK 6 bcid=600..699 events=100 file=<producao>/block-06.root
+BLOCK 7 bcid=700..799 events=100 file=<producao>/block-07.root
+BLOCK 8 bcid=800..899 events=100 file=<producao>/block-08.root
+BLOCK 9 bcid=900..999 events=100 file=<producao>/block-09.root
+BLOCK 10 bcid=1000..1099 events=100 file=<producao>/block-10.root
+BLOCK 11 bcid=1100..1199 events=100 file=<producao>/block-11.root
+BLOCK 12 bcid=1200..1299 events=100 file=<producao>/block-12.root
+BLOCK 13 bcid=1300..1399 events=100 file=<producao>/block-13.root
+BLOCK 14 bcid=1400..1499 events=100 file=<producao>/block-14.root
+BLOCK 15 bcid=1500..1599 events=100 file=<producao>/block-15.root
+BLOCK 16 bcid=1600..1699 events=100 file=<producao>/block-16.root
+BLOCK 17 bcid=1700..1799 events=100 file=<producao>/block-17.root
+BLOCK 18 bcid=1800..1899 events=100 file=<producao>/block-18.root
+BLOCK 19 bcid=1900..1999 events=100 file=<producao>/block-19.root
+BLOCK 20 bcid=2000..2099 events=100 file=<producao>/block-20.root
+BLOCK 21 bcid=2100..2199 events=100 file=<producao>/block-21.root
+BLOCK 22 bcid=2200..2299 events=100 file=<producao>/block-22.root
+BLOCK 23 bcid=2300..2399 events=100 file=<producao>/block-23.root
+BLOCK 24 bcid=2400..2499 events=100 file=<producao>/block-24.root
+BLOCK 25 bcid=2500..2599 events=100 file=<producao>/block-25.root
+BLOCK 26 bcid=2600..2699 events=100 file=<producao>/block-26.root
+BLOCK 27 bcid=2700..2799 events=100 file=<producao>/block-27.root
+BLOCK 28 bcid=2800..2899 events=100 file=<producao>/block-28.root
+BLOCK 29 bcid=2900..2999 events=100 file=<producao>/block-29.root
+BLOCKS_RANGE=0..2999
+BLOCKS_COMMIT=51240a8641426e8f4a48cac49da0a8accbb97224
+BLOCKS_RESULT=PASS blocks=30 bcids=3000
+INSPECT_RESULT=PASS
+
+### sem-block-15.log
++ root -l -b -q <scratch>/repo/scripts/check_blocks.C("/tmp/tmpmcx8ookl/blocks.txt")
+
+Processing <scratch>/repo/scripts/check_blocks.C("/tmp/tmpmcx8ookl/blocks.txt")...
+BLOCK 0 bcid=0..99 events=100 file=<producao>/block-00.root
+BLOCK 1 bcid=100..199 events=100 file=<producao>/block-01.root
+BLOCK 2 bcid=200..299 events=100 file=<producao>/block-02.root
+BLOCK 3 bcid=300..399 events=100 file=<producao>/block-03.root
+BLOCK 4 bcid=400..499 events=100 file=<producao>/block-04.root
+BLOCK 5 bcid=500..599 events=100 file=<producao>/block-05.root
+BLOCK 6 bcid=600..699 events=100 file=<producao>/block-06.root
+BLOCK 7 bcid=700..799 events=100 file=<producao>/block-07.root
+BLOCK 8 bcid=800..899 events=100 file=<producao>/block-08.root
+BLOCK 9 bcid=900..999 events=100 file=<producao>/block-09.root
+BLOCK 10 bcid=1000..1099 events=100 file=<producao>/block-10.root
+BLOCK 11 bcid=1100..1199 events=100 file=<producao>/block-11.root
+BLOCK 12 bcid=1200..1299 events=100 file=<producao>/block-12.root
+BLOCK 13 bcid=1300..1399 events=100 file=<producao>/block-13.root
+BLOCK 14 bcid=1400..1499 events=100 file=<producao>/block-14.root
+BLOCK 15 bcid=1600..1699 events=100 file=<producao>/block-16.root
+[FAIL] lacuna: BCIDs 1500 a 1599 ausentes entre <producao>/block-14.root e <producao>/block-16.root
+BLOCK 16 bcid=1700..1799 events=100 file=<producao>/block-17.root
+BLOCK 17 bcid=1800..1899 events=100 file=<producao>/block-18.root
+BLOCK 18 bcid=1900..1999 events=100 file=<producao>/block-19.root
+BLOCK 19 bcid=2000..2099 events=100 file=<producao>/block-20.root
+BLOCK 20 bcid=2100..2199 events=100 file=<producao>/block-21.root
+BLOCK 21 bcid=2200..2299 events=100 file=<producao>/block-22.root
+BLOCK 22 bcid=2300..2399 events=100 file=<producao>/block-23.root
+BLOCK 23 bcid=2400..2499 events=100 file=<producao>/block-24.root
+BLOCK 24 bcid=2500..2599 events=100 file=<producao>/block-25.root
+BLOCK 25 bcid=2600..2699 events=100 file=<producao>/block-26.root
+BLOCK 26 bcid=2700..2799 events=100 file=<producao>/block-27.root
+BLOCK 27 bcid=2800..2899 events=100 file=<producao>/block-28.root
+BLOCK 28 bcid=2900..2999 events=100 file=<producao>/block-29.root
+BLOCKS_RANGE=0..2999
+BLOCKS_COMMIT=51240a8641426e8f4a48cac49da0a8accbb97224
+BLOCKS_RESULT=FAIL failures=1
+INSPECT_RESULT=FAIL
+
+### block-03-repetido.log
++ root -l -b -q <scratch>/repo/scripts/check_blocks.C("/tmp/tmpeq18wr0l/blocks.txt")
+
+Processing <scratch>/repo/scripts/check_blocks.C("/tmp/tmpeq18wr0l/blocks.txt")...
+[FAIL] a lista repete um arquivo
+BLOCK 0 bcid=0..99 events=100 file=<producao>/block-00.root
+BLOCK 1 bcid=100..199 events=100 file=<producao>/block-01.root
+BLOCK 2 bcid=200..299 events=100 file=<producao>/block-02.root
+BLOCK 3 bcid=300..399 events=100 file=<producao>/block-03.root
+BLOCK 4 bcid=300..399 events=100 file=<producao>/block-03.root
+[FAIL] sobreposição: <producao>/block-03.root começa em 300, antes do fim de <producao>/block-03.root (399)
+BLOCK 5 bcid=400..499 events=100 file=<producao>/block-04.root
+BLOCK 6 bcid=500..599 events=100 file=<producao>/block-05.root
+BLOCK 7 bcid=600..699 events=100 file=<producao>/block-06.root
+BLOCK 8 bcid=700..799 events=100 file=<producao>/block-07.root
+BLOCK 9 bcid=800..899 events=100 file=<producao>/block-08.root
+BLOCK 10 bcid=900..999 events=100 file=<producao>/block-09.root
+BLOCK 11 bcid=1000..1099 events=100 file=<producao>/block-10.root
+BLOCK 12 bcid=1100..1199 events=100 file=<producao>/block-11.root
+BLOCK 13 bcid=1200..1299 events=100 file=<producao>/block-12.root
+BLOCK 14 bcid=1300..1399 events=100 file=<producao>/block-13.root
+BLOCK 15 bcid=1400..1499 events=100 file=<producao>/block-14.root
+BLOCK 16 bcid=1500..1599 events=100 file=<producao>/block-15.root
+BLOCK 17 bcid=1600..1699 events=100 file=<producao>/block-16.root
+BLOCK 18 bcid=1700..1799 events=100 file=<producao>/block-17.root
+BLOCK 19 bcid=1800..1899 events=100 file=<producao>/block-18.root
+BLOCK 20 bcid=1900..1999 events=100 file=<producao>/block-19.root
+BLOCK 21 bcid=2000..2099 events=100 file=<producao>/block-20.root
+BLOCK 22 bcid=2100..2199 events=100 file=<producao>/block-21.root
+BLOCK 23 bcid=2200..2299 events=100 file=<producao>/block-22.root
+BLOCK 24 bcid=2300..2399 events=100 file=<producao>/block-23.root
+BLOCK 25 bcid=2400..2499 events=100 file=<producao>/block-24.root
+BLOCK 26 bcid=2500..2599 events=100 file=<producao>/block-25.root
+BLOCK 27 bcid=2600..2699 events=100 file=<producao>/block-26.root
+BLOCK 28 bcid=2700..2799 events=100 file=<producao>/block-27.root
+BLOCK 29 bcid=2800..2899 events=100 file=<producao>/block-28.root
+BLOCK 30 bcid=2900..2999 events=100 file=<producao>/block-29.root
+BLOCKS_RANGE=0..2999
+BLOCKS_COMMIT=51240a8641426e8f4a48cac49da0a8accbb97224
+BLOCKS_RESULT=FAIL failures=2
+INSPECT_RESULT=FAIL
+
+### bloco-de-outro-commit.log
++ root -l -b -q <scratch>/repo/scripts/check_blocks.C("/tmp/tmpi0in48qs/blocks.txt")
+
+Processing <scratch>/repo/scripts/check_blocks.C("/tmp/tmpi0in48qs/blocks.txt")...
+BLOCK 0 bcid=0..99 events=100 file=<producao>/block-00.root
+BLOCK 1 bcid=100..199 events=100 file=<producao>/block-01.root
+BLOCK 2 bcid=200..299 events=100 file=<producao>/block-02.root
+BLOCK 3 bcid=300..399 events=100 file=<producao>/block-03.root
+BLOCK 4 bcid=400..499 events=100 file=<producao>/block-04.root
+BLOCK 5 bcid=500..599 events=100 file=<producao>/block-05.root
+BLOCK 6 bcid=600..699 events=100 file=<producao>/block-06.root
+BLOCK 7 bcid=700..799 events=100 file=<producao>/block-07.root
+BLOCK 8 bcid=800..899 events=100 file=<producao>/block-08.root
+BLOCK 9 bcid=900..999 events=100 file=<producao>/block-09.root
+BLOCK 10 bcid=1000..1099 events=100 file=<producao>/block-10.root
+BLOCK 11 bcid=1100..1199 events=100 file=<producao>/block-11.root
+BLOCK 12 bcid=1200..1299 events=100 file=<producao>/block-12.root
+BLOCK 13 bcid=1300..1399 events=100 file=<producao>/block-13.root
+BLOCK 14 bcid=1400..1499 events=100 file=<producao>/block-14.root
+BLOCK 15 bcid=1500..1599 events=100 file=<producao>/block-15.root
+BLOCK 16 bcid=1600..1699 events=100 file=<producao>/block-16.root
+BLOCK 17 bcid=1700..1799 events=100 file=<producao>/block-17.root
+BLOCK 18 bcid=1800..1899 events=100 file=<producao>/block-18.root
+BLOCK 19 bcid=1900..1999 events=100 file=<producao>/block-19.root
+BLOCK 20 bcid=2000..2099 events=100 file=<producao>/block-20.root
+BLOCK 21 bcid=2100..2199 events=100 file=<producao>/block-21.root
+BLOCK 22 bcid=2200..2299 events=100 file=<producao>/block-22.root
+BLOCK 23 bcid=2300..2399 events=100 file=<producao>/block-23.root
+BLOCK 24 bcid=2400..2499 events=100 file=<producao>/block-24.root
+BLOCK 25 bcid=2500..2599 events=100 file=<producao>/block-25.root
+BLOCK 26 bcid=2600..2699 events=100 file=<producao>/block-26.root
+BLOCK 27 bcid=2700..2799 events=100 file=<producao>/block-27.root
+BLOCK 28 bcid=2800..2899 events=100 file=<producao>/block-28.root
+BLOCK 29 bcid=2900..2999 events=100 file=<producao>/block-29.root
+BLOCK 30 bcid=3000..3000 events=1 file=<scratch>/acc162/prod/other-commit-3000.root
+[FAIL] metadata.git_commit difere: <scratch>/acc162/prod/other-commit-3000.root tem '9aa804c9d1fbfba61058e6e801cdcb1f71e954fc', <producao>/block-00.root tem '51240a8641426e8f4a48cac49da0a8accbb97224'
+[FAIL] metadata.git_describe difere: <scratch>/acc162/prod/other-commit-3000.root tem 'cycle-15-reorganization-3-g9aa804c', <producao>/block-00.root tem 'cycle-14.1-pre-reorganization'
+[FAIL] metadata.pythia_config difere: <scratch>/acc162/prod/other-commit-3000.root tem '<scratch>/repo/config/pythia_minbias.cmnd', <producao>/block-00.root tem '<disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/config/pythia_minbias.cmnd'
+[FAIL] normalized_config difere fora das linhas operacionais: <scratch>/acc162/prod/other-commit-3000.root contra <producao>/block-00.root
+BLOCKS_RANGE=0..3000
+BLOCKS_COMMIT=51240a8641426e8f4a48cac49da0a8accbb97224
+BLOCKS_RESULT=FAIL failures=4
+INSPECT_RESULT=FAIL
