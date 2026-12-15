@@ -130,7 +130,7 @@ cd /caminho/para/MinBias-Pythia-Geant4
 \section{Interface: \texttt{minbias}}
 
 O simulador é operado pelo script \texttt{minbias}, na raiz do repositório,
-com quatro subcomandos:
+com cinco subcomandos:
 
 \begin{longtable}{>{\ttfamily}p{3.2cm} p{11.8cm}}
 \toprule
@@ -141,6 +141,7 @@ build & Reconfigura o CMake e compila em \texttt{build/}. \\
 run & Executa \texttt{build/pythia\_geant} com o build existente, sem compilar. \\
 check & Verifica ambiente, build e reprodutibilidade com o smoke. \\
 inspect & Resume, audita e compara arquivos ROOT. \\
+overlay & Soma a cada BC os depósitos dos BCs vizinhos. \\
 \bottomrule
 \end{longtable}
 
@@ -223,6 +224,24 @@ todos, inclusive \texttt{git\_commit}, exceto os campos operacionais
 \texttt{output\_file}, \texttt{config\_file} e as linhas correspondentes de
 \texttt{normalized\_config}). Lê só a coluna \texttt{bcid} e a
 \texttt{metadata} e não junta os blocos num arquivo.
+
+\subsection{Pile-up fora do tempo: \texttt{minbias overlay}}
+
+\begin{lstlisting}[style=shell]
+./minbias overlay outputs/block-*.root --before 2 --after 1 \
+    --output outputs/overlay-2-1.root
+\end{lstlisting}
+
+Soma, para cada BC alvo, os depósitos dos BCs vizinhos, de
+\texttt{--before} BCs antes a \texttt{--after} BCs depois. Primeiro confere
+os arquivos com \texttt{scripts/check\_blocks.C}; depois roda
+\texttt{scripts/overlay\_bcs.C}. A saída é um arquivo ROOT novo, com a
+árvore \texttt{overlay} (uma linha por BC alvo, BC de origem e célula, com a
+energia somada nos subeventos e os tempos no relógio do BC alvo, deslocados
+em \texttt{offset} vezes \texttt{--spacing-ns}, 25~ns por padrão) e a árvore
+\texttt{overlay\_metadata}. BCs alvo cuja janela sai da produção não são
+escritos. Forma de pulso, ruído e janela de integração ficam com a
+ferramenta de digitização.
 
 \section{Opções de \texttt{minbias run}}
 

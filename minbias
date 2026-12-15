@@ -7,6 +7,7 @@ Subcomandos:
   minbias check [--full]              verificação rápida ou completa
   minbias inspect ARQUIVO [--against REFERÊNCIA]
   minbias inspect --blocks ARQUIVO [ARQUIVO ...]
+  minbias overlay ARQUIVO [ARQUIVO ...] --before N --after N --output SAÍDA
 
 O binário build/pythia_geant continua aceitando todas as opções antigas
 (inclusive --particle-* e --generator-mode, usadas pelas campanhas
@@ -77,6 +78,13 @@ def non_negative_finite_float(text: str) -> float:
     return value
 
 
+def positive_finite_float(text: str) -> float:
+    value = non_negative_finite_float(text)
+    if value == 0.0:
+        raise argparse.ArgumentTypeError(f"precisa ser positivo: {text}")
+    return value
+
+
 def safe_path(text: str) -> Path:
     # Os caminhos vão para dentro de chamadas de macro do ROOT entre aspas.
     if '"' in text or "\\" in text:
@@ -131,6 +139,20 @@ def build_parser() -> argparse.ArgumentParser:
     inspect.add_argument("--blocks", action="store_true",
                          help="verifica se os arquivos formam uma produção "
                               "dividida em blocos com --first-bcid")
+
+    overlay = commands.add_parser(
+        "overlay", help="soma a cada BC os depósitos dos BCs vizinhos")
+    overlay.add_argument("file", type=safe_path, metavar="ARQUIVO", nargs="+",
+                         help="blocos de uma produção, em qualquer ordem")
+    overlay.add_argument("--before", type=non_negative_int, required=True,
+                         help="BCs anteriores ao alvo na janela")
+    overlay.add_argument("--after", type=non_negative_int, required=True,
+                         help="BCs posteriores ao alvo na janela")
+    overlay.add_argument("--spacing-ns", type=positive_finite_float,
+                         default=25.0,
+                         help="espaçamento entre bunches em ns (padrão: 25)")
+    overlay.add_argument("--output", type=safe_path, required=True,
+                         help="arquivo ROOT de saída; não pode existir")
     return parser
 
 
@@ -362,11 +384,40 @@ def command_inspect(args: argparse.Namespace) -> int:
     return 0 if passed else 1
 
 
+def command_overlay(args: argparse.Namespace) -> int:
+    require_tools(("root", "git"))
+    paths = [absolute_from_cwd(path) for path in args.file]
+    for path in paths:
+        if not path.is_file():
+            raise MinbiasError(f"arquivo não encontrado: {path}")
+    output = absolute_from_cwd(args.output)
+    if output.exists():
+        raise MinbiasError(f"a saída já existe: {output}")
+    if not output.parent.is_dir():
+        raise MinbiasError(f"pasta da saída não existe: {output.parent}")
+    with tempfile.TemporaryDirectory() as temporary:
+        listing = Path(temporary) / "blocks.txt"
+        listing.write_text("".join(f"{path}\n" for path in paths),
+                           encoding="utf-8")
+        blocks, _ = root_result(root_macro("check_blocks.C", str(listing)),
+                                "BLOCKS_RESULT")
+        passed = False
+        if blocks:
+            passed, _ = root_result(
+                root_macro("overlay_bcs.C", str(listing), str(output),
+                           str(args.before), str(args.after),
+                           repr(args.spacing_ns), head_commit()),
+                "OVERLAY_RESULT")
+    print(f"OVERLAY_RESULT={'PASS' if passed else 'FAIL'}")
+    return 0 if passed else 1
+
+
 COMMANDS = {
     "build": command_build,
     "run": command_run,
     "check": command_check,
     "inspect": command_inspect,
+    "overlay": command_overlay,
 }
 
 

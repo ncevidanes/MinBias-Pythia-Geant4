@@ -15,7 +15,7 @@ PYTHIA 8 → primárias Geant4 → calorímetro de amostragem → ROOT
 ```
 
 O simulador é operado pelo comando `minbias`, na raiz do repositório, com
-quatro subcomandos: `build`, `run`, `check` e `inspect`. Internamente, cada
+cinco subcomandos: `build`, `run`, `check`, `inspect` e `overlay`. Internamente, cada
 classe continua tendo uma responsabilidade: configuração, geração, geometria,
 transporte, scoring e persistência.
 
@@ -152,6 +152,32 @@ qualquer ordem, e verifica se formam uma produção dividida com
 Lê só a coluna `bcid` e a `metadata`, sem carregar os arquivos na memória, e
 não junta os blocos num arquivo. Não substitui `audit_root.C`, que confere o
 esquema de cada arquivo.
+
+### `minbias overlay`
+
+```bash
+./minbias overlay outputs/block-*.root --before 2 --after 1 \
+    --output outputs/overlay-2-1.root
+```
+
+Soma, para cada BC alvo, os depósitos dos BCs vizinhos, de `--before` BCs
+antes a `--after` BCs depois (pile-up fora do tempo, lacuna 1). Primeiro
+roda `scripts/check_blocks.C` e só segue se os arquivos formarem uma
+produção única; depois roda `scripts/overlay_bcs.C`.
+
+A saída é um arquivo ROOT novo; os arquivos de produção não mudam. A árvore
+`overlay` tem uma linha por BC alvo, BC de origem e célula: `target_bcid`,
+`offset` (origem menos alvo), `source_bcid`, as colunas de célula de `hits`,
+`edep_mev` somada nos subeventos, `time_mean_ns` (média ponderada pela
+energia) e `time_first_ns`. Os dois tempos ficam no relógio do BC alvo: o
+macro soma `offset × --spacing-ns` (25 ns por padrão). A árvore
+`overlay_metadata` guarda a janela, o espaçamento, os arquivos de entrada, o
+commit deles e o da ferramenta.
+
+BCs alvo cuja janela sai da produção não são escritos; a contagem aparece
+em `OVERLAY_TARGETS`. Forma de pulso, ruído e janela de integração ficam
+com a ferramenta de digitização. Termina com `OVERLAY_RESULT=PASS` ou
+`FAIL`. A saída não pode existir.
 
 ### Chamada direta e `run.sh`
 
