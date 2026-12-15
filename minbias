@@ -6,6 +6,7 @@ Subcomandos:
   minbias run [opções]                executa build/pythia_geant, sem compilar
   minbias check [--full]              verificação rápida ou completa
   minbias inspect ARQUIVO [--against REFERÊNCIA]
+  minbias inspect --blocks ARQUIVO [ARQUIVO ...]
 
 O binário build/pythia_geant continua aceitando todas as opções antigas
 (inclusive --particle-* e --generator-mode, usadas pelas campanhas
@@ -21,6 +22,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Sequence
@@ -122,10 +124,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     inspect = commands.add_parser(
         "inspect", help="resume, audita e compara arquivos ROOT")
-    inspect.add_argument("file", type=safe_path, metavar="ARQUIVO")
+    inspect.add_argument("file", type=safe_path, metavar="ARQUIVO", nargs="+")
     inspect.add_argument("--against", type=safe_path, metavar="REFERÊNCIA",
                          help="compara ARQUIVO com REFERÊNCIA, sem "
                               + CANONICAL_EXCLUSIONS)
+    inspect.add_argument("--blocks", action="store_true",
+                         help="verifica se os arquivos formam uma produção "
+                              "dividida em blocos com --first-bcid")
     return parser
 
 
@@ -313,9 +318,30 @@ def command_check(args: argparse.Namespace) -> int:
     return 0 if passed else 1
 
 
+def command_inspect_blocks(args: argparse.Namespace) -> int:
+    if args.against is not None:
+        raise MinbiasError("--blocks não aceita --against")
+    paths = [absolute_from_cwd(path) for path in args.file]
+    for path in paths:
+        if not path.is_file():
+            raise MinbiasError(f"arquivo não encontrado: {path}")
+    with tempfile.TemporaryDirectory() as temporary:
+        listing = Path(temporary) / "blocks.txt"
+        listing.write_text("".join(f"{path}\n" for path in paths),
+                           encoding="utf-8")
+        passed, _ = root_result(root_macro("check_blocks.C", str(listing)),
+                                "BLOCKS_RESULT")
+    print(f"INSPECT_RESULT={'PASS' if passed else 'FAIL'}")
+    return 0 if passed else 1
+
+
 def command_inspect(args: argparse.Namespace) -> int:
     require_tools(("root",))
-    target = absolute_from_cwd(args.file)
+    if args.blocks:
+        return command_inspect_blocks(args)
+    if len(args.file) != 1:
+        raise MinbiasError("inspect recebe um arquivo; para vários, use --blocks")
+    target = absolute_from_cwd(args.file[0])
     files = [target]
     if args.against is not None:
         files.append(absolute_from_cwd(args.against))

@@ -204,6 +204,7 @@ Com \texttt{--full}, acrescenta o CTest completo e
 \begin{lstlisting}[style=shell]
 ./minbias inspect outputs/meu_minbias.root
 ./minbias inspect depois.root --against antes.root
+./minbias inspect --blocks outputs/block-*.root
 \end{lstlisting}
 
 Executa \texttt{scripts/inspect\_root.C} e \texttt{scripts/audit\_root.C}. Com
@@ -212,6 +213,16 @@ Executa \texttt{scripts/inspect\_root.C} e \texttt{scripts/audit\_root.C}. Com
 \texttt{generator} precisam ser idênticos bit a bit, e \texttt{metadata}
 também, exceto \texttt{git\_commit} e \texttt{git\_describe}. Termina com
 \texttt{INSPECT\_RESULT=PASS} ou \texttt{FAIL}.
+
+Com \texttt{--blocks}, executa \texttt{scripts/check\_blocks.C} sobre os
+arquivos, em qualquer ordem, e verifica se formam uma produção dividida com
+\texttt{--first-bcid}: cada bloco cobre exatamente seus BCIDs, os blocos são
+contíguos, sem lacuna nem sobreposição, e a \texttt{metadata} é igual em
+todos, inclusive \texttt{git\_commit}, exceto os campos operacionais
+(\texttt{events}, \texttt{first\_bcid}, \texttt{threads},
+\texttt{output\_file}, \texttt{config\_file} e as linhas correspondentes de
+\texttt{normalized\_config}). Lê só a coluna \texttt{bcid} e a
+\texttt{metadata} e não junta os blocos num arquivo.
 
 \section{Opções de \texttt{minbias run}}
 
@@ -625,7 +636,7 @@ Por isso uma produção longa pode ser dividida em blocos independentes, com
 
 Os dois blocos juntos reproduzem os BCIDs 0 a 199 de uma execução única com a
 mesma configuração. Os blocos não podem se sobrepor nem deixar BCIDs de fora;
-isso fica a cargo de quem os define.
+\texttt{minbias inspect --blocks outputs/block-*.root} confere isso.
 
 Para comparar duas execuções que deveriam ser cientificamente idênticas, use
 \texttt{minbias inspect B.root --against A.root}. Se elas diferirem no número
