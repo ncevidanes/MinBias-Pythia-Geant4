@@ -69,12 +69,13 @@ suite.
 The expected registered CTest count is:
 
 ```text
-40
+41
 ```
 
 The Cycle 13.7 baseline had 36 tests. Cycle 15 added
 `compare_root_exclusions` (PR 15.1) and `minbias_cli` (PR 15.2), PR 16.1 added
-`build_info_generation` and PR 16.2 added `check_blocks`. Of the 40
+`build_info_generation`, PR 16.2 added `check_blocks` and PR 17.1 added
+`overlay_bcs`. Of the 41
 tests, 20 exercise historical validation code under `validation/`; the list
 is in `docs/VALIDATION.md`, section 2.
 
@@ -97,7 +98,7 @@ ctest \
 The quality contract requires:
 
 ```text
-configured tests: 40
+configured tests: 41
 failed tests: 0
 ```
 
@@ -210,7 +211,7 @@ ctest \
 ```
 
 The lightweight suite complements rather than replaces the full
-scientific build and its canonical 40-test CTest suite.
+scientific build and its canonical 41-test CTest suite.
 
 ## 7. clang-format gate
 
@@ -278,7 +279,7 @@ AddressSanitizer and UndefinedBehaviorSanitizer are permanent tracked quality ga
 
 The top-level CMake option `PYTHIA_ENABLE_SANITIZERS` is disabled by default and enables `-fsanitize=address,undefined`, `-fno-omit-frame-pointer` and `-fno-sanitize-recover=all` for supported GNU GCC and Clang builds.
 
-The permanent CI implementation is `.github/workflows/sanitizer-ci.yml`. It uses the controlled HEP environment and requires the canonical 40-test full-project CTest inventory.
+The permanent CI implementation is `.github/workflows/sanitizer-ci.yml`. It uses the controlled HEP environment and requires the canonical 41-test full-project CTest inventory.
 
 ASan and UBSan operate in fail-fast mode. LeakSanitizer reporting is disabled because the executable links against externally built HEP libraries whose process-lifetime allocations are outside this repository ownership boundary. Address-safety checks remain enabled.
 
@@ -308,16 +309,16 @@ COVERAGE_ENFORCE_BASELINE=1
 The canonical baseline identifier is:
 
 ```text
-cycle-16.2
+cycle-17.1
 ```
 
 It derives from `cycle-13.6F2-R1A-R1`; the global counts changed in PR
-15.7 and the CTest count in PRs 16.1 and 16.2.
+15.7 and the CTest count in PRs 16.1, 16.2 and 17.1.
 
 The baseline expects:
 
 ```text
-CTest count: 40
+CTest count: 41
 
 global lines:
   total:    1935
@@ -502,7 +503,7 @@ No single layer should be interpreted as replacing all others.
 
 The numerical guards documented here correspond to the Cycle 13.7
 repository baseline, with the CTest count updated in Cycle 15 (36 to 38) in PR 16.1
-(38 to 39) and in PR 16.2 (39 to 40).
+(38 to 39), in PR 16.2 (39 to 40) and in PR 17.1 (40 to 41).
 The files moved to `validation/` in Cycle 15 remain tracked, compiled and
 tested. PR 15.7 added `--first-bcid` to `app/main.cc`: 4 new lines and 8
 new branches, all executed by the new CLI tests, which also reach the
@@ -513,7 +514,7 @@ BCID-range error in `Configuration::Validate` for the first time (1 line,
 Current structural expectations are:
 
 ```text
-full CTest tests:                  40
+full CTest tests:                  41
 tracked C/C++ files:               54
 lightweight C++ tests:             12
 lightweight Python tests:          15

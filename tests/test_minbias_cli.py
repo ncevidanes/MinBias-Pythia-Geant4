@@ -106,6 +106,14 @@ class ParsingTest(unittest.TestCase):
             ("run", "--first-bcid", "-1"), ("run", "--first-bcid", "abc"),
             ("run", "--first-bcid", "2.5"),
             ("build", "--jobs", "0"), ("check", "--jobs", "-1"),
+            ("overlay", "a.root", "--before", "-1", "--after", "1",
+             "--output", "o.root"),
+            ("overlay", "a.root", "--before", "1", "--after", "x",
+             "--output", "o.root"),
+            ("overlay", "a.root", "--before", "1", "--after", "1",
+             "--spacing-ns", "0", "--output", "o.root"),
+            ("overlay", "a.root", "--before", "1", "--after", "1",
+             "--spacing-ns", "nan", "--output", "o.root"),
         ]
         for case in cases:
             with self.subTest(case=case):
@@ -115,7 +123,12 @@ class ParsingTest(unittest.TestCase):
         for case in (("run", "--events"), ("run", "--config"),
                      ("run", "--first-bcid"),
                      ("build", "--jobs"), ("inspect",),
-                     ("inspect", "a.root", "--against")):
+                     ("inspect", "a.root", "--against"),
+                     ("overlay", "a.root", "--after", "1", "--output", "o.root"),
+                     ("overlay", "a.root", "--before", "1", "--output", "o.root"),
+                     ("overlay", "a.root", "--before", "1", "--after", "1"),
+                     ("overlay", "--before", "1", "--after", "1",
+                      "--output", "o.root")):
             with self.subTest(case=case):
                 parse_error(*case)
 
@@ -123,7 +136,11 @@ class ParsingTest(unittest.TestCase):
         for case in (("inspect", 'a".root'), ("inspect", "a.root",
                                                 "--against", "b\\c.root"),
                      ("inspect", "--blocks", "a.root", 'b".root'),
-                     ("run", "--output", 'x".root')):
+                     ("run", "--output", 'x".root'),
+                     ("overlay", 'a".root', "--before", "1", "--after", "1",
+                      "--output", "o.root"),
+                     ("overlay", "a.root", "--before", "1", "--after", "1",
+                      "--output", 'o".root')):
             with self.subTest(case=case):
                 self.assertIn("aspas", parse_error(*case))
 
@@ -138,6 +155,15 @@ class ParsingTest(unittest.TestCase):
         args = parse("inspect", "--blocks", "a.root", "b.root")
         self.assertEqual((args.file, args.blocks),
                          ([Path("a.root"), Path("b.root")], True))
+        args = parse("overlay", "b.root", "a.root", "--before", "2",
+                     "--after", "0", "--output", "o.root")
+        self.assertEqual((args.file, args.before, args.after, args.spacing_ns,
+                          args.output),
+                         ([Path("b.root"), Path("a.root")], 2, 0, 25.0,
+                          Path("o.root")))
+        args = parse("overlay", "a.root", "--before", "0", "--after", "1",
+                     "--spacing-ns", "12.5", "--output", "o.root")
+        self.assertEqual(args.spacing_ns, 12.5)
 
 
 class BuildCommitTest(unittest.TestCase):
@@ -217,7 +243,8 @@ class ScriptTest(unittest.TestCase):
                               text=True, check=False)
 
     def test_help(self) -> None:
-        for argv in ((), ("build",), ("run",), ("check",), ("inspect",)):
+        for argv in ((), ("build",), ("run",), ("check",), ("inspect",),
+                     ("overlay",)):
             with self.subTest(argv=argv):
                 result = self.run_script(*argv, "--help")
                 self.assertEqual(result.returncode, 0, result.stderr)
@@ -250,6 +277,14 @@ class ScriptTest(unittest.TestCase):
                  "--blocks não aceita --against"),
                 (("inspect", "--blocks", str(first), "/nao/existe.root"),
                  "arquivo não encontrado"),
+                (("overlay", str(first), "/nao/existe.root", "--before", "1",
+                  "--after", "1", "--output", str(Path(temporary) / "o.root")),
+                 "arquivo não encontrado"),
+                (("overlay", str(first), "--before", "1", "--after", "1",
+                  "--output", str(second)), "a saída já existe"),
+                (("overlay", str(first), "--before", "1", "--after", "1",
+                  "--output", "/nao/existe/o.root"),
+                 "pasta da saída não existe"),
             )
             for argv, message in cases:
                 with self.subTest(argv=argv):

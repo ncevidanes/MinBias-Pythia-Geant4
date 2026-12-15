@@ -655,6 +655,13 @@ if(BUILD_TESTING)
       "${PROJECT_SOURCE_DIR}/tests/test_check_blocks.py"
       --root "${ROOT_EXECUTABLE}"
   )
+
+  add_test(
+    NAME overlay_bcs
+    COMMAND "${Python3_EXECUTABLE}" -B
+      "${PROJECT_SOURCE_DIR}/tests/test_overlay_bcs.py"
+      --root "${ROOT_EXECUTABLE}"
+  )
 endif()
 
 install(TARGETS pythia_geant RUNTIME DESTINATION bin)

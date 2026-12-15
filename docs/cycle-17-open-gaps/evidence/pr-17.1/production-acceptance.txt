@@ -1,0 +1,25 @@
+commit da ferramenta: 04c60c28c4969a199cd763d7e1e2495ded7d71dd
+2026-12-15T19:33:19-03:00
+== overlay dos blocos 00 e 01, 2 antes e 1 depois
+exit=0
+BLOCKS_RESULT=PASS blocks=2 bcids=200
+OVERLAY_INPUT bcid=0..199 files=2
+OVERLAY_WINDOW before=2 after=1 spacing_ns=25
+OVERLAY_TARGETS written=197 omitted=3 rows=66566590
+OVERLAY_RESULT=PASS
+OVERLAY_RESULT=PASS
+tempo=232.36 s memoria_max=597824 kB
+tamanho_saida=1756034596 bytes
+tamanho_entrada=2427382600 bytes
+== conservação e tempo contra os hits originais
+VERIFY hits_rows=39847223 bcs_with_hits=200
+VERIFY overlay_rows=66566590 pairs=788 bad_offset=0 missing=0 max_rel_edep=4.3e-14 max_rel_energy_time=3.8e-14 max_abs_first_ns=3.55e-15
+VERIFY_RESULT=PASS
+tempo=91.36 s memoria_max=554316 kB
+== controle negativo: blocos 00 e 02 (lacuna 100 a 199)
+exit=1
+[FAIL] lacuna: BCIDs 100 a 199 ausentes entre <disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/outputs/cycle14-production/block-00.root e <disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/outputs/cycle14-production/block-02.root
+BLOCKS_RESULT=FAIL failures=1
+OVERLAY_RESULT=FAIL
+nenhuma saida criada
+2026-12-15T19:39:13-03:00

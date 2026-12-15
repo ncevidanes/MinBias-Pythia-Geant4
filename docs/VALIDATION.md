@@ -31,9 +31,9 @@ ctest --test-dir build -N
 ctest --test-dir build --output-on-failure
 ```
 
-Devem estar registrados e aprovados os 40 testes abaixo.
+Devem estar registrados e aprovados os 41 testes abaixo.
 
-Núcleo (20):
+Núcleo (21):
 
 - `particle_decision`;
 - `cell_segmentation`;
@@ -54,7 +54,8 @@ Núcleo (20):
 - `compare_root_exclusions`;
 - `minbias_cli`;
 - `build_info_generation`;
-- `check_blocks`.
+- `check_blocks`;
+- `overlay_bcs`.
 
 Validação histórica (20), com o código em `validation/`:
 
