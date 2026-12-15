@@ -149,8 +149,8 @@ V: verificado no código. D: dedução, com a base indicada.
 | 8 | Cobertura limitada a \|eta\| ≤ 1.8, sem EMEC, HEC e FCal. | V | `Configuration::Validate`, README |
 | 9 | O tune do PYTHIA não é fixado. | V/D | V: `pythia_minbias.cmnd` não tem `Tune:pp`. D: vale o padrão do PYTHIA 8.312 (Monash, segundo o manual, a conferir), não o A3 usado pelo ATLAS para pile-up |
 | 10 | μ é constante na execução, sem perfil bunch a bunch. | V | Um único `meanInteractions` |
-| 11 | Produção particionada sem `--first-bcid` na CLI e sem ferramenta de junção. | V/D | V para a CLI (`app/main.cc`). Para a junção, foram verificados apenas os nomes e cabeçalhos dos scripts |
-| 12 | `git_commit` é capturado no configure do CMake, não no build. | V | `CMakeLists.txt`, linha 110. Hoje `run.sh` sempre reconfigura; separar build de execução cria risco de proveniência defasada |
+| 11 | Produção particionada sem `--first-bcid` na CLI e sem ferramenta de junção. Resolvida: `--first-bcid` no PR 15.7 e `minbias inspect --blocks` no PR 16.2, que confere os blocos sem juntá-los (`docs/cycle-16-gaps-11-12/pr-16.2.md`). | V/D | V para a CLI (`app/main.cc`). Para a junção, foram verificados apenas os nomes e cabeçalhos dos scripts |
+| 12 | `git_commit` é capturado no configure do CMake, não no build. Resolvida no PR 16.1: `BuildInfo.hh` é regenerado a cada build (`docs/cycle-16-gaps-11-12/pr-16.1.md`). | V | `CMakeLists.txt`, linha 110. Hoje `run.sh` sempre reconfigura; separar build de execução cria risco de proveniência defasada |
 
 As lacunas 1 a 4, 7 e 9 mudam a física e, pela regra do contrato do Ciclo
 14.1, exigem revisão do contrato. Ficam para ciclos posteriores, fora desta
@@ -166,7 +166,8 @@ arquivos entra em `inspect`.
 minbias build --jobs 2
 ```
 
-Sempre reconfigura e compila, o que resolve a lacuna 12. `--jobs` substitui
+Sempre reconfigura e compila, o que contornava a lacuna 12; desde o PR 16.1 o
+`cmake --build` sozinho também atualiza o commit. `--jobs` substitui
 `BUILD_JOBS`.
 
 ```bash
