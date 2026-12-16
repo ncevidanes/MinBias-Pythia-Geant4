@@ -1,0 +1,10 @@
+baseline_git_commit=cc3f458bb50cdf7e8969176d987057888248f609
+feature_branch=master
+logical_cpus=12
+mem_total_kb=7293604
+mem_available_kb=2026196
+filesystem_available_kb=388076064
+cmake_version=cmake version 4.2.3
+root_version=6.36.06
+pythia_version=8.312
+geant4_version=11.3.2
