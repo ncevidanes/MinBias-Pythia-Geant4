@@ -514,8 +514,7 @@ int main() {
       try {
         (void)profiled.MuForBcid(10);
       } catch (const std::exception& error) {
-        missingThrew = std::string(error.what()).find(
-                           "BCID ausente do perfil de μ: 10") !=
+        missingThrew = std::string(error.what()).find("BCID ausente do perfil de μ: 10") !=
                        std::string::npos;
       }
       Require(missingThrew, "MuForBcid accepted a BCID outside the profile");
@@ -526,8 +525,7 @@ int main() {
       try {
         extended.Validate();
       } catch (const std::exception& error) {
-        extendedThrew = std::string(error.what()).find(
-                            "BCID ausente do perfil de μ: 10") !=
+        extendedThrew = std::string(error.what()).find("BCID ausente do perfil de μ: 10") !=
                         std::string::npos;
       }
       Require(extendedThrew,
