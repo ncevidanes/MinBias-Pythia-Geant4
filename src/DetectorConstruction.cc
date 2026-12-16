@@ -3,6 +3,8 @@
 #include "CalorimeterSD.hh"
 
 #include "G4AutoDelete.hh"
+#include "G4Material.hh"
+#include "G4ios.hh"
 #include "G4FieldManager.hh"
 #include "G4LogicalVolume.hh"
 #include "G4NistManager.hh"
@@ -69,6 +71,12 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
                                configuration_.upstreamMaterial);
     }
     const double inner = configuration_.upstreamInnerRadiusMm;
+    G4cout << "Material à frente: " << configuration_.upstreamMaterial
+           << ", X0 = " << material->GetRadlen() / mm
+           << " mm, espessura = " << configuration_.upstreamThicknessMm
+           << " mm = "
+           << configuration_.upstreamThicknessMm * mm / material->GetRadlen()
+           << " X0" << G4endl;
     auto* upstreamSolid =
         new G4Tubs("UpstreamSolid", inner * mm,
                    (inner + configuration_.upstreamThicknessMm) * mm,
