@@ -18,4 +18,4 @@ O `describe` é `cycle-16-gaps-11-12-23-g3496d7b`: o Ciclo 17 ainda não tem
 tag.
 
 Log completo: `evidence/release-audit-3496d7b/audit-release-master-3496d7b.txt`.
-Os caminhos locais aparecem como `<worktree>` e `<tmp>`.
+Os caminhos locais aparecem como `<worktree>` e `<home>`.
