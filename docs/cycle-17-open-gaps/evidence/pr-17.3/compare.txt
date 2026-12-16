@@ -1,0 +1,18 @@
+== A c1 contra B c1, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c2 contra B c2, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c4 contra B c4, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c5 contra B c5, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== B p1 (perfil 50) contra B c2, config_file,normalized_config
+COMPARE_EXCLUDED_METADATA=config_file,normalized_config
+COMPARE_RESULT=PASS
+== B p1 contra B c2, sem exclusão (controle: deve diferir só na metadata)
+[DIFF] metadata.config_file: tipo ou dimensão
+COMPARE_RESULT=FAIL differences=1

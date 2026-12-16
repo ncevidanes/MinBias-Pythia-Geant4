@@ -1,0 +1,27 @@
+== repeated
+exit=1
+Erro: <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/profile-repeated.txt:3002: BCID repetido no perfil de μ: 7
+== missing
+exit=1
+Erro: BCID ausente do perfil de μ: 1234
+== negative
+exit=1
+Erro: <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/profile-negative.txt:7: μ negativo no perfil: -1.0
+== fixed
+exit=1
+Erro: mu_profile exige interaction_mode = poisson
+== p1 válido, dry run (controle)
+exit=0
+mean_interactions = 50
+mu_profile = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/profile50.txt"
+mu_profile_sha256 = e9edbd5c047c4eb6eb89e26d220eb81abf2a84ef3f42e1e59bb3ba13d117fb19
+mean_interactions_ignored = true
+== p1 com --first-bcid 2990 --events 20 (passa do perfil)
+exit=1
+Erro: BCID ausente do perfil de μ: 3000
+== single_particle com mu_profile
+exit=1
+Erro: Não foi possível abrir o perfil de μ: <disco>/Doutorado/Pythia/minbias-cycle15-wt/validation/outputs/profile50.txt
+== single_particle com mu_profile (refeito, caminho ../../outputs)
+exit=1
+Erro: mu_profile exige generator_mode = pythia

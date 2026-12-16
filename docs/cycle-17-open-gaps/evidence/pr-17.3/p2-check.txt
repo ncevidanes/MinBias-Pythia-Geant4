@@ -1,0 +1,22 @@
+BC bcid=0 mu=0 requested=0 generated=0 hits=0 edep_mev=0
+BC bcid=1 mu=50 requested=63 generated=63 hits=292750 edep_mev=473134
+BC bcid=2 mu=10 requested=10 generated=10 hits=50294 edep_mev=77798.6
+BC bcid=3 mu=2.5 requested=1 generated=1 hits=516 edep_mev=986.615
+BC bcid=4 mu=0 requested=0 generated=0 hits=0 edep_mev=0
+BC bcid=5 mu=50 requested=53 generated=53 hits=229396 edep_mev=378021
+BC bcid=6 mu=10 requested=12 generated=12 hits=48581 edep_mev=75276.2
+BC bcid=7 mu=2.5 requested=1 generated=1 hits=0 edep_mev=0
+BC bcid=8 mu=0 requested=0 generated=0 hits=0 edep_mev=0
+BC bcid=9 mu=50 requested=51 generated=51 hits=198719 edep_mev=350682
+BC bcid=10 mu=10 requested=10 generated=10 hits=39420 edep_mev=67186.7
+BC bcid=11 mu=2.5 requested=5 generated=5 hits=29377 edep_mev=53148.4
+BC bcid=12 mu=0 requested=0 generated=0 hits=0 edep_mev=0
+BC bcid=13 mu=50 requested=50 generated=50 hits=187271 edep_mev=326600
+BC bcid=14 mu=10 requested=5 generated=5 hits=9850 edep_mev=11883.7
+BC bcid=15 mu=2.5 requested=2 generated=2 hits=0 edep_mev=0
+BC bcid=16 mu=0 requested=0 generated=0 hits=0 edep_mev=0
+BC bcid=17 mu=50 requested=41 generated=41 hits=150596 edep_mev=251861
+BC bcid=18 mu=10 requested=16 generated=16 hits=41165 edep_mev=64675
+BC bcid=19 mu=2.5 requested=0 generated=0 hits=0 edep_mev=0
+PROFILE_CHECK bcs=20 mu_zero=5 mu_50_vs_c2=5 other=10
+PROFILE_CHECK_RESULT=PASS

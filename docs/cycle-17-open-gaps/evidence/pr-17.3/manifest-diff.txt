@@ -1,0 +1,30 @@
+== A c1 contra B c1
+IGUAL
+== A c2 contra B c2
+IGUAL
+== A c4 contra B c4
+IGUAL
+== A c5 contra B c5
+IGUAL
+== B c2 contra B p1
+--- <disco>/Doutorado/Pythia/cycle17-acceptance/pr-17.3/B/c2.root.manifest.txt	2026-12-15 23:22:51.794965177 -0300
++++ <disco>/Doutorado/Pythia/cycle17-acceptance/pr-17.3/B/p1.root.manifest.txt	2026-12-16 00:02:33.220033103 -0300
+@@ -1,4 +1,4 @@
+-config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/production.conf"
++config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/acc-p1.conf"
+ generator_mode = pythia
+ events = 20
+ first_bcid = 0
+@@ -6,6 +6,9 @@
+ seed_base = 512
+ interaction_mode = poisson
+ mean_interactions = 50
++mu_profile = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/profile50.txt"
++mu_profile_sha256 = e9edbd5c047c4eb6eb89e26d220eb81abf2a84ef3f42e1e59bb3ba13d117fb19
++mean_interactions_ignored = true
+ fixed_interactions = 1
+ pythia_config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/pythia_minbias.cmnd"
+ physics_list = FTFP_BERT_ATL
+== sha256sum dos perfis
+e9edbd5c047c4eb6eb89e26d220eb81abf2a84ef3f42e1e59bb3ba13d117fb19  profile50.txt
+3be6af087a217c124a0ef333e74d6585cb34d22617356f22f66c166c4dd4c0bf  profile-mixed.txt
