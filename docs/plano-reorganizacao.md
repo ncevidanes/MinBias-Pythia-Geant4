@@ -160,8 +160,8 @@ reorganização.
 
 Quatro subcomandos. Em relação ao ponto de partida (`run`, `check`,
 `inspect`), a compilação ganha um comando próprio (`build`) e a comparação de
-arquivos entra em `inspect`. O PR 17.1 acrescentou um quinto, `overlay`
-(`docs/cycle-17-open-gaps/plan.md`).
+arquivos entra em `inspect`. O PR 17.1 acrescentou um quinto, `overlay`, e
+o PR 17.2 um sexto, `calibrate` (`docs/cycle-17-open-gaps/plan.md`).
 
 ```bash
 minbias build --jobs 2

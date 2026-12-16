@@ -114,6 +114,7 @@ class ParsingTest(unittest.TestCase):
              "--spacing-ns", "0", "--output", "o.root"),
             ("overlay", "a.root", "--before", "1", "--after", "1",
              "--spacing-ns", "nan", "--output", "o.root"),
+            ("calibrate", "a.root", "b.root", "--output", "o.root"),
         ]
         for case in cases:
             with self.subTest(case=case):
@@ -128,7 +129,11 @@ class ParsingTest(unittest.TestCase):
                      ("overlay", "a.root", "--before", "1", "--output", "o.root"),
                      ("overlay", "a.root", "--before", "1", "--after", "1"),
                      ("overlay", "--before", "1", "--after", "1",
-                      "--output", "o.root")):
+                      "--output", "o.root"),
+                     ("calibrate", "a.root"),
+                     ("calibrate", "--output", "o.root"),
+                     ("calibrate", "a.root", "--output", "o.root",
+                      "--table")):
             with self.subTest(case=case):
                 parse_error(*case)
 
@@ -140,7 +145,10 @@ class ParsingTest(unittest.TestCase):
                      ("overlay", 'a".root', "--before", "1", "--after", "1",
                       "--output", "o.root"),
                      ("overlay", "a.root", "--before", "1", "--after", "1",
-                      "--output", 'o".root')):
+                      "--output", 'o".root'),
+                     ("calibrate", 'a".root', "--output", "o.root"),
+                     ("calibrate", "a.root", "--output", "o.root",
+                      "--table", 't".csv')):
             with self.subTest(case=case):
                 self.assertIn("aspas", parse_error(*case))
 
@@ -164,6 +172,13 @@ class ParsingTest(unittest.TestCase):
         args = parse("overlay", "a.root", "--before", "0", "--after", "1",
                      "--spacing-ns", "12.5", "--output", "o.root")
         self.assertEqual(args.spacing_ns, 12.5)
+        args = parse("calibrate", "a.root", "--output", "o.root")
+        self.assertEqual((args.file, args.output, args.table),
+                         (Path("a.root"), Path("o.root"),
+                          minbias.DEFAULT_CALIBRATION_TABLE))
+        args = parse("calibrate", "a.root", "--output", "o.root",
+                     "--table", "t.csv")
+        self.assertEqual(args.table, Path("t.csv"))
 
 
 class BuildCommitTest(unittest.TestCase):
@@ -244,7 +259,7 @@ class ScriptTest(unittest.TestCase):
 
     def test_help(self) -> None:
         for argv in ((), ("build",), ("run",), ("check",), ("inspect",),
-                     ("overlay",)):
+                     ("overlay",), ("calibrate",)):
             with self.subTest(argv=argv):
                 result = self.run_script(*argv, "--help")
                 self.assertEqual(result.returncode, 0, result.stderr)
@@ -285,6 +300,13 @@ class ScriptTest(unittest.TestCase):
                 (("overlay", str(first), "--before", "1", "--after", "1",
                   "--output", "/nao/existe/o.root"),
                  "pasta da saída não existe"),
+                (("calibrate", "/nao/existe.root", "--output",
+                  str(Path(temporary) / "o.root")), "arquivo não encontrado"),
+                (("calibrate", str(first), "--output",
+                  str(Path(temporary) / "o.root"), "--table",
+                  "/nao/existe.csv"), "arquivo não encontrado"),
+                (("calibrate", str(first), "--output", str(second),
+                  "--table", str(first)), "a saída já existe"),
             )
             for argv, message in cases:
                 with self.subTest(argv=argv):

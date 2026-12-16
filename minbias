@@ -8,6 +8,7 @@ Subcomandos:
   minbias inspect ARQUIVO [--against REFERÊNCIA]
   minbias inspect --blocks ARQUIVO [ARQUIVO ...]
   minbias overlay ARQUIVO [ARQUIVO ...] --before N --after N --output SAÍDA
+  minbias calibrate ARQUIVO --output SAÍDA [--table TABELA]
 
 O binário build/pythia_geant continua aceitando todas as opções antigas
 (inclusive --particle-* e --generator-mode, usadas pelas campanhas
@@ -17,6 +18,7 @@ históricas via run.sh). Esta interface expõe só o caminho de minimum bias.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import math
 import os
 import re
@@ -33,6 +35,7 @@ BUILD_DIR = PROJECT_DIR / "build"
 BINARY_NAME = "pythia_geant"
 DEFAULT_RUN_CONFIG = PROJECT_DIR / "config" / "production.conf"
 SMOKE_CONFIG = PROJECT_DIR / "config" / "smoke.conf"
+DEFAULT_CALIBRATION_TABLE = PROJECT_DIR / "config" / "calibration.csv"
 CANONICAL_EXCLUSIONS = "git_commit,git_describe"
 
 BUILD_TOOLS = ("cmake", "git", "pythia8-config", "root-config", "geant4-config")
@@ -153,6 +156,17 @@ def build_parser() -> argparse.ArgumentParser:
                          help="espaçamento entre bunches em ns (padrão: 25)")
     overlay.add_argument("--output", type=safe_path, required=True,
                          help="arquivo ROOT de saída; não pode existir")
+
+    calibrate = commands.add_parser(
+        "calibrate", help="aplica as constantes de calibração a hits ou overlay")
+    calibrate.add_argument("file", type=safe_path, metavar="ARQUIVO",
+                           help="arquivo de produção ou saída de overlay")
+    calibrate.add_argument("--output", type=safe_path, required=True,
+                           help="arquivo ROOT de saída; não pode existir")
+    calibrate.add_argument("--table", type=safe_path,
+                           default=DEFAULT_CALIBRATION_TABLE,
+                           help="tabela de constantes "
+                                "(padrão: config/calibration.csv)")
     return parser
 
 
@@ -412,12 +426,34 @@ def command_overlay(args: argparse.Namespace) -> int:
     return 0 if passed else 1
 
 
+def command_calibrate(args: argparse.Namespace) -> int:
+    require_tools(("root", "git"))
+    source = absolute_from_cwd(args.file)
+    table = absolute_from_cwd(args.table)
+    output = absolute_from_cwd(args.output)
+    for path in (source, table):
+        if not path.is_file():
+            raise MinbiasError(f"arquivo não encontrado: {path}")
+    if output.exists():
+        raise MinbiasError(f"a saída já existe: {output}")
+    if not output.parent.is_dir():
+        raise MinbiasError(f"pasta da saída não existe: {output.parent}")
+    digest = hashlib.sha256(table.read_bytes()).hexdigest()
+    passed, _ = root_result(
+        root_macro("apply_calibration.C", str(source), str(output), str(table),
+                   digest, head_commit()),
+        "CALIBRATION_RESULT")
+    print(f"CALIBRATE_RESULT={'PASS' if passed else 'FAIL'}")
+    return 0 if passed else 1
+
+
 COMMANDS = {
     "build": command_build,
     "run": command_run,
     "check": command_check,
     "inspect": command_inspect,
     "overlay": command_overlay,
+    "calibrate": command_calibrate,
 }
 
 
