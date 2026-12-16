@@ -129,12 +129,17 @@ std::string WithProfile(const std::string& profile) {
                  "output = output.root\nmu_profile = " + profile);
 }
 
+// Os vetores do SHA-256 não são perfis válidos: o hash é calculado antes do
+// parsing, que deve recusar o conteúdo.
 std::string ProfileSha256(const std::filesystem::path& path) {
   std::string sha;
+  bool rejected = false;
   try {
     (void)pg::Configuration::ParseMuProfile(path, &sha);
   } catch (const std::exception&) {
+    rejected = true;
   }
+  Require(rejected, "SHA-256 vector accepted as a profile: " + path.string());
   return sha;
 }
 
@@ -467,7 +472,7 @@ int main() {
     // Perfil de μ por BCID (lacuna 10). A configuração válida cobre os
     // BCIDs 7 a 9.
     {
-      const auto dir = temporary.Path();
+      const auto& dir = temporary.Path();
       Require(configuration.muProfile.empty() &&
                   configuration.NormalizedText().find("mu_profile") ==
                       std::string::npos &&

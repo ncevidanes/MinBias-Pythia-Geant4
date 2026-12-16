@@ -167,6 +167,16 @@ std::string Sha256Hex(const std::string& data) {
   return hex;
 }
 
+// Erro de uma linha do perfil de μ: "arquivo:linha: motivo valor".
+[[noreturn]] void ThrowProfileError(const std::string& where,
+                                    const char* reason,
+                                    const std::string& value) {
+  std::string message = where;
+  message += reason;
+  message += value;
+  throw std::runtime_error(message);
+}
+
 }  // namespace
 
 std::map<int, double> Configuration::ParseMuProfile(
@@ -210,15 +220,13 @@ std::map<int, double> Configuration::ParseMuProfile(
       throw std::runtime_error(where + error.what());
     }
     if (bcid < 0) {
-      throw std::runtime_error(where + "BCID negativo no perfil de μ: " +
-                               bcidText);
+      ThrowProfileError(where, "BCID negativo no perfil de μ: ", bcidText);
     }
     if (mu < 0.0) {
-      throw std::runtime_error(where + "μ negativo no perfil: " + muText);
+      ThrowProfileError(where, "μ negativo no perfil: ", muText);
     }
     if (!profile.emplace(bcid, mu).second) {
-      throw std::runtime_error(where + "BCID repetido no perfil de μ: " +
-                               bcidText);
+      ThrowProfileError(where, "BCID repetido no perfil de μ: ", bcidText);
     }
   }
   if (profile.empty()) {
