@@ -2,9 +2,14 @@
 
 ## Situação do gate
 
-AGUARDANDO DECLARAÇÃO. A evidência abaixo foi produzida; o gate só fecha
-quando o responsável pelo projeto declarar, depois de lê-la, que ele passou.
-Até lá, o `master` não está autorizado para produção nominal.
+FECHADO. Depois de ler a evidência abaixo, o responsável pelo projeto
+declarou em 2026-12-16 que o gate da revisão 2 passou. A declaração foi feita
+antes do merge do PR 17.5.
+
+A autorização vale para qualquer commit em que os 19 arquivos tenham os
+hashes de `evidence/revision-2/physics-contract-files.sha256`. No `master`, o
+primeiro desses commits é o merge do PR 17.4 (`cc3f458`); a autorização
+passa a valer com o merge deste registro.
 
 ## Motivo
 
