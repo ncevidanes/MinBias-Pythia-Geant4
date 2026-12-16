@@ -322,12 +322,12 @@ The baseline expects:
 CTest count: 43
 
 global lines:
-  total:    2068
-  executed: 1061
+  total:    2072
+  executed: 1065
 
 global branches:
-  total: 4226
-  taken: 1392
+  total: 4198
+  taken: 1387
 ```
 
 The coverage baseline also records selected component-level line and
@@ -513,11 +513,11 @@ BCID-range error in `Configuration::Validate` for the first time (1 line,
 3 branches). Global lines went from 932/1931 to 937/1935 and branches from
 1232/3822 to 1243/3830; the component counts did not change. PR 17.3
 added `mu_profile` to `src/Configuration.cc` (profile parsing, SHA-256,
-validation and `MuForBcid`): the file went from 233/262 to 357/396 lines
-and from 653/1421 to 802/1817 branches, exercised by the new
+validation and `MuForBcid`): the file went from 233/262 to 361/400 lines
+and from 653/1421 to 797/1789 branches, exercised by the new
 `configuration_test` cases. `src/PrimaryGeneratorAction.cc`, not reached
 by any test, went from 170 to 169 lines. Global lines went from 937/1935
-to 1061/2068 and branches from 1243/3830 to 1392/4226; the component
+to 1065/2072 and branches from 1243/3830 to 1387/4198; the component
 counts did not change.
 
 Current structural expectations are:
@@ -529,8 +529,8 @@ lightweight C++ tests:             12
 lightweight Python tests:          15
 lightweight total tests:           27
 clang-tidy translation units:      19
-coverage global lines:      1061/2068
-coverage global branches:   1392/4226
+coverage global lines:      1065/2072
+coverage global branches:   1387/4198
 ```
 
 These values are intentionally explicit.
