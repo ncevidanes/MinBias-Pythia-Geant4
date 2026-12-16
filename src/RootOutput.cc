@@ -382,7 +382,7 @@ void RootOutput::WriteEventAndHits(const Configuration& configuration) {
   analysis->FillNtupleIColumn(kEventsNtuple, 1, state.eventId);
   analysis->FillNtupleIColumn(kEventsNtuple, 2, state.bcid);
   analysis->FillNtupleDColumn(kEventsNtuple, 3,
-                              configuration.meanInteractions);
+                              configuration.MuForBcid(state.bcid));
   analysis->FillNtupleIColumn(kEventsNtuple, 4,
                               state.requestedInteractions);
   analysis->FillNtupleIColumn(kEventsNtuple, 5,
