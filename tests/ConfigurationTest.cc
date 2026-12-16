@@ -6,6 +6,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 namespace {
 
@@ -121,6 +122,25 @@ std::string Replace(std::string text, const std::string& from,
   Require(position != std::string::npos, "Test fixture token was not found");
   text.replace(position, from.size(), to);
   return text;
+}
+
+std::string WithProfile(const std::string& profile) {
+  return Replace(ValidConfiguration(), "output = output.root",
+                 "output = output.root\nmu_profile = " + profile);
+}
+
+// Os vetores do SHA-256 não são perfis válidos: o hash é calculado antes do
+// parsing, que deve recusar o conteúdo.
+std::string ProfileSha256(const std::filesystem::path& path) {
+  std::string sha;
+  bool rejected = false;
+  try {
+    (void)pg::Configuration::ParseMuProfile(path, &sha);
+  } catch (const std::exception&) {
+    rejected = true;
+  }
+  Require(rejected, "SHA-256 vector accepted as a profile: " + path.string());
+  return sha;
 }
 
 }  // namespace
@@ -448,6 +468,109 @@ int main() {
         Replace(ValidSingleParticleConfiguration(),
                 "single_particle_phi = -1.5",
                 "single_particle_phi = -3.14159265358979323846"));
+
+    // Perfil de μ por BCID (lacuna 10). A configuração válida cobre os
+    // BCIDs 7 a 9.
+    {
+      const auto& dir = temporary.Path();
+      Require(configuration.muProfile.empty() &&
+                  configuration.NormalizedText().find("mu_profile") ==
+                      std::string::npos &&
+                  configuration.MuForBcid(123) == 1.5,
+              "configuration without mu_profile changed");
+
+      // SHA-256: vetores do FIPS 180-2 e conteúdo vazio.
+      Write(dir / "abc.txt", "abc");
+      Require(ProfileSha256(dir / "abc.txt") ==
+                  "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+              "SHA-256 of 'abc'");
+      Write(dir / "two-blocks.txt",
+            "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq");
+      Require(ProfileSha256(dir / "two-blocks.txt") ==
+                  "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1",
+              "SHA-256 of the 56-byte vector");
+      Write(dir / "million.txt", std::string(1000000, 'a'));
+      Require(ProfileSha256(dir / "million.txt") ==
+                  "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0",
+              "SHA-256 of one million 'a'");
+      Write(dir / "empty.txt", "");
+      Require(ProfileSha256(dir / "empty.txt") ==
+                  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "SHA-256 of empty content");
+
+      Write(dir / "profile.txt", "7 0\n8 1.5\n9 50\n");
+      Write(configPath, WithProfile("profile.txt"));
+      const pg::Configuration profiled = pg::Configuration::Load(configPath);
+      Require(profiled.MuForBcid(7) == 0.0 && profiled.MuForBcid(8) == 1.5 &&
+                  profiled.MuForBcid(9) == 50.0,
+              "profile values not used per BCID");
+      Require(profiled.muProfileSha256 ==
+                  "bff88e8fa98033b9988319f81d6305b8d73a2620daad679461a38ee02808388e",
+              "profile SHA-256 not recorded");
+      const std::string text = profiled.NormalizedText();
+      Require(text.find("mean_interactions = 1.5\nmu_profile = ") !=
+                      std::string::npos &&
+                  text.find("mu_profile_sha256 = bff88e8fa98033b9988319f81d6305b8d73a2620daad679461a38ee02808388e\n") !=
+                      std::string::npos &&
+                  text.find("mean_interactions_ignored = true\n") !=
+                      std::string::npos,
+              "normalized configuration does not record the profile");
+      bool missingThrew = false;
+      try {
+        (void)profiled.MuForBcid(10);
+      } catch (const std::exception& error) {
+        missingThrew = std::string(error.what()).find("BCID ausente do perfil de μ: 10") !=
+                       std::string::npos;
+      }
+      Require(missingThrew, "MuForBcid accepted a BCID outside the profile");
+
+      pg::Configuration extended = profiled;
+      extended.events = 4;
+      bool extendedThrew = false;
+      try {
+        extended.Validate();
+      } catch (const std::exception& error) {
+        extendedThrew = std::string(error.what()).find("BCID ausente do perfil de μ: 10") !=
+                        std::string::npos;
+      }
+      Require(extendedThrew,
+              "Validate accepted a run longer than the profile");
+
+      Write(dir / "commented.txt",
+            "# perfil\n\n  5 3.0  # antes\n7 2\n8 2.5\n9 0.25\n10 1\n");
+      ExpectAccepted(configPath, WithProfile("commented.txt"));
+
+      const std::pair<std::string, std::string> invalid[] = {
+          {"7 1\n7 2\n8 1\n9 1\n", "BCID repetido no perfil de μ: 7"},
+          {"7 1\n8 1\n", "BCID ausente do perfil de μ: 9"},
+          {"7 1\n8 -0.5\n9 1\n", "μ negativo no perfil: -0.5"},
+          {"7 1\n8 nan\n9 1\n", "Valor numérico inválido para mu"},
+          {"7 1\n8 x\n9 1\n", "Valor numérico inválido para mu"},
+          {"7 1\n8.5 1\n9 1\n", "Valor inteiro inválido para bcid"},
+          {"-1 1\n7 1\n8 1\n9 1\n", "BCID negativo no perfil de μ"},
+          {"7 1 2\n8 1\n9 1\n", "esperado 'bcid mu'"},
+          {"7\n8 1\n9 1\n", "esperado 'bcid mu'"},
+          {"# só comentário\n", "Perfil de μ vazio"},
+      };
+      int index = 0;
+      for (const auto& [content, message] : invalid) {
+        const std::string name = "invalid" + std::to_string(index++) + ".txt";
+        Write(dir / name, content);
+        ExpectRejected(configPath, WithProfile(name), message);
+      }
+      ExpectRejected(configPath, WithProfile("missing.txt"),
+                     "Não foi possível abrir o perfil de μ");
+      ExpectRejected(configPath,
+                     Replace(WithProfile("profile.txt"),
+                             "interaction_mode = poisson",
+                             "interaction_mode = fixed"),
+                     "mu_profile exige interaction_mode = poisson");
+      Write(dir / "single.txt", "9 1\n10 1\n");
+      ExpectRejected(configPath,
+                     ValidSingleParticleConfiguration() +
+                         "mu_profile = single.txt\n",
+                     "mu_profile exige generator_mode = pythia");
+    }
 
     std::cout << "Configuration tests passed" << std::endl;
     return 0;

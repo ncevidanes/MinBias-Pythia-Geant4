@@ -419,6 +419,7 @@ têm opção em \texttt{minbias run}:
 \begin{itemize}
   \item \texttt{interaction\_mode};
   \item \texttt{fixed\_interactions};
+  \item \texttt{mu\_profile};
   \item \texttt{pythia\_config};
   \item \texttt{physics\_list};
   \item \texttt{production\_cut\_mm};
@@ -457,6 +458,34 @@ interação para \texttt{poisson}:
     --seed 50050 \
     --output outputs/minbias_mu50.root
 \end{lstlisting}
+
+\section{Perfil de $\mu$ por BCID}
+
+A chave opcional \texttt{mu\_profile} dá um $\mu$ para cada BCID:
+
+\begin{lstlisting}[style=config]
+mu_profile = perfil_mu.txt
+\end{lstlisting}
+
+O arquivo, resolvido a partir da pasta do \texttt{.conf}, tem uma linha
+\texttt{bcid mu} por BCID, com comentários \texttt{\#}:
+
+\begin{lstlisting}[style=config]
+# bcid mu
+0 50.0
+1 0      # bunch vazio
+2 48.5
+\end{lstlisting}
+
+O perfil exige \texttt{generator\_mode = pythia} e
+\texttt{interaction\_mode = poisson}, $\mu$ finito e não negativo, BCIDs sem
+repetição e todos os BCIDs da execução presentes. Com $\mu = 0$ o bunch
+crossing não tem interações nem hits. A coluna \texttt{mu\_configured} grava
+o $\mu$ do BCID. \texttt{mean\_interactions} continua obrigatória e é
+ignorada, assim como \texttt{--mu}; o manifesto e
+\texttt{normalized\_config} registram o caminho e o SHA-256 do perfil. Como
+o \texttt{.conf} é validado antes das opções da linha de comando, o perfil
+precisa cobrir também o intervalo de BCIDs do próprio \texttt{.conf}.
 
 \section{Número fixo de interações}
 

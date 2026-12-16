@@ -111,6 +111,31 @@ Caminhos dentro do `.conf` são resolvidos a partir da pasta do próprio
 `.conf`. Caminhos passados em `--config` e `--output` são resolvidos a partir
 do diretório corrente.
 
+#### Perfil de μ por BCID
+
+A chave opcional `mu_profile = ARQUIVO`, só no `.conf`, dá um μ para cada
+BCID (lacuna 10). O arquivo tem uma linha `bcid mu` por BCID, com
+comentários `#`:
+
+```text
+# bcid mu
+0 50.0
+1 0      # bunch vazio
+2 48.5
+```
+
+O perfil exige `generator_mode = pythia` e `interaction_mode = poisson`, μ
+finito e não negativo, BCIDs sem repetição e todos os BCIDs da execução
+presentes; o arquivo pode ter BCIDs a mais. Com μ = 0 o BC não tem
+interações nem hits. A coluna `mu_configured` de `events` grava o μ do BCID.
+`mean_interactions` continua obrigatória e é ignorada, assim como `--mu`;
+`normalized_config` e o manifesto ganham `mu_profile`, `mu_profile_sha256` e
+`mean_interactions_ignored = true`. Sem a chave, nada muda. Como a
+validação do `.conf` acontece antes das opções da linha de comando, o perfil
+precisa cobrir também o intervalo de BCIDs do próprio `.conf`.
+
+Uma produção com perfil é um perfil novo, fora do contrato do Ciclo 14.
+
 ### `minbias check`
 
 Confere as ferramentas no `PATH` e o commit do build, valida

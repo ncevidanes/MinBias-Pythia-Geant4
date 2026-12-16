@@ -64,7 +64,7 @@ int PrimaryGeneratorAction::DrawInteractionCount(
   }
 
   return DrawStablePoisson(
-      configuration_.meanInteractions,
+      configuration_.MuForBcid(bcid),
       static_cast<std::uint64_t>(configuration_.seedBase),
       static_cast<std::uint64_t>(bcid));
 }

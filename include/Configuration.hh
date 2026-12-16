@@ -3,6 +3,7 @@
 
 #include <filesystem>
 #include <iosfwd>
+#include <map>
 #include <string>
 
 namespace pg {
@@ -11,6 +12,11 @@ struct Configuration {
   std::filesystem::path sourceFile;
   std::filesystem::path pythiaConfig;
   std::filesystem::path outputFile;
+
+  // Perfil de μ por BCID (lacuna 10). Vazio: vale meanInteractions.
+  std::filesystem::path muProfile;
+  std::map<int, double> muProfileValues;
+  std::string muProfileSha256;
 
   std::string generatorMode = "pythia";
 
@@ -41,6 +47,10 @@ struct Configuration {
   bool checkOverlaps = false;
 
   static Configuration Load(const std::filesystem::path& filename);
+  static std::map<int, double> ParseMuProfile(
+      const std::filesystem::path& filename, std::string* sha256);
+
+  double MuForBcid(int bcid) const;
 
   void Validate() const;
   void Print(std::ostream& output) const;
