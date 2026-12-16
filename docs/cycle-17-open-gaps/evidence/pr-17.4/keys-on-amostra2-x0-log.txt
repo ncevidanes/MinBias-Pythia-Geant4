@@ -1,0 +1,8 @@
+Material à frente: G4_Al, X0 = 88.9632 mm, espessura = 177.926 mm = 2 X0
+Material à frente: G4_Al, X0 = 88.9632 mm, espessura = 22.2408 mm = 0.25 X0
+Material à frente: G4_Al, X0 = 88.9632 mm, espessura = 44.4816 mm = 0.5 X0
+Material à frente: G4_Al, X0 = 88.9632 mm, espessura = 88.9632 mm = 1 X0
+Material à frente: G4_Fe, X0 = 17.5749 mm, espessura = 17.5749 mm = 0.999998 X0
+Material à frente: G4_Fe, X0 = 17.5749 mm, espessura = 35.1498 mm = 2 X0
+Material à frente: G4_Fe, X0 = 17.5749 mm, espessura = 4.39372 mm = 0.25 X0
+Material à frente: G4_Fe, X0 = 17.5749 mm, espessura = 8.78745 mm = 0.499999 X0

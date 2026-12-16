@@ -1,0 +1,18 @@
+Diagnóstico: energia visível média por evento (MeV) por grupo de amostradores
+execução                 PSB    EMB1-3     Tile     total   EMB/E0
+mat-none                4.40   2322.20     1.86   2328.46   1.0000
+mat-G4_Al-0.25          5.74   2324.99     2.14   2332.87   1.0012
+mat-G4_Al-0.5           8.30   2329.55     1.68   2339.53   1.0032
+mat-G4_Al-1            17.02   2317.63     1.94   2336.59   0.9980
+mat-G4_Al-2            45.08   2228.23     1.35   2274.66   0.9595
+mat-G4_Fe-0.25          5.63   2328.46     1.75   2335.84   1.0027
+mat-G4_Fe-0.5           8.52   2334.20     2.06   2344.78   1.0052
+mat-G4_Fe-1            18.13   2329.37     1.44   2348.94   1.0031
+mat-G4_Fe-2            50.79   2276.75     1.28   2328.81   0.9804
+
+Diagnóstico: energia no PSB por evento (MeV), média ± erro da média
+sem material: 4.40 ± 0.07
+t=0.25 X0: Al 5.74 ± 0.11  Fe 5.63 ± 0.11  Fe/Al=0.981  dif=-0.7σ
+t=0.5 X0: Al 8.30 ± 0.17  Fe 8.52 ± 0.20  Fe/Al=1.026  dif=0.8σ
+t=1 X0: Al 17.02 ± 0.33  Fe 18.13 ± 0.35  Fe/Al=1.065  dif=2.3σ
+t=2 X0: Al 45.08 ± 0.70  Fe 50.79 ± 0.77  Fe/Al=1.127  dif=5.5σ

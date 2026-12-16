@@ -1,0 +1,12 @@
+== solenoide além do PSB
+exit=1
+Erro: solenoid_radius_mm deve estar em (0, 1460], antes do PSB
+== material além do PSB
+exit=1
+Erro: o cilindro de material deve terminar antes do PSB (r <= 1460 mm)
+== sobreposição parcial
+exit=1
+Erro: o cilindro de material sobrepõe parcialmente o volume do solenoide
+== material inexistente (execução)
+exit=1
+Erro: upstream_material desconhecido no NIST: G4_Unobtainium

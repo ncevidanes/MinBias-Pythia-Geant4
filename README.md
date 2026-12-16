@@ -39,7 +39,10 @@ PSB, EMB1–EMB3, TileCal1–TileCal3 e TileExt1–TileExt3. Ela usa os materiai
 NIST do Geant4 e os parâmetros do exemplo Lorenzetti disponibilizado no
 projeto. Ela não deve ser descrita como a geometria oficial completa do ATLAS.
 EMEC e HEC não estão implementados nesta versão; por isso a configuração
-limita a geração transportada a `|eta| <= 1.8`.
+limita a geração transportada a `|eta| <= 1.8`. Por padrão não há campo
+magnético nem material antes do PSB; um campo solenoidal uniforme e um
+cilindro de material podem ser ligados no `.conf` (seção "Campo solenoidal
+e material à frente").
 
 ## Dependências
 
@@ -135,6 +138,57 @@ validação do `.conf` acontece antes das opções da linha de comando, o perfil
 precisa cobrir também o intervalo de BCIDs do próprio `.conf`.
 
 Uma produção com perfil é um perfil novo, fora do contrato do Ciclo 14.
+
+#### Campo solenoidal e material à frente
+
+Chaves opcionais, só no `.conf`, desligadas por padrão (lacuna 7):
+
+```text
+solenoid_field_tesla = 2.0        # 0 ou ausente desliga
+solenoid_radius_mm = 1200
+solenoid_half_length_mm = 2900
+upstream_material = G4_Al         # nome NIST do Geant4; ausente desliga
+upstream_inner_radius_mm = 1100
+upstream_thickness_mm = 50
+upstream_half_length_mm = 2800
+```
+
+O solenoide é um volume de vácuo centrado na origem com campo axial
+uniforme; fora dele não há campo. O material é um cilindro oco centrado na
+origem. Os dois precisam terminar antes do PSB (r ≤ 1460 mm) e caber no
+mundo (meia altura ≤ 10000 mm); o raio interno do material é positivo. Se o
+cilindro de material estiver inteiro dentro do volume do solenoide, ele fica
+nesse volume e sente o campo (`upstream_in_field = true`); se estiver todo
+fora do raio do solenoide, não sente; sobreposição parcial é recusada. As
+chaves de geometria sem a chave que liga (`solenoid_field_tesla` diferente
+de 0, `upstream_material`) são recusadas.
+
+Com as chaves ligadas, `normalized_config` e o manifesto ganham as linhas
+correspondentes depois de `production_cut_mm`; sem elas, nada muda. O log
+da execução imprime o X0 do material e a espessura em X0. Um nome de
+material que o Geant4 não conhece só é recusado no início da simulação, não
+no dry run.
+
+Valores de referência do ATLAS, de ATLAS Collaboration, *The ATLAS
+Experiment at the CERN Large Hadron Collider*, JINST 3 (2008) S08003:
+
+| Grandeza | Valor | Onde |
+|---|---|---|
+| Campo axial do solenoide | 2 T (1,998 T no centro, a 7,730 kA) | seção 2.1.1, p. 20 |
+| Diâmetros interno e externo do solenoide | 2,46 m e 2,56 m | seção 2.1.1, p. 20; tabela 2.1, p. 21 |
+| Comprimento axial do solenoide | 5,8 m | seção 2.1.1, p. 20; tabela 2.1, p. 21 |
+| Material do conjunto do solenoide | ~0,66 X0 em incidência normal | seção 2.1.1, p. 20 |
+| Envelope do detector interno | R < 1150 mm, \|z\| < 3512 mm | tabela 1.2, p. 7 |
+| Material até a saída do TRT, η = 0 | 0,469 X0 (R = 1081 mm) | tabela 4.15, p. 107 |
+| Material antes do presampler, η ≈ 0 | 1,8 a 2,0 X0, lido do gráfico | figura 5.1, p. 111 |
+
+Em `solenoid_*`, isso dá `solenoid_radius_mm = 1230` (o raio interno) e
+`solenoid_half_length_mm = 2900`. O material do ATLAS está distribuído em
+raio; um cilindro único com a mesma espessura em X0 é uma aproximação, e a
+escolha do material e do raio do cilindro não vem da fonte.
+
+Uma produção com campo ou material é um perfil novo, fora do contrato do
+Ciclo 14.
 
 ### `minbias check`
 

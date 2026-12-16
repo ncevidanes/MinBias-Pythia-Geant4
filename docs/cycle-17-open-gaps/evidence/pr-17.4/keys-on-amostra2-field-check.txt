@@ -1,0 +1,34 @@
+limiar p_T = 0.4377 GeV
+field-plus-0.30: abaixo do limiar, eventos=200.0 hits=209 hits_do_primário=0 edep_total_mev=1294
+field-minus-0.30: abaixo do limiar, eventos=200.0 hits=305 hits_do_primário=0 edep_total_mev=1486.88
+field-plus-0.40: abaixo do limiar, eventos=200.0 hits=151 hits_do_primário=0 edep_total_mev=916.688
+field-minus-0.40: abaixo do limiar, eventos=200.0 hits=166 hits_do_primário=0 edep_total_mev=1126.26
+field-plus-0.60: PSB r=1465.5 mm φ_medido=-0.83449 φ_analítico=-0.82158 diferença=-0.01290 célula=0.09817 hits=187 OK
+field-plus-0.60: EMB1 r=1548.0 mm φ_medido=-0.86666 φ_analítico=-0.87640 diferença=+0.00975 célula=0.09817 hits=387 OK
+field-plus-0.60: EMB2 r=1761.0 mm φ_medido=-0.96653 φ_analítico=-0.98564 diferença=+0.01912 célula=0.02454 hits=516 OK
+field-plus-0.60: EMB3 r=1953.0 mm φ_medido=-1.05082 φ_analítico=-1.05836 diferença=+0.00754 célula=0.02454 hits=44 OK
+field-minus-0.60: PSB r=1465.5 mm φ_medido=+0.83449 φ_analítico=+0.82158 diferença=+0.01290 célula=0.09817 hits=193 OK
+field-minus-0.60: EMB1 r=1548.0 mm φ_medido=+0.86677 φ_analítico=+0.87640 diferença=-0.00963 célula=0.09817 hits=449 OK
+field-minus-0.60: EMB2 r=1761.0 mm φ_medido=+0.96910 φ_analítico=+0.98564 diferença=-0.01654 célula=0.02454 hits=588 OK
+field-minus-0.60: EMB3 r=1953.0 mm φ_medido=+1.05205 φ_analítico=+1.05836 diferença=-0.00631 célula=0.02454 hits=53 OK
+field-plus-1.0: PSB r=1465.5 mm φ_medido=-0.44179 φ_analítico=-0.45486 diferença=+0.01308 célula=0.09817 hits=197 OK
+field-plus-1.0: EMB1 r=1548.0 mm φ_medido=-0.45252 φ_analítico=-0.48053 diferença=+0.02801 célula=0.09817 hits=369 OK
+field-plus-1.0: EMB2 r=1761.0 mm φ_medido=-0.52797 φ_analítico=-0.53471 diferença=+0.00674 célula=0.02454 hits=304 OK
+field-plus-1.0: EMB3 r=1953.0 mm φ_medido=-0.57285 φ_analítico=-0.57272 diferença=-0.00013 célula=0.02454 hits=65 OK
+field-minus-1.0: PSB r=1465.5 mm φ_medido=+0.44179 φ_analítico=+0.45486 diferença=-0.01308 célula=0.09817 hits=193 OK
+field-minus-1.0: EMB1 r=1548.0 mm φ_medido=+0.45241 φ_analítico=+0.48053 diferença=-0.02812 célula=0.09817 hits=369 OK
+field-minus-1.0: EMB2 r=1761.0 mm φ_medido=+0.52855 φ_analítico=+0.53471 diferença=-0.00616 célula=0.02454 hits=327 OK
+field-minus-1.0: EMB3 r=1953.0 mm φ_medido=+0.57404 φ_analítico=+0.57272 diferença=+0.00132 célula=0.02454 hits=73 OK
+field-plus-3.0: PSB r=1465.5 mm φ_medido=-0.14726 φ_analítico=-0.14698 diferença=-0.00029 célula=0.09817 hits=202 OK
+field-plus-3.0: EMB1 r=1548.0 mm φ_medido=-0.14726 φ_analítico=-0.15480 diferença=+0.00754 célula=0.09817 hits=231 OK
+field-plus-3.0: EMB2 r=1761.0 mm φ_medido=-0.16923 φ_analítico=-0.17159 diferença=+0.00235 célula=0.02454 hits=144 OK
+field-plus-3.0: EMB3 r=1953.0 mm φ_medido=-0.18448 φ_analítico=-0.18356 diferença=-0.00093 célula=0.02454 hits=58 OK
+field-minus-3.0: PSB r=1465.5 mm φ_medido=+0.14726 φ_analítico=+0.14698 diferença=+0.00029 célula=0.09817 hits=197 OK
+field-minus-3.0: EMB1 r=1548.0 mm φ_medido=+0.14726 φ_analítico=+0.15480 diferença=-0.00754 célula=0.09817 hits=227 OK
+field-minus-3.0: EMB2 r=1761.0 mm φ_medido=+0.16895 φ_analítico=+0.17159 diferença=-0.00264 célula=0.02454 hits=165 OK
+field-minus-3.0: EMB3 r=1953.0 mm φ_medido=+0.18408 φ_analítico=+0.18356 diferença=+0.00052 célula=0.02454 hits=62 OK
+nofield-plus-1.0: PSB r=1465.5 mm φ_medido=+0.04755 φ_analítico=+0.00000 diferença=+0.04755 célula=0.09817 hits=196 OK
+nofield-plus-1.0: EMB1 r=1548.0 mm φ_medido=-0.00043 φ_analítico=+0.00000 diferença=-0.00043 célula=0.09817 hits=322 OK
+nofield-plus-1.0: EMB2 r=1761.0 mm φ_medido=+0.00276 φ_analítico=+0.00000 diferença=+0.00276 célula=0.02454 hits=121 OK
+nofield-plus-1.0: EMB3 r=1953.0 mm φ_medido=+0.00449 φ_analítico=+0.00000 diferença=+0.00449 célula=0.02454 hits=63 OK
+FIELD_CHECK_RESULT=PASS

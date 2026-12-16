@@ -1,0 +1,30 @@
+limiar p_T = 0.4377 GeV
+Diagnóstico, só hits com leading_track_id = 1 (o píon primário):
+field-plus-0.60 PSB: φ_primário=-0.83449 analítico=-0.82158 dif=-0.01290 (0.13 célula) hits=187
+field-plus-0.60 EMB1: φ_primário=-0.86790 analítico=-0.87640 dif=+0.00850 (0.09 célula) hits=436
+field-plus-0.60 EMB2: φ_primário=-0.96841 analítico=-0.98564 dif=+0.01723 (0.70 célula) hits=552
+field-plus-0.60 EMB3: φ_primário=-1.06354 analítico=-1.05836 dif=-0.00518 (0.21 célula) hits=50
+field-minus-0.60 PSB: φ_primário=+0.83449 analítico=+0.82158 dif=+0.01290 (0.13 célula) hits=202
+field-minus-0.60 EMB1: φ_primário=+0.86634 analítico=+0.87640 dif=-0.01006 (0.10 célula) hits=440
+field-minus-0.60 EMB2: φ_primário=+0.96304 analítico=+0.98564 dif=-0.02261 (0.92 célula) hits=492
+field-minus-0.60 EMB3: φ_primário=+1.05610 analítico=+1.05836 dif=-0.00226 (0.09 célula) hits=32
+field-plus-1.0 PSB: φ_primário=-0.44179 analítico=-0.45486 dif=+0.01308 (0.13 célula) hits=196
+field-plus-1.0 EMB1: φ_primário=-0.45240 analítico=-0.48053 dif=+0.02812 (0.29 célula) hits=396
+field-plus-1.0 EMB2: φ_primário=-0.52946 analítico=-0.53471 dif=+0.00525 (0.21 célula) hits=384
+field-plus-1.0 EMB3: φ_primário=-0.57663 analítico=-0.57272 dif=-0.00391 (0.16 célula) hits=81
+field-minus-1.0 PSB: φ_primário=+0.44179 analítico=+0.45486 dif=-0.01308 (0.13 célula) hits=196
+field-minus-1.0 EMB1: φ_primário=+0.45292 analítico=+0.48053 dif=-0.02761 (0.28 célula) hits=365
+field-minus-1.0 EMB2: φ_primário=+0.52906 analítico=+0.53471 dif=-0.00565 (0.23 célula) hits=304
+field-minus-1.0 EMB3: φ_primário=+0.57209 analítico=+0.57272 dif=-0.00063 (0.03 célula) hits=66
+field-plus-3.0 PSB: φ_primário=-0.14726 analítico=-0.14698 dif=-0.00029 (0.00 célula) hits=189
+field-plus-3.0 EMB1: φ_primário=-0.14726 analítico=-0.15480 dif=+0.00754 (0.08 célula) hits=207
+field-plus-3.0 EMB2: φ_primário=-0.16978 analítico=-0.17159 dif=+0.00180 (0.07 célula) hits=148
+field-plus-3.0 EMB3: φ_primário=-0.18408 analítico=-0.18356 dif=-0.00052 (0.02 célula) hits=55
+field-minus-3.0 PSB: φ_primário=+0.14726 analítico=+0.14698 dif=+0.00029 (0.00 célula) hits=191
+field-minus-3.0 EMB1: φ_primário=+0.14726 analítico=+0.15480 dif=-0.00754 (0.08 célula) hits=229
+field-minus-3.0 EMB2: φ_primário=+0.16880 analítico=+0.17159 dif=-0.00279 (0.11 célula) hits=136
+field-minus-3.0 EMB3: φ_primário=+0.18445 analítico=+0.18356 dif=+0.00089 (0.04 célula) hits=52
+nofield-plus-1.0 PSB: φ_primário=+0.04843 analítico=+0.00000 dif=+0.04843 (0.49 célula) hits=195
+nofield-plus-1.0 EMB1: φ_primário=-0.00415 analítico=+0.00000 dif=-0.00415 (0.04 célula) hits=324
+nofield-plus-1.0 EMB2: φ_primário=+0.00146 analítico=+0.00000 dif=+0.00146 (0.06 célula) hits=130
+nofield-plus-1.0 EMB3: φ_primário=+0.00207 analítico=+0.00000 dif=+0.00207 (0.08 célula) hits=61

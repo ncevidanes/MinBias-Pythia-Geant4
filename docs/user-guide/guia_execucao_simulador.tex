@@ -420,6 +420,10 @@ têm opção em \texttt{minbias run}:
   \item \texttt{interaction\_mode};
   \item \texttt{fixed\_interactions};
   \item \texttt{mu\_profile};
+  \item \texttt{solenoid\_field\_tesla}, \texttt{solenoid\_radius\_mm},
+    \texttt{solenoid\_half\_length\_mm};
+  \item \texttt{upstream\_material}, \texttt{upstream\_inner\_radius\_mm},
+    \texttt{upstream\_thickness\_mm}, \texttt{upstream\_half\_length\_mm};
   \item \texttt{pythia\_config};
   \item \texttt{physics\_list};
   \item \texttt{production\_cut\_mm};
@@ -486,6 +490,36 @@ ignorada, assim como \texttt{--mu}; o manifesto e
 \texttt{normalized\_config} registram o caminho e o SHA-256 do perfil. Como
 o \texttt{.conf} é validado antes das opções da linha de comando, o perfil
 precisa cobrir também o intervalo de BCIDs do próprio \texttt{.conf}.
+
+\section{Campo solenoidal e material à frente}
+
+Por padrão não há campo magnético nem material antes do PSB. Duas
+estruturas opcionais podem ser ligadas no \texttt{.conf}:
+
+\begin{lstlisting}[style=config]
+solenoid_field_tesla = 2.0
+solenoid_radius_mm = 1200
+solenoid_half_length_mm = 2900
+upstream_material = G4_Al
+upstream_inner_radius_mm = 1100
+upstream_thickness_mm = 50
+upstream_half_length_mm = 2800
+\end{lstlisting}
+
+O solenoide é um volume de vácuo centrado na origem com campo axial
+uniforme; \texttt{solenoid\_field\_tesla = 0} ou ausente desliga. O
+material é um cilindro oco de um material NIST do Geant4; sem
+\texttt{upstream\_material}, não há cilindro. Os dois precisam terminar
+antes do PSB ($r \le 1460$~mm) e caber no mundo (meia altura $\le
+10000$~mm). O cilindro inteiro dentro do solenoide fica nele e sente o
+campo; todo fora do raio do solenoide, não sente; sobreposição parcial é
+recusada, assim como chaves de geometria sem a chave que liga a estrutura.
+
+Ligadas, as chaves aparecem no manifesto e em \texttt{normalized\_config},
+com \texttt{upstream\_in\_field}; o log imprime o X0 do material e a
+espessura em X0. Um material desconhecido só é recusado no início da
+simulação, não no dry run. Uma produção com campo ou material é um perfil
+novo, fora do contrato do Ciclo 14.
 
 \section{Número fixo de interações}
 

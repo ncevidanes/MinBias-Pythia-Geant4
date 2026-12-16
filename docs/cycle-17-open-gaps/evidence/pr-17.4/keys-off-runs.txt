@@ -1,0 +1,26 @@
+# Chaves desligadas: 2026-12-16T11:56:54-03:00 a 2026-12-16T13:33:14-03:00
+A = fe689ab9d2f075402392030f4b896d373e935fdb
+B = 156a6d4b49f5f4a861b7abc360a688f6aa2e8471
+worktree depois do aceite: limpo
+build A: BUILD_RESULT=PASS commit=fe689ab9d2f075402392030f4b896d373e935fdb
+build B: BUILD_RESULT=PASS commit=156a6d4b49f5f4a861b7abc360a688f6aa2e8471
+caso  exit     wall_s    rss_mb  comando
+A/c1  exit=0   44.93     159     ./build/pythia_geant --config config/smoke.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c1.root
+A/c2  exit=0   2311.3    193     ./build/pythia_geant --config config/production.conf --events 20 --mu 50 --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c2.root
+A/c4  exit=0   4.92      133     ./build/pythia_geant --config validation/cycle-06/single_particle.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c4.root
+A/c5  exit=0   1058.87   187     ./build/pythia_geant --config outputs/acc-c5.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c5.root
+B/c1  exit=0   78.18     159     ./build/pythia_geant --config config/smoke.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c1.root
+B/c2  exit=0   2221.75   197     ./build/pythia_geant --config config/production.conf --events 20 --mu 50 --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c2.root
+B/c3  exit=0   1098.69   247     ./build/pythia_geant --config config/production.conf --events 20 --mu 50 --threads 2 --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c2.root
+B/c4  exit=0   9.83      134     ./build/pythia_geant --config validation/cycle-06/single_particle.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c4.root
+B/c5  exit=0   633.3     191     ./build/pythia_geant --config outputs/acc-c5.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c5.root
+== sha256sum
+0eed81e651f8256a579c118b28bb430ebe899fd8c6bb4c9c1a4c7296ebde8ca0  A/c1.root
+bf8f50fe85b28e19fba25e131abb4d47d3e4be23e4c72acbcd4140e2cf417535  A/c2.root
+7a752e5e9a98aa3c2bd04d2b4aab8f989d23267ab2b8c653bb3cea507f362442  A/c4.root
+cab5d219db17ceb492e48ae07cdf1ce670af9b50efe4c211d3b673a913394399  A/c5.root
+aadc2bc4cb0cf3ed15a8e386c5de2afef8949d575ad8f213ac1fee5b7dd800d8  B/c1.root
+d81bdf2fac67c7638ee6b7097cb9bd78e95c1f1411c5428cbe532cf9b6a580f1  B/c2.root
+5000e62f0434e62032044d94c8bbbc7a7e6f4ba4d9aef0b9ed930c22f18aa34f  B/c3.root
+f5fc8d61441df5db4454a01d154ef91bbea573a470303eb0285eac8fc2bb8395  B/c4.root
+949792420c2df5b57fd7d998d05bfe9ee002f83ec429e8dd3cd880c12e2be164  B/c5.root

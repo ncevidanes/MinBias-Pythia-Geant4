@@ -1,0 +1,20 @@
+sem material: eventos=1000 ⟨E⟩=2328.464 MeV σ/√n=1.613
+G4_Al t=0.25 X0: eventos=1000 ⟨E⟩=2332.866 ± 1.639 MeV L=-0.00189 ± 0.00099
+G4_Al t=0.5 X0: eventos=1000 ⟨E⟩=2339.528 ± 1.631 MeV L=-0.00475 ± 0.00099
+G4_Al t=1 X0: eventos=1000 ⟨E⟩=2336.593 ± 1.740 MeV L=-0.00349 ± 0.00102
+G4_Al t=2 X0: eventos=1000 ⟨E⟩=2274.657 ± 2.212 MeV L=0.02311 ± 0.00117
+G4_Fe t=0.25 X0: eventos=1000 ⟨E⟩=2335.842 ± 1.549 MeV L=-0.00317 ± 0.00096
+G4_Fe t=0.5 X0: eventos=1000 ⟨E⟩=2344.780 ± 1.666 MeV L=-0.00701 ± 0.00100
+G4_Fe t=1 X0: eventos=1000 ⟨E⟩=2348.940 ± 1.688 MeV L=-0.00879 ± 0.00101
+G4_Fe t=2 X0: eventos=1000 ⟨E⟩=2328.812 ± 1.866 MeV L=-0.00015 ± 0.00106
+t=0.25 X0: L_Al − L_Fe = +0.00128, σ = 0.00097, 1.32σ OK
+t=0.5 X0: L_Al − L_Fe = +0.00226, σ = 0.00100, 2.25σ FALHA
+t=1 X0: L_Al − L_Fe = +0.00530, σ = 0.00104, 5.09σ FALHA
+t=2 X0: L_Al − L_Fe = +0.02326, σ = 0.00124, 18.71σ FALHA
+[FAIL] G4_Al: L não cresce em t = 0.5 X0
+[FAIL] G4_Fe: L não cresce em t = 0.5 X0
+[FAIL] G4_Fe: L não cresce em t = 1 X0
+[FAIL] t = 0.5 X0: Al e Fe diferem 2.25σ
+[FAIL] t = 1 X0: Al e Fe diferem 5.09σ
+[FAIL] t = 2 X0: Al e Fe diferem 18.71σ
+MATERIAL_CHECK_RESULT=FAIL

@@ -1,0 +1,12 @@
+== A c1 contra B c1, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c2 contra B c2, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c4 contra B c4, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
+== A c5 contra B c5, git_commit,git_describe
+COMPARE_EXCLUDED_METADATA=git_commit,git_describe
+COMPARE_RESULT=PASS
