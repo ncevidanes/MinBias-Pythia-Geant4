@@ -2,9 +2,10 @@
 
 ## Status
 
-Proposta, para revisão no PR 17.0. Nenhum código foi escrito. As decisões
-de desenho abaixo foram tomadas pelo responsável em 2026-12-15. Os pontos
-marcados como "a decidir" precisam de resposta antes do PR que os usa.
+Concluído em 2026-12-16; o fechamento está em `README.md`, nesta pasta.
+O texto abaixo é o plano como foi aprovado no PR 17.0. As decisões de
+desenho foram tomadas pelo responsável em 2026-12-15; as decisões tomadas
+durante os PRs estão nos registros de cada um.
 
 Commit de base: `fe689ab` (merge do PR #38, auditoria de release depois do
 Ciclo 16). A numeração das lacunas é a da seção 2 de
