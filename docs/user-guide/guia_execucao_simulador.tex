@@ -130,7 +130,7 @@ cd /caminho/para/MinBias-Pythia-Geant4
 \section{Interface: \texttt{minbias}}
 
 O simulador é operado pelo script \texttt{minbias}, na raiz do repositório,
-com cinco subcomandos:
+com seis subcomandos:
 
 \begin{longtable}{>{\ttfamily}p{3.2cm} p{11.8cm}}
 \toprule
@@ -142,6 +142,7 @@ run & Executa \texttt{build/pythia\_geant} com o build existente, sem compilar. 
 check & Verifica ambiente, build e reprodutibilidade com o smoke. \\
 inspect & Resume, audita e compara arquivos ROOT. \\
 overlay & Soma a cada BC os depósitos dos BCs vizinhos. \\
+calibrate & Aplica as constantes de calibração offline. \\
 \bottomrule
 \end{longtable}
 
@@ -242,6 +243,24 @@ em \texttt{offset} vezes \texttt{--spacing-ns}, 25~ns por padrão) e a árvore
 \texttt{overlay\_metadata}. BCs alvo cuja janela sai da produção não são
 escritos. Forma de pulso, ruído e janela de integração ficam com a
 ferramenta de digitização.
+
+\subsection{Calibração offline: \texttt{minbias calibrate}}
+
+\begin{lstlisting}[style=shell]
+./minbias calibrate outputs/overlay-2-1.root \
+    --output outputs/overlay-2-1-calibrado.root
+\end{lstlisting}
+
+Aplica a tabela \texttt{config/calibration.csv} (ou outra, com
+\texttt{--table}) a um arquivo de produção ou a uma saída de
+\texttt{minbias overlay}. A saída é um arquivo ROOT novo com a coluna
+\texttt{edep\_calibrated\_mev}, igual a \texttt{edep\_mev} vezes a
+constante do subdetector, e a árvore \texttt{calibration\_metadata}. A
+constante do LAr está na escala EM, medida com elétrons; a do Tile está na
+escala hadrônica, medida com píons de 10~GeV. A tabela por ponto, com a
+dispersão entre energias e valores de $\eta$, está em
+\texttt{config/calibration-points.csv}. A saída do simulador continua em
+energia visível.
 
 \section{Opções de \texttt{minbias run}}
 

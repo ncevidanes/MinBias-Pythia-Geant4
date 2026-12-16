@@ -1,0 +1,4 @@
+# python3 scripts/calibration_constants.py --tile-reference-gev 10 --measurement ... --points config/calibration-points.csv --table config/calibration.csv <disco>/.../campaign/*.root
+CALIBRATION_LAR constant=4.154045 stat=0.002016 spread=0.0622 points=15
+CALIBRATION_TILE constant=11.882816 stat=0.092267 spread=0.0035 points=3 reference_gev=10
+CALIBRATION_CONSTANTS_RESULT=PASS

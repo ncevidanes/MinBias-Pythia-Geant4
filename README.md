@@ -15,7 +15,8 @@ PYTHIA 8 → primárias Geant4 → calorímetro de amostragem → ROOT
 ```
 
 O simulador é operado pelo comando `minbias`, na raiz do repositório, com
-cinco subcomandos: `build`, `run`, `check`, `inspect` e `overlay`. Internamente, cada
+seis subcomandos: `build`, `run`, `check`, `inspect`, `overlay` e `calibrate`.
+Internamente, cada
 classe continua tendo uma responsabilidade: configuração, geração, geometria,
 transporte, scoring e persistência.
 
@@ -178,6 +179,32 @@ BCs alvo cuja janela sai da produção não são escritos; a contagem aparece
 em `OVERLAY_TARGETS`. Forma de pulso, ruído e janela de integração ficam
 com a ferramenta de digitização. Termina com `OVERLAY_RESULT=PASS` ou
 `FAIL`. A saída não pode existir.
+
+### `minbias calibrate`
+
+```bash
+./minbias calibrate outputs/overlay-2-1.root \
+    --output outputs/overlay-2-1-calibrado.root
+```
+
+Aplica as constantes de calibração offline (lacuna 5) a um arquivo de
+produção (árvore `hits`) ou a uma saída de `minbias overlay` (árvore
+`overlay`), com `scripts/apply_calibration.C`. A saída é um arquivo ROOT
+novo, com a árvore de entrada mais a coluna `edep_calibrated_mev`
+(`edep_mev` vezes a constante do subdetector), a árvore de metadados da
+entrada e `calibration_metadata`, com as constantes, as escalas, o sha256 da
+tabela e o commit da ferramenta. A saída do simulador continua em energia
+visível; o arquivo de entrada não muda.
+
+A tabela padrão é `config/calibration.csv`; `--table` aceita outra no mesmo
+formato. As constantes foram medidas com partícula única no commit
+`4013795`: LAr na escala EM, com elétrons de 1 a 100 GeV e |η| de 0,2 a 1,2
+(4,154, com dispersão de 6,2% entre os pontos); Tile na escala hadrônica,
+com píons de 10 GeV (11,88). A tabela por ponto está em
+`config/calibration-points.csv` e foi gerada por
+`scripts/calibration_constants.py`. A tabela vale para a geometria e a lista
+de física do contrato. Termina com `CALIBRATE_RESULT=PASS` ou `FAIL`. A
+saída não pode existir.
 
 ### Chamada direta e `run.sh`
 

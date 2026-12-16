@@ -662,6 +662,20 @@ if(BUILD_TESTING)
       "${PROJECT_SOURCE_DIR}/tests/test_overlay_bcs.py"
       --root "${ROOT_EXECUTABLE}"
   )
+
+  add_test(
+    NAME apply_calibration
+    COMMAND "${Python3_EXECUTABLE}" -B
+      "${PROJECT_SOURCE_DIR}/tests/test_apply_calibration.py"
+      --root "${ROOT_EXECUTABLE}"
+  )
+
+  add_test(
+    NAME calibration_constants
+    COMMAND "${Python3_EXECUTABLE}" -B
+      "${PROJECT_SOURCE_DIR}/tests/test_calibration_constants.py"
+      --root "${ROOT_EXECUTABLE}"
+  )
 endif()
 
 install(TARGETS pythia_geant RUNTIME DESTINATION bin)
