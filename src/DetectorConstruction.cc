@@ -2,6 +2,8 @@
 
 #include "CalorimeterSD.hh"
 
+#include "G4AutoDelete.hh"
+#include "G4FieldManager.hh"
 #include "G4LogicalVolume.hh"
 #include "G4NistManager.hh"
 #include "G4PVPlacement.hh"
@@ -9,8 +11,10 @@
 #include "G4SystemOfUnits.hh"
 #include "G4ThreeVector.hh"
 #include "G4Tubs.hh"
+#include "G4UniformMagField.hh"
 #include "G4VisAttributes.hh"
 
+#include <stdexcept>
 #include <string>
 #include <utility>
 
@@ -25,8 +29,9 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
   auto* nist = G4NistManager::Instance();
   auto* vacuum = nist->FindOrBuildMaterial("G4_Galactic");
 
-  auto* worldSolid =
-      new G4Tubs("WorldSolid", 0.0, 6.0 * m, 10.0 * m, 0.0, 360.0 * deg);
+  auto* worldSolid = new G4Tubs(
+      "WorldSolid", 0.0, Configuration::kWorldRadiusMm * mm,
+      Configuration::kWorldHalfLengthMm * mm, 0.0, 360.0 * deg);
   auto* worldLogical =
       new G4LogicalVolume(worldSolid, vacuum, "WorldLogical");
   worldLogical->SetVisAttributes(G4VisAttributes::GetInvisible());
@@ -35,7 +40,48 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
       new G4PVPlacement(nullptr, {}, worldLogical, "WorldPhysical", nullptr,
                         false, 0, configuration_.checkOverlaps);
 
-  for (const Sampling& sampling : MakeBarrelSamplings()) {
+  const std::vector<Sampling> samplings = MakeBarrelSamplings();
+  for (const Sampling& sampling : samplings) {
+    if (sampling.rMinMm < Configuration::kCalorimeterInnerRadiusMm) {
+      throw std::runtime_error(
+          "Amostrador " + sampling.name +
+          " começa antes do raio usado na validação de campo e material");
+    }
+  }
+
+  solenoidLogical_ = nullptr;
+  if (configuration_.HasSolenoid()) {
+    auto* solenoidSolid = new G4Tubs(
+        "SolenoidSolid", 0.0, configuration_.solenoidRadiusMm * mm,
+        configuration_.solenoidHalfLengthMm * mm, 0.0, 360.0 * deg);
+    solenoidLogical_ =
+        new G4LogicalVolume(solenoidSolid, vacuum, "SolenoidLogical");
+    solenoidLogical_->SetVisAttributes(G4VisAttributes::GetInvisible());
+    new G4PVPlacement(nullptr, {}, solenoidLogical_, "SolenoidPhysical",
+                      worldLogical, false, 0, configuration_.checkOverlaps);
+  }
+
+  if (configuration_.HasUpstreamMaterial()) {
+    auto* material =
+        nist->FindOrBuildMaterial(configuration_.upstreamMaterial, true);
+    if (material == nullptr) {
+      throw std::runtime_error("upstream_material desconhecido no NIST: " +
+                               configuration_.upstreamMaterial);
+    }
+    const double inner = configuration_.upstreamInnerRadiusMm;
+    auto* upstreamSolid =
+        new G4Tubs("UpstreamSolid", inner * mm,
+                   (inner + configuration_.upstreamThicknessMm) * mm,
+                   configuration_.upstreamHalfLengthMm * mm, 0.0, 360.0 * deg);
+    auto* upstreamLogical =
+        new G4LogicalVolume(upstreamSolid, material, "UpstreamLogical");
+    auto* mother = configuration_.UpstreamInsideSolenoid() ? solenoidLogical_
+                                                           : worldLogical;
+    new G4PVPlacement(nullptr, {}, upstreamLogical, "UpstreamPhysical",
+                      mother, false, 0, configuration_.checkOverlaps);
+  }
+
+  for (const Sampling& sampling : samplings) {
     SensitiveGroup group{sampling, {}};
     auto* absorber =
         nist->FindOrBuildMaterial(sampling.absorberMaterial, true);
@@ -94,6 +140,21 @@ void DetectorConstruction::ConstructSDandField() {
     for (auto* logicalVolume : group.logicalVolumes) {
       SetSensitiveDetector(logicalVolume, sensitiveDetector);
     }
+  }
+
+  // Campo axial uniforme só dentro do volume do solenoide e dos seus
+  // filhos. ConstructSDandField roda em cada thread; o campo e o
+  // gerenciador são da thread. O gerenciador se registra no
+  // G4FieldManagerStore, que o apaga no fim; registrá-lo também no
+  // G4AutoDelete apagaria duas vezes.
+  if (solenoidLogical_ != nullptr) {
+    auto* field = new G4UniformMagField(
+        G4ThreeVector(0.0, 0.0, configuration_.solenoidFieldTesla * tesla));
+    auto* fieldManager = new G4FieldManager();
+    fieldManager->SetDetectorField(field);
+    fieldManager->CreateChordFinder(field);
+    solenoidLogical_->SetFieldManager(fieldManager, true);
+    G4AutoDelete::Register(field);
   }
 }
 

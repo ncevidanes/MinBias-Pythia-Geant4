@@ -572,6 +572,114 @@ int main() {
                      "mu_profile exige generator_mode = pythia");
     }
 
+    // Campo solenoidal e material à frente do calorímetro (lacuna 7).
+    {
+      const std::string solenoid =
+          "solenoid_field_tesla = 2.0\nsolenoid_radius_mm = 1200\n"
+          "solenoid_half_length_mm = 2900\n";
+      const std::string upstream =
+          "upstream_material = G4_Al\nupstream_inner_radius_mm = 1100\n"
+          "upstream_thickness_mm = 50\nupstream_half_length_mm = 2800\n";
+
+      Write(configPath, ValidConfiguration());
+      const auto plain = pg::Configuration::Load(configPath);
+      Require(!plain.HasSolenoid() && !plain.HasUpstreamMaterial() &&
+                  plain.NormalizedText().find("solenoid") ==
+                      std::string::npos &&
+                  plain.NormalizedText().find("upstream") ==
+                      std::string::npos,
+              "field or material active without keys");
+      ExpectAccepted(configPath,
+                     ValidConfiguration() + "solenoid_field_tesla = 0\n");
+      Write(configPath, ValidConfiguration() + "solenoid_field_tesla = 0\n");
+      Require(pg::Configuration::Load(configPath).NormalizedText() ==
+                  plain.NormalizedText(),
+              "solenoid_field_tesla = 0 changed the normalized text");
+
+      Write(configPath, ValidConfiguration() + solenoid + upstream);
+      const auto both = pg::Configuration::Load(configPath);
+      const std::string text = both.NormalizedText();
+      Require(both.HasSolenoid() && both.HasUpstreamMaterial() &&
+                  both.UpstreamInsideSolenoid(),
+              "inner material cylinder not placed in the solenoid");
+      Require(text.find("production_cut_mm = 1\n"
+                        "solenoid_field_tesla = 2\n"
+                        "solenoid_radius_mm = 1200\n"
+                        "solenoid_half_length_mm = 2900\n"
+                        "upstream_material = G4_Al\n"
+                        "upstream_inner_radius_mm = 1100\n"
+                        "upstream_thickness_mm = 50\n"
+                        "upstream_half_length_mm = 2800\n"
+                        "upstream_in_field = true\n"
+                        "beam_sigma_x_mm") != std::string::npos,
+              "unexpected normalized field and material lines:\n" + text);
+
+      // Material fora do raio do solenoide, encostado nele e no PSB.
+      Write(configPath,
+            ValidConfiguration() + solenoid +
+                Replace(Replace(upstream, "inner_radius_mm = 1100",
+                                "inner_radius_mm = 1200"),
+                        "thickness_mm = 50", "thickness_mm = 260"));
+      const auto outside = pg::Configuration::Load(configPath);
+      Require(!outside.UpstreamInsideSolenoid() &&
+                  outside.NormalizedText().find("upstream_in_field = false") !=
+                      std::string::npos,
+              "outer material cylinder reported inside the field");
+      // Só material, e só campo encostado no PSB.
+      Write(configPath, ValidConfiguration() + upstream);
+      Require(!pg::Configuration::Load(configPath).UpstreamInsideSolenoid(),
+              "material without solenoid reported inside the field");
+      ExpectAccepted(configPath,
+                     ValidConfiguration() +
+                         Replace(solenoid, "radius_mm = 1200",
+                                 "radius_mm = 1460"));
+      ExpectAccepted(configPath, ValidSingleParticleConfiguration() +
+                                     solenoid + upstream);
+      ExpectAccepted(configPath, ValidConfiguration() +
+                                     Replace(solenoid, "tesla = 2.0",
+                                             "tesla = -2.0"));
+
+      const std::pair<std::string, std::string> invalid[] = {
+          {"solenoid_radius_mm = 1200\n",
+           "solenoid_radius_mm exige solenoid_field_tesla diferente de 0"},
+          {"solenoid_field_tesla = 0\nsolenoid_half_length_mm = 10\n",
+           "solenoid_half_length_mm exige solenoid_field_tesla"},
+          {"solenoid_field_tesla = 2\nsolenoid_half_length_mm = 10\n",
+           "Chave obrigatória ausente: solenoid_radius_mm"},
+          {"solenoid_field_tesla = 2\nsolenoid_radius_mm = 10\n",
+           "Chave obrigatória ausente: solenoid_half_length_mm"},
+          {"solenoid_field_tesla = nan\n", "solenoid_field_tesla"},
+          {Replace(solenoid, "radius_mm = 1200", "radius_mm = 1460.5"),
+           "solenoid_radius_mm deve estar em (0, 1460]"},
+          {Replace(solenoid, "radius_mm = 1200", "radius_mm = 0"),
+           "solenoid_radius_mm deve estar em (0, 1460]"},
+          {Replace(solenoid, "half_length_mm = 2900",
+                   "half_length_mm = 10001"),
+           "solenoid_half_length_mm deve estar em (0, 10000]"},
+          {"upstream_thickness_mm = 5\n",
+           "upstream_thickness_mm exige upstream_material"},
+          {Replace(upstream, "upstream_half_length_mm = 2800\n", ""),
+           "Chave obrigatória ausente: upstream_half_length_mm"},
+          {Replace(upstream, "inner_radius_mm = 1100", "inner_radius_mm = 0"),
+           "upstream_inner_radius_mm deve ser finito e positivo"},
+          {Replace(upstream, "thickness_mm = 50", "thickness_mm = -1"),
+           "upstream_thickness_mm deve ser finita e positiva"},
+          {Replace(upstream, "thickness_mm = 50", "thickness_mm = 361"),
+           "o cilindro de material deve terminar antes do PSB"},
+          {Replace(upstream, "half_length_mm = 2800", "half_length_mm = 0"),
+           "upstream_half_length_mm deve estar em (0, 10000]"},
+          {solenoid + Replace(upstream, "thickness_mm = 50",
+                              "thickness_mm = 150"),
+           "sobrepõe parcialmente o volume do solenoide"},
+          {solenoid + Replace(upstream, "half_length_mm = 2800",
+                              "half_length_mm = 3000"),
+           "sobrepõe parcialmente o volume do solenoide"},
+      };
+      for (const auto& [keys, message] : invalid) {
+        ExpectRejected(configPath, ValidConfiguration() + keys, message);
+      }
+    }
+
     std::cout << "Configuration tests passed" << std::endl;
     return 0;
   } catch (const std::exception& error) {
