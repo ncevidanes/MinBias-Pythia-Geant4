@@ -1,0 +1,11 @@
+// Guardado como .txt para não entrar na contagem de arquivos C++ do CI.
+// Compilação: g++ -std=c++17 -Iinclude samplings.cc src/Sampling.cc
+// Imprime id, nome, rMin, rMax, zCenter, zHalf e deltaPhi de cada amostrador.
+#include "Sampling.hh"
+#include <cstdio>
+int main() {
+  for (const auto& s : pg::MakeBarrelSamplings()) {
+    std::printf("%d %s %.6f %.6f %.6f %.6f %.9f\n", s.id, s.name.c_str(), s.rMinMm,
+                s.RMaxMm(), s.zCenterMm, s.zHalfLengthMm, s.deltaPhi);
+  }
+}

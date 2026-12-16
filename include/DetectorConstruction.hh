@@ -28,6 +28,8 @@ class DetectorConstruction final : public G4VUserDetectorConstruction {
 
   Configuration configuration_;
   std::vector<SensitiveGroup> sensitiveGroups_;
+  // Volume de vácuo com o campo do solenoide; nulo sem solenoide.
+  G4LogicalVolume* solenoidLogical_ = nullptr;
 };
 
 }  // namespace pg

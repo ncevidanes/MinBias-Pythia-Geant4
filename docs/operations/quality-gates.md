@@ -310,11 +310,11 @@ COVERAGE_ENFORCE_BASELINE=1
 The canonical baseline identifier is:
 
 ```text
-cycle-17.3
+cycle-17.4
 ```
 
 It derives from `cycle-13.6F2-R1A-R1`; the global counts changed in PRs
-15.7 and 17.3 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
+15.7, 17.3 and 17.4 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
 
 The baseline expects:
 
@@ -322,12 +322,12 @@ The baseline expects:
 CTest count: 43
 
 global lines:
-  total:    2072
-  executed: 1065
+  total:    2183
+  executed: 1121
 
 global branches:
-  total: 4198
-  taken: 1387
+  total: 4687
+  taken: 1547
 ```
 
 The coverage baseline also records selected component-level line and
@@ -518,7 +518,13 @@ and from 653/1421 to 797/1789 branches, exercised by the new
 `configuration_test` cases. `src/PrimaryGeneratorAction.cc`, not reached
 by any test, went from 170 to 169 lines. Global lines went from 937/1935
 to 1065/2072 and branches from 1243/3830 to 1387/4198; the component
-counts did not change.
+counts did not change. PR 17.4 added the optional solenoid field and
+upstream material: `src/Configuration.cc` went from 361/400 to 417/464
+lines and from 797/1789 to 957/2174 branches, exercised by the new
+`configuration_test` cases; `src/DetectorConstruction.cc`, not reached by
+any test, went from 0/63 to 0/110 lines and from 0/90 to 0/194 branches.
+Global lines went from 1065/2072 to 1121/2183 and branches from 1387/4198
+to 1547/4687; the component counts did not change.
 
 Current structural expectations are:
 
@@ -529,8 +535,8 @@ lightweight C++ tests:             12
 lightweight Python tests:          15
 lightweight total tests:           27
 clang-tidy translation units:      19
-coverage global lines:      1065/2072
-coverage global branches:   1387/4198
+coverage global lines:      1121/2183
+coverage global branches:   1547/4687
 ```
 
 These values are intentionally explicit.

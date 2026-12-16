@@ -1,0 +1,14 @@
+sem material: eventos=1000 PSB=4.291 ± 0.065 MeV grupos={'PSB': np.float64(4.29), 'EMB1-3': np.float64(2321.62), 'Tile': np.float64(2.01)} total=2327.92
+G4_Al t=0.25 X0: eventos=1000 PSB=5.631 ± 0.106 MeV passo=+10.8σ OK grupos={'PSB': np.float64(5.63), 'EMB1-3': np.float64(2323.83), 'Tile': np.float64(1.76)} total=2331.22
+G4_Al t=0.5 X0: eventos=1000 PSB=8.454 ± 0.169 MeV passo=+14.2σ OK grupos={'PSB': np.float64(8.45), 'EMB1-3': np.float64(2326.76), 'Tile': np.float64(1.62)} total=2336.84
+G4_Al t=1 X0: eventos=1000 PSB=17.160 ± 0.343 MeV passo=+22.8σ OK grupos={'PSB': np.float64(17.16), 'EMB1-3': np.float64(2316.99), 'Tile': np.float64(1.53)} total=2335.68
+G4_Al t=2 X0: eventos=1000 PSB=44.326 ± 0.656 MeV passo=+36.7σ OK grupos={'PSB': np.float64(44.33), 'EMB1-3': np.float64(2232.73), 'Tile': np.float64(1.54)} total=2278.59
+G4_Fe t=0.25 X0: eventos=1000 PSB=5.829 ± 0.149 MeV passo=+9.5σ OK grupos={'PSB': np.float64(5.83), 'EMB1-3': np.float64(2325.27), 'Tile': np.float64(2.0)} total=2333.10
+G4_Fe t=0.5 X0: eventos=1000 PSB=8.739 ± 0.244 MeV passo=+10.2σ OK grupos={'PSB': np.float64(8.74), 'EMB1-3': np.float64(2331.19), 'Tile': np.float64(1.77)} total=2341.70
+G4_Fe t=1 X0: eventos=1000 PSB=18.465 ± 0.352 MeV passo=+22.7σ OK grupos={'PSB': np.float64(18.46), 'EMB1-3': np.float64(2329.75), 'Tile': np.float64(1.78)} total=2349.99
+G4_Fe t=2 X0: eventos=1000 PSB=50.380 ± 0.769 MeV passo=+37.7σ OK grupos={'PSB': np.float64(50.38), 'EMB1-3': np.float64(2280.59), 'Tile': np.float64(1.33)} total=2332.30
+t=0.25 X0: Fe/Al = 1.035 (informativo)
+t=0.5 X0: Fe/Al = 1.034 (informativo)
+t=1 X0: Fe/Al = 1.076 (informativo)
+t=2 X0: Fe/Al = 1.137 (informativo)
+MATERIAL_CHECK_RESULT=PASS

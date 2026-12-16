@@ -1,0 +1,40 @@
+# Fontes dos valores de referência (PR 17.4)
+
+## ATLAS
+ATLAS Collaboration, The ATLAS Experiment at the CERN Large Hadron Collider,
+JINST 3 (2008) S08003. PDF do IOP, baixado pelo responsável:
+c31b45ed4d346ca71448a0ee53f6e4d50a99cebb9d9f3c69586c4d960aaa7306  The_ATLAS_Collaboration_2008_J._Inst._3_S08003.pdf
+Cópia do CDS (registro 1129811), mesmo artigo, não usada nas citações:
+d10386f53281a274e129d9b1a91bb262a4eaa92b64625c23b3736a7ef63d3a29  jinst8_08_s08003.pdf
+Texto extraído com pdftotext -layout. Páginas são as do rodapé do artigo
+(página do PDF = página do artigo + 31).
+
+- seção 2.1.1, p. 20: "It is designed to provide a 2 T axial field (1.998 T
+  at the magnet’s centre at the nominal 7.730 kA operational current)";
+  "the solenoid assembly contributing a total of ∼ 0.66 radiation lengths [9]
+  at normal incidence"; "The inner and outer diameters of the solenoid are
+  2.46 m and 2.56 m and its axial length is 5.8 m".
+- tabela 2.1, p. 21: solenoide, inner diameter 2.46 m, outer diameter
+  2.56 m, axial length 5.8 m.
+- tabela 1.2, p. 7: "Overall ID envelope 0 < R < 1150, 0 < |z| < 3512" (mm).
+- tabela 4.15, p. 107: X0 integrado a partir do ponto de interação, η = 0,
+  "Exit TRT 1081 0.469" (raio em mm, X0).
+- figura 5.1, p. 111 (PDF p. 142), gráfico de cima à esquerda, "Before
+  presampler": o valor não está no texto. Lido do gráfico renderizado a
+  400 dpi: eixo vertical com 51,2 px por X0 (marcas de 0 e 12 X0 em
+  681,5 px e 67,5 px), topo das barras de "Before presampler" nas primeiras
+  colunas de η entre 581 e 590 px, isto é, 1,8 a 2,0 X0; "Before accordion"
+  em torno de 2,5 X0.
+
+## PDG
+S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024),
+review 34, Passage of Particles Through Matter, revisada em agosto de 2023
+(D.E. Groom e S.R. Klein), PDF de pdg.lbl.gov (rpp2024). Seção 34.5,
+eq. (34.35): "The gamma function distribution is very flat near the origin
+[...] As a result Eq. (34.35) fails badly for about the first two radiation
+lengths". Por isso o perfil gama não foi usado como critério do material.
+
+## Geant4
+X0 dos materiais NIST, impresso pelo log da execução (commit do PR):
+G4_Al 88.9632 mm, G4_Fe 17.5749 mm. Massa do píon carregado para converter
+p em energia cinética: 0.1395704 GeV, de ROOT TDatabasePDG (PDG 211).

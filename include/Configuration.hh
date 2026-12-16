@@ -39,6 +39,22 @@ struct Configuration {
   double singleParticleEta = 0.0;
   double singleParticlePhi = 0.0;
 
+  // Campo solenoidal e material à frente do calorímetro (lacuna 7).
+  // solenoidFieldTesla = 0 e upstreamMaterial vazio desligam.
+  double solenoidFieldTesla = 0.0;
+  double solenoidRadiusMm = 0.0;
+  double solenoidHalfLengthMm = 0.0;
+  std::string upstreamMaterial;
+  double upstreamInnerRadiusMm = 0.0;
+  double upstreamThicknessMm = 0.0;
+  double upstreamHalfLengthMm = 0.0;
+
+  // Raio interno do primeiro amostrador (PSB) e meias dimensões do mundo,
+  // os limites dos volumes acima. DetectorConstruction confere o raio.
+  static constexpr double kCalorimeterInnerRadiusMm = 1460.0;
+  static constexpr double kWorldRadiusMm = 6000.0;
+  static constexpr double kWorldHalfLengthMm = 10000.0;
+
   std::string interactionMode = "poisson";
   std::string physicsList = "FTFP_BERT_ATL";
 
@@ -51,6 +67,11 @@ struct Configuration {
       const std::filesystem::path& filename, std::string* sha256);
 
   double MuForBcid(int bcid) const;
+  bool HasSolenoid() const { return solenoidFieldTesla != 0.0; }
+  bool HasUpstreamMaterial() const { return !upstreamMaterial.empty(); }
+  // Com os dois ligados, o cilindro de material inteiro dentro do volume do
+  // solenoide fica nele e sente o campo; Validate recusa sobreposição parcial.
+  bool UpstreamInsideSolenoid() const;
 
   void Validate() const;
   void Print(std::ostream& output) const;

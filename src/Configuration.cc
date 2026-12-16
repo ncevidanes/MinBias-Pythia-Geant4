@@ -314,6 +314,13 @@ Configuration Configuration::Load(const std::filesystem::path& filename) {
       "single_particle_eta",
       "single_particle_phi",
       "mu_profile",
+      "solenoid_field_tesla",
+      "solenoid_radius_mm",
+      "solenoid_half_length_mm",
+      "upstream_material",
+      "upstream_inner_radius_mm",
+      "upstream_thickness_mm",
+      "upstream_half_length_mm",
   };
   for (const auto& [key, value] : values) {
     (void)value;
@@ -413,8 +420,44 @@ Configuration Configuration::Load(const std::filesystem::path& filename) {
         ParseMuProfile(result.muProfile, &result.muProfileSha256);
   }
 
+  result.solenoidFieldTesla = ParseDouble(
+      optional("solenoid_field_tesla", "0.0"), "solenoid_field_tesla");
+  for (const char* key : {"solenoid_radius_mm", "solenoid_half_length_mm"}) {
+    if (values.count(key) != 0 && !result.HasSolenoid()) {
+      throw std::runtime_error(std::string(key) +
+                               " exige solenoid_field_tesla diferente de 0");
+    }
+  }
+  if (result.HasSolenoid()) {
+    result.solenoidRadiusMm =
+        ParseDouble(get("solenoid_radius_mm"), "solenoid_radius_mm");
+    result.solenoidHalfLengthMm = ParseDouble(get("solenoid_half_length_mm"),
+                                              "solenoid_half_length_mm");
+  }
+  result.upstreamMaterial = optional("upstream_material", "");
+  for (const char* key : {"upstream_inner_radius_mm", "upstream_thickness_mm",
+                          "upstream_half_length_mm"}) {
+    if (values.count(key) != 0 && !result.HasUpstreamMaterial()) {
+      throw std::runtime_error(std::string(key) + " exige upstream_material");
+    }
+  }
+  if (result.HasUpstreamMaterial()) {
+    result.upstreamInnerRadiusMm = ParseDouble(get("upstream_inner_radius_mm"),
+                                               "upstream_inner_radius_mm");
+    result.upstreamThicknessMm =
+        ParseDouble(get("upstream_thickness_mm"), "upstream_thickness_mm");
+    result.upstreamHalfLengthMm = ParseDouble(get("upstream_half_length_mm"),
+                                              "upstream_half_length_mm");
+  }
+
   result.Validate();
   return result;
+}
+
+bool Configuration::UpstreamInsideSolenoid() const {
+  return HasSolenoid() && HasUpstreamMaterial() &&
+         upstreamInnerRadiusMm + upstreamThicknessMm <= solenoidRadiusMm &&
+         upstreamHalfLengthMm <= solenoidHalfLengthMm;
 }
 
 void Configuration::Validate() const {
@@ -468,6 +511,47 @@ void Configuration::Validate() const {
                                    std::to_string(bcid));
         }
       }
+    }
+  }
+  if (!std::isfinite(solenoidFieldTesla)) {
+    throw std::runtime_error("solenoid_field_tesla deve ser finito");
+  }
+  if (HasSolenoid()) {
+    if (!std::isfinite(solenoidRadiusMm) || solenoidRadiusMm <= 0.0 ||
+        solenoidRadiusMm > kCalorimeterInnerRadiusMm) {
+      throw std::runtime_error(
+          "solenoid_radius_mm deve estar em (0, 1460], antes do PSB");
+    }
+    if (!std::isfinite(solenoidHalfLengthMm) || solenoidHalfLengthMm <= 0.0 ||
+        solenoidHalfLengthMm > kWorldHalfLengthMm) {
+      throw std::runtime_error(
+          "solenoid_half_length_mm deve estar em (0, 10000]");
+    }
+  }
+  if (HasUpstreamMaterial()) {
+    if (!std::isfinite(upstreamInnerRadiusMm) || upstreamInnerRadiusMm <= 0.0) {
+      throw std::runtime_error(
+          "upstream_inner_radius_mm deve ser finito e positivo");
+    }
+    if (!std::isfinite(upstreamThicknessMm) || upstreamThicknessMm <= 0.0) {
+      throw std::runtime_error(
+          "upstream_thickness_mm deve ser finita e positiva");
+    }
+    const double outer = upstreamInnerRadiusMm + upstreamThicknessMm;
+    if (outer > kCalorimeterInnerRadiusMm) {
+      throw std::runtime_error(
+          "o cilindro de material deve terminar antes do PSB (r <= 1460 mm)");
+    }
+    if (!std::isfinite(upstreamHalfLengthMm) || upstreamHalfLengthMm <= 0.0 ||
+        upstreamHalfLengthMm > kWorldHalfLengthMm) {
+      throw std::runtime_error(
+          "upstream_half_length_mm deve estar em (0, 10000]");
+    }
+    if (HasSolenoid() && !UpstreamInsideSolenoid() &&
+        upstreamInnerRadiusMm < solenoidRadiusMm) {
+      throw std::runtime_error(
+          "o cilindro de material sobrepõe parcialmente o volume do "
+          "solenoide");
     }
   }
   if (fixedInteractions < 0) {
@@ -535,8 +619,20 @@ void Configuration::Print(std::ostream& output) const {
   output << "fixed_interactions = " << fixedInteractions << '\n'
          << "pythia_config = " << pythiaConfig << '\n'
          << "physics_list = " << physicsList << '\n'
-         << "production_cut_mm = " << productionCutMm << '\n'
-         << "beam_sigma_x_mm = " << beamSigmaXmm << '\n'
+         << "production_cut_mm = " << productionCutMm << '\n';
+  if (HasSolenoid()) {
+    output << "solenoid_field_tesla = " << solenoidFieldTesla << '\n'
+           << "solenoid_radius_mm = " << solenoidRadiusMm << '\n'
+           << "solenoid_half_length_mm = " << solenoidHalfLengthMm << '\n';
+  }
+  if (HasUpstreamMaterial()) {
+    output << "upstream_material = " << upstreamMaterial << '\n'
+           << "upstream_inner_radius_mm = " << upstreamInnerRadiusMm << '\n'
+           << "upstream_thickness_mm = " << upstreamThicknessMm << '\n'
+           << "upstream_half_length_mm = " << upstreamHalfLengthMm << '\n'
+           << "upstream_in_field = " << UpstreamInsideSolenoid() << '\n';
+  }
+  output << "beam_sigma_x_mm = " << beamSigmaXmm << '\n'
          << "beam_sigma_y_mm = " << beamSigmaYmm << '\n'
          << "beam_sigma_z_mm = " << beamSigmaZmm << '\n'
          << "beam_sigma_t_ns = " << beamSigmaTns << '\n'
