@@ -168,7 +168,8 @@ abertas as lacunas 2, 3, 4, 8 e 9.
 Quatro subcomandos. Em relação ao ponto de partida (`run`, `check`,
 `inspect`), a compilação ganha um comando próprio (`build`) e a comparação de
 arquivos entra em `inspect`. O PR 17.1 acrescentou um quinto, `overlay`, e
-o PR 17.2 um sexto, `calibrate` (`docs/cycle-17-open-gaps/plan.md`).
+o PR 17.2 um sexto, `calibrate` (`docs/cycle-17-open-gaps/plan.md`), e o
+PR 18.1 um sétimo, `cells` (`docs/cycle-18-remaining-gaps/plan.md`).
 
 ```bash
 minbias build --jobs 2

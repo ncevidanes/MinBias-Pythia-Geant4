@@ -1,0 +1,10 @@
+mapa: células=134144 instrumentadas=123008
+smoke.root: bcid=0..2 hits=40949
+hits=40949 linhas_saida_conferidas=35982 linhas_saida_total=35982
+edep_mev: diferença relativa máxima 1.87e-16
+time_mean_ns: diferença relativa máxima 4.27e-16
+time_first_ns: diferença relativa máxima 0
+soma por BC: diferença relativa máxima 0
+células com hit fora do volume instrumentado: 0
+metadata: bcs=3 bcs_with_deposit=3 hits_read=40949 hits_in_uninstrumented_cells=0
+VERIFY_CELLS_RESULT=PASS

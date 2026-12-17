@@ -1,0 +1,11 @@
+mapa: células=134144 instrumentadas=123008
+block-00.root: bcid=0..99 hits=19694262
+block-01.root: bcid=100..199 hits=20152961
+hits=39847223 linhas_saida_conferidas=16898217 linhas_saida_total=16898217
+edep_mev: diferença relativa máxima 5.6e-16
+time_mean_ns: diferença relativa máxima 8.2e-16
+time_first_ns: diferença relativa máxima 0
+soma por BC: diferença relativa máxima 2.26e-16
+células com hit fora do volume instrumentado: 0
+metadata: bcs=200 bcs_with_deposit=200 hits_read=39847223 hits_in_uninstrumented_cells=0
+VERIFY_CELLS_RESULT=PASS

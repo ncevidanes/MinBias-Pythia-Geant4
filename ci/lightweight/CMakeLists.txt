@@ -135,6 +135,44 @@ target_include_directories(
     "${REPOSITORY_ROOT}/validation/cycle-06/include"
 )
 
+# Mapa de células: executável C++ conferido por um teste em Python.
+add_executable(
+  cell_map
+  "${REPOSITORY_ROOT}/app/cell_map.cc"
+  "${REPOSITORY_ROOT}/src/CellSegmentation.cc"
+  "${REPOSITORY_ROOT}/src/Sampling.cc"
+)
+
+target_include_directories(
+  cell_map
+  PRIVATE
+    "${REPOSITORY_ROOT}/include"
+)
+
+target_compile_options(
+  cell_map
+  PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+add_test(
+  NAME cell_map
+  COMMAND
+    "${Python3_EXECUTABLE}"
+    -B
+    "${REPOSITORY_ROOT}/tests/test_cell_map.py"
+    --binary "$<TARGET_FILE:cell_map>"
+)
+
+set_tests_properties(
+  cell_map
+  PROPERTIES
+    WORKING_DIRECTORY "${REPOSITORY_ROOT}"
+    ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1"
+)
+
 set(
   LIGHTWEIGHT_PYTHON_TESTS
   validation/cycle-06/tests/test_hadronic_tail_aggregator.py

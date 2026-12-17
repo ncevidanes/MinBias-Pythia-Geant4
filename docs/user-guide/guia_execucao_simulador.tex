@@ -130,7 +130,7 @@ cd /caminho/para/MinBias-Pythia-Geant4
 \section{Interface: \texttt{minbias}}
 
 O simulador é operado pelo script \texttt{minbias}, na raiz do repositório,
-com seis subcomandos:
+com sete subcomandos:
 
 \begin{longtable}{>{\ttfamily}p{3.2cm} p{11.8cm}}
 \toprule
@@ -143,6 +143,7 @@ check & Verifica ambiente, build e reprodutibilidade com o smoke. \\
 inspect & Resume, audita e compara arquivos ROOT. \\
 overlay & Soma a cada BC os depósitos dos BCs vizinhos. \\
 calibrate & Aplica as constantes de calibração offline. \\
+cells & Soma os hits por BC e célula e grava o mapa de células. \\
 \bottomrule
 \end{longtable}
 
@@ -261,6 +262,21 @@ escala hadrônica, medida com píons de 10~GeV. A tabela por ponto, com a
 dispersão entre energias e valores de $\eta$, está em
 \texttt{config/calibration-points.csv}. A saída do simulador continua em
 energia visível.
+
+\subsection{Soma por BC e mapa de células: \texttt{minbias cells}}
+
+\begin{lstlisting}[style=shell]
+./minbias cells outputs/block-*.root --output outputs/cells.root
+\end{lstlisting}
+
+Confere os blocos como \texttt{minbias inspect --blocks}, gera o mapa com
+\texttt{build/cell\_map} (o mesmo código de segmentação do simulador) e
+roda \texttt{scripts/cells\_bcs.C}. A saída tem a árvore \texttt{cells},
+uma linha por BC e célula com depósito, com \texttt{cell\_id} inteiro,
+energia somada nos subeventos, tempos e número de hits; a árvore
+\texttt{cell\_map}, com as 134.144 células da segmentação e a coluna
+\texttt{instrumented}; e \texttt{cells\_metadata}. O build precisa ser do
+commit atual.
 
 \section{Opções de \texttt{minbias run}}
 

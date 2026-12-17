@@ -9,6 +9,7 @@ Subcomandos:
   minbias inspect --blocks ARQUIVO [ARQUIVO ...]
   minbias overlay ARQUIVO [ARQUIVO ...] --before N --after N --output SAÍDA
   minbias calibrate ARQUIVO --output SAÍDA [--table TABELA]
+  minbias cells ARQUIVO [ARQUIVO ...] --output SAÍDA
 
 O binário build/pythia_geant continua aceitando todas as opções antigas
 (inclusive --particle-* e --generator-mode, usadas pelas campanhas
@@ -33,6 +34,7 @@ from typing import Sequence
 PROJECT_DIR = Path(__file__).resolve().parent
 BUILD_DIR = PROJECT_DIR / "build"
 BINARY_NAME = "pythia_geant"
+CELL_MAP_NAME = "cell_map"
 DEFAULT_RUN_CONFIG = PROJECT_DIR / "config" / "production.conf"
 SMOKE_CONFIG = PROJECT_DIR / "config" / "smoke.conf"
 DEFAULT_CALIBRATION_TABLE = PROJECT_DIR / "config" / "calibration.csv"
@@ -167,6 +169,13 @@ def build_parser() -> argparse.ArgumentParser:
                            default=DEFAULT_CALIBRATION_TABLE,
                            help="tabela de constantes "
                                 "(padrão: config/calibration.csv)")
+
+    cells = commands.add_parser(
+        "cells", help="soma os hits por BC e célula e grava o mapa de células")
+    cells.add_argument("file", type=safe_path, metavar="ARQUIVO", nargs="+",
+                       help="blocos de uma produção, em qualquer ordem")
+    cells.add_argument("--output", type=safe_path, required=True,
+                       help="arquivo ROOT de saída; não pode existir")
     return parser
 
 
@@ -194,9 +203,10 @@ def build_commit(build_dir: Path = BUILD_DIR) -> str:
 
 
 def require_current_build(project_dir: Path = PROJECT_DIR,
-                          build_dir: Path = BUILD_DIR) -> Path:
-    """Retorna o binário se o build corresponder ao HEAD; senão, erro."""
-    binary = build_dir / BINARY_NAME
+                          build_dir: Path = BUILD_DIR,
+                          name: str = BINARY_NAME) -> Path:
+    """Retorna build_dir/name se o build corresponder ao HEAD; senão, erro."""
+    binary = build_dir / name
     if not build_dir.is_dir():
         raise MinbiasError(f"{build_dir} não existe; execute primeiro: minbias build")
     if not binary.is_file():
@@ -447,6 +457,41 @@ def command_calibrate(args: argparse.Namespace) -> int:
     return 0 if passed else 1
 
 
+def command_cells(args: argparse.Namespace) -> int:
+    require_tools(("root", "git"))
+    cell_map = require_current_build(name=CELL_MAP_NAME)
+    paths = [absolute_from_cwd(path) for path in args.file]
+    for path in paths:
+        if not path.is_file():
+            raise MinbiasError(f"arquivo não encontrado: {path}")
+    output = absolute_from_cwd(args.output)
+    if output.exists():
+        raise MinbiasError(f"a saída já existe: {output}")
+    if not output.parent.is_dir():
+        raise MinbiasError(f"pasta da saída não existe: {output.parent}")
+    with tempfile.TemporaryDirectory() as temporary:
+        listing = Path(temporary) / "blocks.txt"
+        listing.write_text("".join(f"{path}\n" for path in paths),
+                           encoding="utf-8")
+        mapping = Path(temporary) / "cell-map.csv"
+        with mapping.open("w", encoding="utf-8") as handle:
+            result = subprocess.run([str(cell_map)], stdout=handle,
+                                    check=False)
+        if result.returncode != 0:
+            raise MinbiasError(f"{cell_map} terminou com código "
+                               f"{result.returncode}")
+        blocks, _ = root_result(root_macro("check_blocks.C", str(listing)),
+                                "BLOCKS_RESULT")
+        passed = False
+        if blocks:
+            passed, _ = root_result(
+                root_macro("cells_bcs.C", str(listing), str(mapping),
+                           str(output), head_commit()),
+                "CELLS_RESULT")
+    print(f"CELLS_RESULT={'PASS' if passed else 'FAIL'}")
+    return 0 if passed else 1
+
+
 COMMANDS = {
     "build": command_build,
     "run": command_run,
@@ -454,6 +499,7 @@ COMMANDS = {
     "inspect": command_inspect,
     "overlay": command_overlay,
     "calibrate": command_calibrate,
+    "cells": command_cells,
 }
 
 

@@ -1,0 +1,23 @@
+mapa: células=134144 instrumentadas=123008
+block-02.root: bcid=200..299 hits=19701791
+hits=19701791 linhas_saida_conferidas=0 linhas_saida_total=35982
+edep_mev: diferença relativa máxima 0
+time_mean_ns: diferença relativa máxima 0
+time_first_ns: diferença relativa máxima 0
+soma por BC: diferença relativa máxima 0
+células com hit fora do volume instrumentado: 0
+metadata: bcs=3 bcs_with_deposit=3 hits_read=40949 hits_in_uninstrumented_cells=0
+[FAIL] número de linhas difere nos BCs 200..209
+[FAIL] número de linhas difere nos BCs 210..219
+[FAIL] número de linhas difere nos BCs 220..229
+[FAIL] número de linhas difere nos BCs 230..239
+[FAIL] número de linhas difere nos BCs 240..249
+[FAIL] número de linhas difere nos BCs 250..259
+[FAIL] número de linhas difere nos BCs 260..269
+[FAIL] número de linhas difere nos BCs 270..279
+[FAIL] número de linhas difere nos BCs 280..289
+[FAIL] número de linhas difere nos BCs 290..299
+[FAIL] a saída tem linhas fora dos BCs das entradas
+[FAIL] hits_read difere
+VERIFY_CELLS_RESULT=FAIL
+exit=1

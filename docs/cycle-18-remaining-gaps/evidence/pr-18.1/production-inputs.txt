@@ -1,0 +1,6 @@
+-rw-r--r-- 1 <usuário> <grupo> 1199641500 Dec  3 22:53 <disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/outputs/cycle14-production/block-00.root
+-rw-r--r-- 1 <usuário> <grupo> 1227741100 Dec  3 22:57 <disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/outputs/cycle14-production/block-01.root
+-rw-r--r-- 1 <usuário> <grupo> 1200277952 Dec  3 23:03 <disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/outputs/cycle14-production/block-02.root
+3ffaa3dbc8aebb7216f26bf616db98702f52584e7d30cb92f3c2be6251fd2c97  block-00.root
+90bac794c50f4aef270e4710b5e95983ff10eb834c605ec120c3d455f446f24f  block-01.root
+0478a60ccc1a423e2efe7d1edad2e9e3e3f751940e3cab4f7d9987850e9ca6d5  block-02.root

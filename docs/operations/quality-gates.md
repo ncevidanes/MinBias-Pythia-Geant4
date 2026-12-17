@@ -69,14 +69,14 @@ suite.
 The expected registered CTest count is:
 
 ```text
-43
+45
 ```
 
 The Cycle 13.7 baseline had 36 tests. Cycle 15 added
 `compare_root_exclusions` (PR 15.1) and `minbias_cli` (PR 15.2), PR 16.1 added
 `build_info_generation`, PR 16.2 added `check_blocks`, PR 17.1 added
-`overlay_bcs` and PR 17.2 added `apply_calibration` and
-`calibration_constants`. Of the 43
+`overlay_bcs`, PR 17.2 added `apply_calibration` and
+`calibration_constants` and PR 18.1 added `cell_map` and `cells_bcs`. Of the 45
 tests, 20 exercise historical validation code under `validation/`; the list
 is in `docs/VALIDATION.md`, section 2.
 
@@ -99,7 +99,7 @@ ctest \
 The quality contract requires:
 
 ```text
-configured tests: 43
+configured tests: 45
 failed tests: 0
 ```
 
@@ -182,8 +182,8 @@ At the Cycle 13.7 baseline it contains:
 
 ```text
 C++ lightweight tests:    12
-Python lightweight tests: 15
-total lightweight tests:  27
+Python lightweight tests: 16
+total lightweight tests:  28
 ```
 
 It can be configured with:
@@ -212,7 +212,7 @@ ctest \
 ```
 
 The lightweight suite complements rather than replaces the full
-scientific build and its canonical 43-test CTest suite.
+scientific build and its canonical 45-test CTest suite.
 
 ## 7. clang-format gate
 
@@ -225,7 +225,7 @@ clang-format-21
 At the Cycle 13.7 baseline, the formatting gate expects exactly:
 
 ```text
-54 tracked C/C++ source and header files
+55 tracked C/C++ source and header files
 ```
 
 The CI invocation uses dry-run error mode:
@@ -259,7 +259,7 @@ At the Cycle 13.7 baseline, the expected lightweight translation-unit
 count is:
 
 ```text
-19
+20
 ```
 
 Each selected translation unit is checked with:
@@ -271,7 +271,7 @@ Each selected translation unit is checked with:
 Therefore a `clang-tidy` diagnostic promoted by the configured checks
 causes the quality gate to fail.
 
-The 19-translation-unit expectation is a structural guard and must be
+The 20-translation-unit expectation is a structural guard and must be
 reviewed if the lightweight project changes intentionally.
 
 ## 9. Permanent CPU sanitizer gate
@@ -280,7 +280,7 @@ AddressSanitizer and UndefinedBehaviorSanitizer are permanent tracked quality ga
 
 The top-level CMake option `PYTHIA_ENABLE_SANITIZERS` is disabled by default and enables `-fsanitize=address,undefined`, `-fno-omit-frame-pointer` and `-fno-sanitize-recover=all` for supported GNU GCC and Clang builds.
 
-The permanent CI implementation is `.github/workflows/sanitizer-ci.yml`. It uses the controlled HEP environment and requires the canonical 43-test full-project CTest inventory.
+The permanent CI implementation is `.github/workflows/sanitizer-ci.yml`. It uses the controlled HEP environment and requires the canonical 45-test full-project CTest inventory.
 
 ASan and UBSan operate in fail-fast mode. LeakSanitizer reporting is disabled because the executable links against externally built HEP libraries whose process-lifetime allocations are outside this repository ownership boundary. Address-safety checks remain enabled.
 
@@ -310,24 +310,24 @@ COVERAGE_ENFORCE_BASELINE=1
 The canonical baseline identifier is:
 
 ```text
-cycle-17.4
+cycle-18.1
 ```
 
 It derives from `cycle-13.6F2-R1A-R1`; the global counts changed in PRs
-15.7, 17.3 and 17.4 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
+15.7, 17.3, 17.4 and 18.1 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
 
 The baseline expects:
 
 ```text
-CTest count: 43
+CTest count: 45
 
 global lines:
-  total:    2183
-  executed: 1121
+  total:    2226
+  executed: 1161
 
 global branches:
-  total: 4687
-  taken: 1547
+  total: 4737
+  taken: 1580
 ```
 
 The coverage baseline also records selected component-level line and
@@ -505,7 +505,9 @@ No single layer should be interpreted as replacing all others.
 The numerical guards documented here correspond to the Cycle 13.7
 repository baseline, with the CTest count updated in Cycle 15 (36 to 38) in PR 16.1
 (38 to 39), in PR 16.2 (39 to 40), in PR 17.1 (40 to 41) and in PR 17.2
-(41 to 43).
+(41 to 43) and PR 18.1 (43 to 45); PR 18.1 also added `app/cell_map.cc`
+(tracked C/C++ files 54 to 55, lightweight translation units 19 to 20) and
+the lightweight test `cell_map` (Python tests 15 to 16).
 The files moved to `validation/` in Cycle 15 remain tracked, compiled and
 tested. PR 15.7 added `--first-bcid` to `app/main.cc`: 4 new lines and 8
 new branches, all executed by the new CLI tests, which also reach the
@@ -524,19 +526,23 @@ lines and from 797/1789 to 957/2174 branches, exercised by the new
 `configuration_test` cases; `src/DetectorConstruction.cc`, not reached by
 any test, went from 0/63 to 0/110 lines and from 0/90 to 0/194 branches.
 Global lines went from 1065/2072 to 1121/2183 and branches from 1387/4198
-to 1547/4687; the component counts did not change.
+to 1547/4687; the component counts did not change. PR 18.1 added
+`app/cell_map.cc`, run by the new `cell_map` test: 40/43 lines and 33/50
+branches; the lines not executed are the error path. Global lines went from
+1121/2183 to 1161/2226 and branches from 1547/4687 to 1580/4737; the
+component counts did not change.
 
 Current structural expectations are:
 
 ```text
-full CTest tests:                  43
-tracked C/C++ files:               54
+full CTest tests:                  45
+tracked C/C++ files:               55
 lightweight C++ tests:             12
-lightweight Python tests:          15
-lightweight total tests:           27
-clang-tidy translation units:      19
-coverage global lines:      1121/2183
-coverage global branches:   1547/4687
+lightweight Python tests:          16
+lightweight total tests:           28
+clang-tidy translation units:      20
+coverage global lines:      1161/2226
+coverage global branches:   1580/4737
 ```
 
 These values are intentionally explicit.

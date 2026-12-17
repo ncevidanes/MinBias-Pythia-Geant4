@@ -212,6 +212,21 @@ target_link_libraries(
     ${PYTHIA8_LIBS}
 )
 
+# Mapa de células (lacuna 4, Ciclo 18): o mesmo código de segmentação do
+# simulador, sem Geant4 nem ROOT. Usado por minbias cells.
+add_executable(
+  cell_map
+  app/cell_map.cc
+  src/CellSegmentation.cc
+  src/Sampling.cc
+)
+target_include_directories(
+  cell_map
+  PRIVATE
+    "${PROJECT_SOURCE_DIR}/include"
+)
+pythia_enable_project_warnings(cell_map)
+
 # Validação de partícula única (Ciclos 6.3 a 6.6), em validation/cycle-06/.
 add_library(
   single_particle_analysis
@@ -667,6 +682,20 @@ if(BUILD_TESTING)
     NAME apply_calibration
     COMMAND "${Python3_EXECUTABLE}" -B
       "${PROJECT_SOURCE_DIR}/tests/test_apply_calibration.py"
+      --root "${ROOT_EXECUTABLE}"
+  )
+
+  add_test(
+    NAME cell_map
+    COMMAND "${Python3_EXECUTABLE}" -B
+      "${PROJECT_SOURCE_DIR}/tests/test_cell_map.py"
+      --binary "$<TARGET_FILE:cell_map>"
+  )
+
+  add_test(
+    NAME cells_bcs
+    COMMAND "${Python3_EXECUTABLE}" -B
+      "${PROJECT_SOURCE_DIR}/tests/test_cells_bcs.py"
       --root "${ROOT_EXECUTABLE}"
   )
 
