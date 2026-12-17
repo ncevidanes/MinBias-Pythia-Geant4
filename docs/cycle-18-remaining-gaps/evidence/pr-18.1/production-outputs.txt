@@ -1,0 +1,2 @@
+-rw-r--r-- 1 <usuário> <grupo> 440771444 Dec 16 21:34 <disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.1/cells-00-01.root
+ls: não é possível acessar '<disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.1/cells-00-02.root*': Arquivo ou diretório inexistente
