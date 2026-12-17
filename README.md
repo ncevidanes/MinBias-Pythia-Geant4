@@ -237,6 +237,54 @@ Tile de −200 a +150 ns, nos mesmos arquivos de configuração) dizem quais
 cruzamentos vizinhos entram no BC; elas não têm equivalente aqui. Uma
 produção com janela é um perfil novo, fora do contrato do Ciclo 14.
 
+#### Região luminosa
+
+```text
+beam_mean_x_mm = -0.75                # centro; ausentes ou 0, nada muda
+beam_mean_y_mm = -0.62
+beam_mean_z_mm = 0
+beam_mean_t_ns = 0
+beam_zt_correlation = 0.5             # exige beam_sigma_z_mm e beam_sigma_t_ns > 0
+beam_half_crossing_angle_urad = 160   # meio-ângulo, com sinal
+beam_crossing_plane = y               # x ou y; só junto com o ângulo
+```
+
+Chaves opcionais da lacuna 3, todas desligadas por padrão. O vértice de cada
+interação continua vindo dos quatro sorteios gaussianos de `beam_sigma_*`,
+sem sorteio novo. O centro é somado a eles. Com correlação ρ, o tempo passa
+a ser `ρ (σ_t / σ_z) g_z + √(1 − ρ²) g_t`, o que mantém σ_t e dá
+correlação ρ entre z e t. O cruzamento leva o evento do PYTHIA do centro de
+massa para o laboratório por um boost no eixo do plano, com
+`γβ = v tan α`, em que v = |p|/E dos feixes no centro de massa. Cada feixe
+sai inclinado de α no plano escolhido, e α positivo inclina os momentos
+para o lado positivo do eixo. O boost vale para momentos e vértices de
+produção e acontece antes da auditoria e do corte em η, então a árvore
+`generator` e a aceitação já estão no laboratório. O ângulo só vale com
+`generator_mode = pythia`.
+
+O ROOT não ganha coluna. Com qualquer chave ligada, o log tem uma linha por
+interação, `[BC n] região luminosa: interação k vértice x y z mm t ns beta β`.
+São recusados: valor não finito, ρ fora de [−1, 1], ρ sem os dois sigmas,
+ângulo sem plano ou plano sem ângulo, plano diferente de x e y, e |α| ≥ π/2.
+
+Referências do ATLAS em Run 3 (fontes em
+`docs/cycle-18-remaining-gaps/evidence/pr-18.4/sources.txt`):
+
+| Grandeza | Valor | Fonte |
+|---|---|---|
+| Centro da região luminosa, x e y | cerca de −0,75 e −0,63 mm, lidos do gráfico | ATLAS, TWiki `BeamSpotPublicResults`, pp 2024 a 13,6 TeV |
+| Centro em z | entre −10 e +12 mm ao longo do ano, lido do gráfico | idem |
+| σ_x e σ_y | cerca de 6,5 a 8 µm, lidos do gráfico | idem |
+| σ_z | cerca de 33 mm (β* = 30 cm) e 35 mm (β* = 36 cm), lidos do gráfico | idem |
+| Meio-ângulo no IP1 | 160 µrad, vertical: para baixo em 2022 e 2023, para cima em 2024 | arXiv:2603.21878 (SND@LHC), seção 3 |
+| Plano no IP1 em 2025 | horizontal, sem o valor do ângulo na fonte | idem |
+
+Não achei em fonte pública o σ_t da região luminosa do ATLAS em Run 3 nem uma
+correlação z-t medida. A fonte do ângulo diz "para cima" e "para baixo" sem
+definir o eixo nem o feixe de referência, então não sei qual sinal de α aqui
+corresponde a cada caso. Uma produção com qualquer dessas chaves é um
+perfil novo, fora do contrato do Ciclo 14.
+
 ### `minbias check`
 
 Confere as ferramentas no `PATH` e o commit do build, valida

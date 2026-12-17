@@ -445,6 +445,19 @@ global, contado a partir do cruzamento, fica fora de $[\mathrm{min},
 energia e o número de passos descartados saem no log, em todo BC. Os valores
 de referência do ATLAS, com as fontes, estão no \texttt{README.md}.
 
+\subsection{Região luminosa}
+
+\texttt{beam\_mean\_\{x,y,z\}\_mm} e \texttt{beam\_mean\_t\_ns} deslocam o
+centro do vértice; \texttt{beam\_zt\_correlation} correlaciona z e t com os
+mesmos sorteios de \texttt{beam\_sigma\_*}, sem sorteio novo, e exige
+$\sigma_z$ e $\sigma_t$ positivos. \texttt{beam\_half\_crossing\_angle\_urad}
+e \texttt{beam\_crossing\_plane} (\texttt{x} ou \texttt{y}), sempre juntas,
+levam o evento do PYTHIA para o laboratório com cada feixe inclinado do
+meio-ângulo, antes do corte em $\eta$. Desligadas, nada muda. O esquema ROOT
+não muda: com qualquer delas ligada, o log tem uma linha por interação com o
+vértice e o $\beta$ do boost. Os valores de referência do ATLAS, com as
+fontes, estão no \texttt{README.md}.
+
 \section{Parâmetros que dependem do arquivo \texttt{.conf}}
 
 Os parâmetros abaixo são reconhecidos pelo arquivo de configuração, mas não
@@ -459,6 +472,11 @@ têm opção em \texttt{minbias run}:
   \item \texttt{upstream\_material}, \texttt{upstream\_inner\_radius\_mm},
     \texttt{upstream\_thickness\_mm}, \texttt{upstream\_half\_length\_mm};
   \item \texttt{time\_window\_min\_ns}, \texttt{time\_window\_max\_ns};
+  \item \texttt{beam\_mean\_x\_mm}, \texttt{beam\_mean\_y\_mm},
+    \texttt{beam\_mean\_z\_mm}, \texttt{beam\_mean\_t\_ns},
+    \texttt{beam\_zt\_correlation};
+  \item \texttt{beam\_half\_crossing\_angle\_urad},
+    \texttt{beam\_crossing\_plane};
   \item \texttt{pythia\_config};
   \item \texttt{physics\_list};
   \item \texttt{production\_cut\_mm};
