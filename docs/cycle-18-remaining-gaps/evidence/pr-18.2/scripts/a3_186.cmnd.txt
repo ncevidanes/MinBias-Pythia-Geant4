@@ -1,0 +1,31 @@
+! Minimum-bias inelástico pp para o pool de pile-up.
+! O número de bunch crossings é controlado pelo Geant4.
+
+Beams:idA = 2212
+Beams:idB = 2212
+Beams:eCM = 14000.
+
+SoftQCD:inelastic = on
+
+Init:showChangedSettings = on
+Init:showChangedParticleData = off
+Next:numberCount = 1000
+Next:numberShowInfo = 1
+Next:numberShowProcess = 0
+Next:numberShowEvent = 0
+
+! A inicialização recebe uma seed determinística derivada de seed_base.
+! Cada subevento é resemeado por seed_base, BCID e índice do subevento.
+
+Tune:pp = 14
+! A3, tabela 5 (p. 7), nomes do PYTHIA 8.186
+MultipartonInteractions:bProfile = 2
+MultipartonInteractions:pT0Ref = 2.45
+MultipartonInteractions:ecmPow = 0.21
+MultipartonInteractions:coreRadius = 0.55
+MultipartonInteractions:coreFraction = 0.90
+BeamRemnants:reconnectRange = 1.8
+Diffraction:PomFlux = 4
+Diffraction:PomFluxEpsilon = 0.07
+Diffraction:PomFluxAlphaPrime = 0.25
+Random:setSeed = on

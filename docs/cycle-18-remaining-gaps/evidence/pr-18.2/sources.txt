@@ -1,0 +1,42 @@
+# Fontes do PR 18.2
+
+## Nota do A3
+ATLAS Collaboration, The Pythia 8 A3 tune description of ATLAS minimum bias
+and inelastic measurements incorporating the Donnachie-Landshoff diffractive
+model, ATL-PHYS-PUB-2016-017, 10 Aug 2016, CDS 2206965. PDF baixado pelo
+responsável:
+6798b27b5d9982cc573c03cf943279a2495a28525b41208f940a1b9c59f6a13b  ATL-PHYS-PUB-2016-017.pdf
+Texto extraído com pdftotext -layout; páginas do rodapé.
+
+- seção 1, p. 2: PYTHIA 8.186, PDFs do LHAPDF 6.1.3;
+- seção 2.1, p. 3: ponto de partida no Monash, NNPDF23LO,
+  MultipartonInteractions:bProfile = 2 (dupla gaussiana), Diffraction:PomFlux = 4
+  (Donnachie-Landshoff);
+- tabela 4, p. 6: ecmPow "Fixed at 0.21";
+- seção 3.2, p. 7: "MultipartonInteractions:ecmPow was fixed at Monash value";
+- tabela 5, p. 7: A3 = pT0Ref 2.45, ecmPow 0.21, coreRadius 0.55,
+  coreFraction 0.90, reconnectRange 1.8, PomFluxEpsilon 0.07 (0.085),
+  PomFluxAlphaPrime 0.25 (0.25);
+- tabela 6, p. 8: seção de choque inelástica fiducial a 13 TeV, dados 68.1 ± 1.4 mb,
+  SS (A2 e Monash) 74.4 mb, A3 69.9 mb.
+
+## Definição fiducial
+ATLAS Collaboration, Measurement of the Inelastic Proton-Proton Cross Section
+at sqrt(s) = 13 TeV with the ATLAS Detector at the LHC, Phys. Rev. Lett. 117
+(2016) 182002, arXiv:1606.02625, resumo: região fiducial xi = M_X^2/s > 1e-6,
+"where M_X is the larger invariant mass of the two hadronic systems separated
+by the largest rapidity gap in the event".
+
+## Seção de choque SD do A3
+ATLAS Collaboration, JHEP 02 (2020) 042, arXiv:1911.00453v3, PDF lido sem
+guardar cópia:
+330bcba7ff3a4906bfe2c2fb1bbee33ac94a9222c8ee17003e591a03572a8fc7  1911.00453v3.pdf
+- p. 10-11: os tunes A2 e A3 "are based on an integrated SD cross section,
+  defined according to the Pythia8 model, of 12.5 mb"; a diferença entre eles
+  na região fiducial vem do intercepto do pomeron no fluxo.
+
+## PYTHIA 8.186 (diagnóstico do C2)
+https://pythia.org/releases/pythia81/pythia8186.tgz, baixado com autorização do
+responsável, compilado à parte (g++ 15.2, -std=c++98), fora do ambiente do
+simulador:
+448a18b1ba9dec70cdcfc4d62d813af2feb230ae9b6c40b5e9ad13ea6347f9fe  pythia8186.tgz

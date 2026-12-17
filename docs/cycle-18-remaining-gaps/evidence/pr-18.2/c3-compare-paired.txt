@@ -1,0 +1,2 @@
+BCs pareados: 20 ; mesmo bcid e mesmo número de interações por BC: sim
+razão A3/Monash da energia visível por BC: média 0.9340, desvio-padrão 0.1141, erro da média 0.0255

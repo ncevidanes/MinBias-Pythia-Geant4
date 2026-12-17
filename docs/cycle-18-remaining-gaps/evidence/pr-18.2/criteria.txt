@@ -1,0 +1,24 @@
+# Critério do PR 18.2, fixado antes de qualquer execução (decisões do responsável)
+
+Fonte: ATLAS, ATL-PHYS-PUB-2016-017 (CDS 2206965),
+sha256 6798b27b5d9982cc573c03cf943279a2495a28525b41208f940a1b9c59f6a13b.
+
+C1. config/pythia_minbias_a3.cmnd lido pelo PYTHIA 8.312: todo readString
+    aceito, e Init:showChangedSettings lista exatamente os parâmetros do A3
+    (tabela 5, p. 7, mais bProfile = 2 e PomFlux = 4 da seção 2.1, p. 3)
+    além das chaves já mudadas por pythia_minbias.cmnd. ecmPow = 0,21
+    (tabela 5; decisão do responsável).
+C2. Seção de choque inelástica fiducial a 13 TeV, ξ = M_X²/s > 1e-6, com M_X
+    a maior massa invariante dos dois sistemas separados pelo maior gap de
+    rapidez entre as partículas do estado final (definição de
+    arXiv:1606.02625, resumo). σ_fid = sigmaGen × fração com ξ > 1e-6.
+    Monash (pythia_minbias.cmnd) deve dar 74,4 mb e A3
+    (pythia_minbias_a3.cmnd) 69,9 mb (tabela 6, p. 8), cada um dentro de 1%.
+    20000 eventos por tune, em 4 sementes de 5000.
+C3. Comparação Monash contra A3 no simulador, registrada sem critério sobre
+    o valor.
+C4. git diff vazio em src/, include/, app/, config/production.conf e
+    config/pythia_minbias.cmnd; inventário da revisão 2 com 19/19 OK;
+    CTest completo sem falhas.
+Se C1 ou C2 falhar, reporto ao responsável e não mudo o critério.
+2026-12-16T22:58:42-03:00

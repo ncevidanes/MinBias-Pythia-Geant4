@@ -1,0 +1,2 @@
+FIDUCIAL cmnd=pythia_minbias.cmnd seed=1002 generated=5000 accepted=4714 sigmaGen_mb=78.048501 sigmaErr_mb=0.000000
+rss_kb=39896 wall=46.22
