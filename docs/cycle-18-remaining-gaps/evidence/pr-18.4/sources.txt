@@ -1,0 +1,41 @@
+PR 18.4: fontes dos valores de referência da região luminosa (ATLAS, Run 3)
+Consultadas em 2026-12-17. Valores só para o README; production.conf não muda.
+
+1. ATLAS, BeamSpotPublicResults (TWiki AtlasPublic)
+   https://twiki.cern.ch/twiki/bin/view/AtlasPublic/BeamSpotPublicResults
+   Sistema de coordenadas (Introdução da página): origem no centro do
+   detector, +x para o centro do anel, +y para cima, +z ao longo do feixe 2
+   que sai.
+   Seção "Run 3 2024 pp Collisions, sqrt(s) = 13.6 TeV", fills 9473-10232,
+   05 Apr 2024 - 16 Oct 2024, ATLAS Preliminary, médias diárias de ajuste
+   de verossimilhança aos vértices primários, erros só estatísticos.
+   Gráficos:
+     Run_472500_posXVsDate-1.png    Run_472500_sigmaXVsDate-1.png
+     Run_472500_posYVsDate-1.png    Run_472500_sigmaYVsDate-1.png
+     Run_472500_posZVsDate-1.png    Run_472500_sigmaZVsDate-1.png
+   Valores LIDOS DOS GRÁFICOS (leitura visual, não números publicados):
+     centro x:  -0,77 a -0,73 mm
+     centro y:  -0,66 a -0,60 mm
+     centro z:  entre -10 e +12 mm, a maior parte entre -5 e +5 mm
+     sigma x:   cerca de 0,0065 a 0,008 mm
+     sigma y:   cerca de 0,0065 a 0,008 mm
+     sigma z:   cerca de 33 mm com beta* = 30 cm, 34-36 mm com beta* = 36 cm
+   A seção de 2023 pp diz que o ângulo de cruzamento mudou em 10 microrad
+   em 3 de maio de 2023, sem dar o valor absoluto.
+
+2. SND@LHC Collaboration, "Study of the Run-3 muon flux at the SND@LHC
+   experiment", arXiv:2603.21878v1 (23 Mar 2026), seção 3; publicado em
+   Eur. Phys. J. C (doi 10.1140/epjc/s10052-026-15875-x).
+     2022-2023: cruzamento vertical para baixo no IP1, cada feixe
+                inclinado -160 microrad no plano vertical.
+     2024:      cruzamento vertical para cima, +160 microrad.
+     2025:      cruzamento horizontal no IP1 pela primeira vez; o artigo
+                não dá o valor do ângulo.
+   Seção 6: o meio-ângulo do HL-LHC é 250 microrad, cruzamento horizontal.
+   O artigo descreve o ângulo por feixe ("each colliding beam"), isto é,
+   meio-ângulo. Ele não define o sentido de y nem o feixe de referência do
+   sinal.
+
+Não encontrado em fonte pública consultada:
+  - sigma_t da região luminosa do ATLAS em Run 3;
+  - correlação z-t medida.
