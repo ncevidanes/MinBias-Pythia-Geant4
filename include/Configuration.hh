@@ -49,6 +49,12 @@ struct Configuration {
   double upstreamThicknessMm = 0.0;
   double upstreamHalfLengthMm = 0.0;
 
+  // Janela de integração (lacuna 2). Sem time_window_min_ns e
+  // time_window_max_ns, desligada: nenhum passo é descartado por tempo.
+  bool timeWindowEnabled = false;
+  double timeWindowMinNs = 0.0;
+  double timeWindowMaxNs = 0.0;
+
   // Raio interno do primeiro amostrador (PSB) e meias dimensões do mundo,
   // os limites dos volumes acima. DetectorConstruction confere o raio.
   static constexpr double kCalorimeterInnerRadiusMm = 1460.0;
@@ -69,6 +75,9 @@ struct Configuration {
   double MuForBcid(int bcid) const;
   bool HasSolenoid() const { return solenoidFieldTesla != 0.0; }
   bool HasUpstreamMaterial() const { return !upstreamMaterial.empty(); }
+  bool HasTimeWindow() const { return timeWindowEnabled; }
+  // Verdadeiro sem janela; com janela, se timeNs está em [min, max].
+  bool InTimeWindow(double timeNs) const;
   // Com os dois ligados, o cilindro de material inteiro dentro do volume do
   // solenoide fica nele e sente o campo; Validate recusa sobreposição parcial.
   bool UpstreamInsideSolenoid() const;

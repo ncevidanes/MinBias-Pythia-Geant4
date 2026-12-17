@@ -1,0 +1,45 @@
+# Critérios de aceite do PR 18.3 (lacuna 2, janela de integração)
+# Fixados antes de rodar, segundo docs/cycle-18-remaining-gaps/plan.md, seção 6.
+# Se um critério se mostrar mal escolhido depois de ver os dados, o PR
+# registra a falha e leva a decisão ao responsável antes de qualquer critério novo.
+
+Decisões do responsável (2026-12-17):
+- o descarte não é contado na saída ROOT; o esquema continua 4 e a energia
+  descartada aparece só no log, por BC;
+- time_window_min_ns e time_window_max_ns só valem juntas; uma sem a outra é
+  recusada;
+- os valores de referência do LAr e do Tile vão para o README com fonte.
+
+Referência A = bbca563. Candidato B = head do PR. Mesmo worktree, mesma
+máquina, como no Ciclo 15 (docs/cycle-15-reorganization/contract.md).
+
+Chave desligada (C1 a C5 do Ciclo 15):
+- K1: C1, C2, C4, C5: compare_root.C A contra B com exclusões
+  git_commit,git_describe: COMPARE_RESULT=PASS nos quatro.
+- K2: manifestos de C1, C2, C4, C5 idênticos entre A e B (diff -u vazio).
+- K3: C3 (--threads 2) em B contra o C2 de A por chave (compare_keyed.py,
+  exclusões git_commit,git_describe,threads,normalized_config): PASS.
+- K4: audit_root.C com AUDIT_RESULT=PASS em todos os arquivos de A e de B.
+
+Chave ligada, config/production.conf --events 20 --mu 50, BCIDs 0 a 19:
+- W1, janela larga [-1e12, 1e12] ns: compare_root.C contra o C2 de B com
+  exclusões config_file,normalized_config: PASS; o manifesto difere do C2 de
+  B só na linha config e nas duas linhas da janela; o log informa 0 MeV e
+  0 passos descartados nos 20 BCs.
+- W2, janela estreita [0, 25] ns:
+  - nenhum hit com time_first_ns fora de [0, 25];
+  - nenhum hit com time_mean_ns fora de [0, 25];
+  - energia total por BC menor ou igual à do C2 de B, nos 20 BCs;
+  - BCIDs, interações pedidas e geradas e a tabela generator iguais ao C2 de B;
+  - energia descartada maior que zero em pelo menos um BC (o caso não é vazio);
+  - para cada BC, a energia do C2 de B menos a de W2 igual à energia
+    descartada que o log informa, dentro de 1e-6 relativo (a energia do log
+    sai com precisão finita).
+- W3, configurações recusadas em dry run, cada uma com mensagem própria:
+  só min; só max; min maior que max; min nan; max inf; valor não numérico.
+
+Testes:
+- T1: CTest sem falhas, com a contagem declarada no PR.
+- T2: inventário da revisão 2: os arquivos alterados do contrato são
+  declarados; config/production.conf e config/pythia_minbias.cmnd mantêm o
+  sha256.

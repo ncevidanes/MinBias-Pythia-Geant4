@@ -58,6 +58,9 @@ class EventState {
   int unlineagedSteps = 0;
   int segmentationFailures = 0;
   int geant4TransportSeed = 0;
+  // Janela de integração (lacuna 2): só vai para o log, não para o ROOT.
+  double timeWindowDiscardedMeV = 0.0;
+  long long timeWindowDiscardedSteps = 0;
   std::map<CellKey, CellDeposit> deposits;
 
  private:

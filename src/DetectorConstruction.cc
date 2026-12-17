@@ -143,7 +143,7 @@ void DetectorConstruction::ConstructSDandField() {
   for (const SensitiveGroup& group : sensitiveGroups_) {
     const std::string detectorName = "SD_" + group.sampling.name;
     auto* sensitiveDetector =
-        new CalorimeterSD(detectorName, group.sampling);
+        new CalorimeterSD(detectorName, group.sampling, configuration_);
     manager->AddNewDetector(sensitiveDetector);
     for (auto* logicalVolume : group.logicalVolumes) {
       SetSensitiveDetector(logicalVolume, sensitiveDetector);

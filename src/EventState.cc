@@ -32,6 +32,8 @@ void EventState::Reset(const int eventIdValue, const int bcidValue) {
   unlineagedSteps = 0;
   segmentationFailures = 0;
   geant4TransportSeed = 0;
+  timeWindowDiscardedMeV = 0.0;
+  timeWindowDiscardedSteps = 0;
   deposits.clear();
 }
 

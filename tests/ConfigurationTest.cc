@@ -4,9 +4,11 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <string>
 #include <utility>
+#include <vector>
 
 namespace {
 
@@ -678,6 +680,69 @@ int main() {
       for (const auto& [keys, message] : invalid) {
         ExpectRejected(configPath, ValidConfiguration() + keys, message);
       }
+    }
+
+    // Janela de integração (lacuna 2).
+    {
+      const std::string window =
+          "time_window_min_ns = -12.5\ntime_window_max_ns = 25\n";
+
+      Write(configPath, ValidConfiguration());
+      const auto plain = pg::Configuration::Load(configPath);
+      Require(!plain.HasTimeWindow() &&
+                  plain.NormalizedText().find("time_window") ==
+                      std::string::npos,
+              "time window active without keys");
+      Require(plain.InTimeWindow(-1.0e300) && plain.InTimeWindow(1.0e300),
+              "disabled time window rejected a time");
+
+      Write(configPath, ValidConfiguration() + window);
+      const auto windowed = pg::Configuration::Load(configPath);
+      Require(windowed.HasTimeWindow() && windowed.timeWindowMinNs == -12.5 &&
+                  windowed.timeWindowMaxNs == 25.0,
+              "time window keys not loaded");
+      Require(windowed.InTimeWindow(-12.5) && windowed.InTimeWindow(0.0) &&
+                  windowed.InTimeWindow(25.0),
+              "time window must be closed at both ends");
+      Require(!windowed.InTimeWindow(-12.5000001) &&
+                  !windowed.InTimeWindow(25.0000001),
+              "time outside the window accepted");
+      Require(windowed.NormalizedText().find("time_window_min_ns = -12.5\n"
+                                             "time_window_max_ns = 25\n") !=
+                  std::string::npos,
+              "time window missing from the normalized text");
+      ExpectAccepted(configPath,
+                     ValidConfiguration() +
+                         "time_window_min_ns = 5\ntime_window_max_ns = 5\n");
+
+      const std::vector<std::pair<std::string, std::string>> invalid{
+          {"time_window_min_ns = 0\n",
+           "time_window_min_ns exige time_window_max_ns"},
+          {"time_window_max_ns = 25\n",
+           "time_window_max_ns exige time_window_min_ns"},
+          {"time_window_min_ns = 30\ntime_window_max_ns = 25\n",
+           "time_window_min_ns não pode ser maior que time_window_max_ns"},
+          {"time_window_min_ns = nan\ntime_window_max_ns = 25\n",
+           "time_window_min_ns"},
+          {"time_window_min_ns = 0\ntime_window_max_ns = inf\n",
+           "time_window_max_ns"},
+          {"time_window_min_ns = zero\ntime_window_max_ns = 25\n",
+           "time_window_min_ns"},
+      };
+      for (const auto& [keys, message] : invalid) {
+        ExpectRejected(configPath, ValidConfiguration() + keys, message);
+      }
+
+      pg::Configuration direct = windowed;
+      direct.timeWindowMaxNs = std::numeric_limits<double>::infinity();
+      bool rejected = false;
+      try {
+        direct.Validate();
+      } catch (const std::exception& error) {
+        rejected = std::string(error.what()).find("devem ser finitos") !=
+                   std::string::npos;
+      }
+      Require(rejected, "Validate accepted a non-finite time window");
     }
 
     std::cout << "Configuration tests passed" << std::endl;
