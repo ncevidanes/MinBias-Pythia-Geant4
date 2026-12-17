@@ -15,7 +15,7 @@ PYTHIA 8 → primárias Geant4 → calorímetro de amostragem → ROOT
 ```
 
 O simulador é operado pelo comando `minbias`, na raiz do repositório, com
-seis subcomandos: `build`, `run`, `check`, `inspect`, `overlay` e `calibrate`.
+sete subcomandos: `build`, `run`, `check`, `inspect`, `overlay`, `calibrate` e `cells`.
 Internamente, cada
 classe continua tendo uma responsabilidade: configuração, geração, geometria,
 transporte, scoring e persistência.
@@ -284,6 +284,33 @@ com píons de 10 GeV (11,88). A tabela por ponto está em
 `scripts/calibration_constants.py`. A tabela vale para a geometria e a lista
 de física do contrato. Termina com `CALIBRATE_RESULT=PASS` ou `FAIL`. A
 saída não pode existir.
+
+### `minbias cells`
+
+```bash
+./minbias cells outputs/block-*.root --output outputs/cells.root
+```
+
+Soma os hits de uma produção por bunch crossing e célula (lacuna 4) e grava
+o mapa de células, sem mudar o simulador. Os blocos passam antes por
+`minbias inspect --blocks`; o mapa vem de `build/cell_map`, que usa o mesmo
+código de segmentação do simulador, e o build precisa ser do commit atual.
+O macro `scripts/cells_bcs.C` escreve três árvores:
+
+- `cells`: uma linha por `(bcid, célula)` com depósito, com `cell_id`
+  inteiro, os índices da célula, `edep_mev` somado nos subeventos,
+  `time_mean_ns` ponderado pela energia, `time_first_ns` mínimo e `n_hits`;
+- `cell_map`: as 134.144 células endereçáveis pela segmentação, com faixas
+  e centros em η e φ e a coluna `instrumented`. Ela diz se a faixa de η da
+  célula cruza a do volume do amostrador; 123.008 cruzam. As outras existem
+  na segmentação mas ficam fora do cilindro, por exemplo o EMB1 entre
+  |η| = 1,557 e 1,6;
+- `cells_metadata`: entradas, commits e contagens, inclusive
+  `hits_in_uninstrumented_cells`.
+
+Um hit com `cell_id` fora do mapa ou com índices diferentes dos do mapa faz
+a ferramenta falhar sem saída. Termina com `CELLS_RESULT=PASS` ou `FAIL`.
+A saída não pode existir.
 
 ### Chamada direta e `run.sh`
 

@@ -115,6 +115,7 @@ class ParsingTest(unittest.TestCase):
             ("overlay", "a.root", "--before", "1", "--after", "1",
              "--spacing-ns", "nan", "--output", "o.root"),
             ("calibrate", "a.root", "b.root", "--output", "o.root"),
+            ("cells", "a.root", "--output", "o.root", "--before", "1"),
         ]
         for case in cases:
             with self.subTest(case=case):
@@ -133,7 +134,10 @@ class ParsingTest(unittest.TestCase):
                      ("calibrate", "a.root"),
                      ("calibrate", "--output", "o.root"),
                      ("calibrate", "a.root", "--output", "o.root",
-                      "--table")):
+                      "--table"),
+                     ("cells", "a.root"),
+                     ("cells", "--output", "o.root"),
+                     ("cells", "a.root", "--output")):
             with self.subTest(case=case):
                 parse_error(*case)
 
@@ -148,7 +152,9 @@ class ParsingTest(unittest.TestCase):
                       "--output", 'o".root'),
                      ("calibrate", 'a".root', "--output", "o.root"),
                      ("calibrate", "a.root", "--output", "o.root",
-                      "--table", 't".csv')):
+                      "--table", 't".csv'),
+                     ("cells", 'a".root', "--output", "o.root"),
+                     ("cells", "a.root", "--output", 'o".root')):
             with self.subTest(case=case):
                 self.assertIn("aspas", parse_error(*case))
 
@@ -179,6 +185,9 @@ class ParsingTest(unittest.TestCase):
         args = parse("calibrate", "a.root", "--output", "o.root",
                      "--table", "t.csv")
         self.assertEqual(args.table, Path("t.csv"))
+        args = parse("cells", "b.root", "a.root", "--output", "o.root")
+        self.assertEqual((args.file, args.output),
+                         ([Path("b.root"), Path("a.root")], Path("o.root")))
 
 
 class BuildCommitTest(unittest.TestCase):
@@ -216,6 +225,17 @@ class BuildCommitTest(unittest.TestCase):
         self.make_build(self.head)
         self.assertEqual(self.check(), self.build / minbias.BINARY_NAME)
         self.assertEqual(minbias.build_commit(self.build), self.head)
+
+    def test_cell_map_binary(self) -> None:
+        self.make_build(self.head, binary=False)
+        with self.assertRaisesRegex(minbias.MinbiasError, "cell_map"):
+            minbias.require_current_build(self.project, self.build,
+                                          minbias.CELL_MAP_NAME)
+        (self.build / minbias.CELL_MAP_NAME).write_text("", encoding="utf-8")
+        self.assertEqual(
+            minbias.require_current_build(self.project, self.build,
+                                          minbias.CELL_MAP_NAME),
+            self.build / minbias.CELL_MAP_NAME)
 
     def test_build_from_other_commit(self) -> None:
         self.make_build("0" * 40)
