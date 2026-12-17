@@ -1,0 +1,20 @@
+# W1: os dois passos descartados com a janela [-1e12, 1e12] ns (BC 3)
+# compare_root.C para na primeira diferença de cada árvore: hits na entrada
+# 848108, events na entrada 3 (BC 3). A entrada 848108 de hits nos dois arquivos:
+
+C2 de B: bcid 3, subevent 26, cell_id 3670561, subdetector 1, sampling 7,
+         edep_mev 7.189322688870353, steps 95, time_first_ns 24.03995112904581,
+         time_mean_ns 94085369255.63614, leading_pdg 2212
+W1 de B: bcid 3, subevent 26, cell_id 3670561, subdetector 1, sampling 7,
+         edep_mev 6.86033191095815, steps 93, time_first_ns 24.03995112904581,
+         time_mean_ns 79.38911390710561, leading_pdg 2212
+
+Diferença: 0.32899077791220 MeV em 2 passos, igual ao que o log do W1
+informa no BC 3 (w1-discards.txt). Tempo médio desses dois passos, deduzido
+de time_mean_ns e edep_mev das duas linhas:
+(94085369255.63614 * 7.189322688870353 - 79.38911390710561 * 6.86033191095815)
+/ 0.3289907779122033 = cerca de 2.06e12 ns, ou cerca de 2000 s.
+
+O C2 de B tem 3 hits com time_mean_ns acima de 1e9 ns; o maior é
+514935823088.38214 ns. Os outros dois têm passos dentro de [-1e12, 1e12] ns,
+porque o W1 não descartou nada fora do BC 3.

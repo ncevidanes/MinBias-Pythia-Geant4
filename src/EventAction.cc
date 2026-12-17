@@ -12,6 +12,8 @@
 #include "Randomize.hh"
 
 #include <cstdint>
+#include <iomanip>
+#include <sstream>
 #include <utility>
 
 namespace pg {
@@ -70,6 +72,15 @@ void EventAction::EndOfEventAction(const G4Event* event) {
            << state.requestedInteractions << ", primárias transportadas "
            << state.transportedParticles << ", células/subeventos "
            << state.deposits.size() << G4endl;
+  }
+  // Com a janela ligada, o descarte sai em todo BC: é o único registro dele.
+  if (configuration_.HasTimeWindow()) {
+    const EventState& state = EventState::Instance();
+    std::ostringstream line;
+    line << std::setprecision(17) << "[BC " << state.bcid
+         << "] janela de tempo: descartados " << state.timeWindowDiscardedMeV
+         << " MeV em " << state.timeWindowDiscardedSteps << " passos";
+    G4cout << line.str() << G4endl;
   }
   if (Interruption::Requested()) {
     auto* runManager =

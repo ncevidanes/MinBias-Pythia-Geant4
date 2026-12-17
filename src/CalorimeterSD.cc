@@ -31,8 +31,11 @@ double Pseudorapidity(const G4ThreeVector& position) {
 
 }  // namespace
 
-CalorimeterSD::CalorimeterSD(const G4String& name, Sampling sampling)
-    : G4VSensitiveDetector(name), segmentation_(std::move(sampling)) {}
+CalorimeterSD::CalorimeterSD(const G4String& name, Sampling sampling,
+                             const Configuration& configuration)
+    : G4VSensitiveDetector(name),
+      segmentation_(std::move(sampling)),
+      configuration_(configuration) {}
 
 G4bool CalorimeterSD::ProcessHits(G4Step* step,
                                   G4TouchableHistory* /*history*/) {
@@ -67,6 +70,15 @@ G4bool CalorimeterSD::ProcessHits(G4Step* step,
     ++state.unlineagedSteps;
   }
 
+  // Janela de integração (lacuna 2): o passo fora dela não entra na célula.
+  // Conta só o que seria gravado, depois da aceitação e da segmentação.
+  const double timeNs = preStep->GetGlobalTime() / ns;
+  if (!configuration_.InTimeWindow(timeNs)) {
+    state.timeWindowDiscardedMeV += energyMeV;
+    ++state.timeWindowDiscardedSteps;
+    return false;
+  }
+
   const CellKey key{subevent,
                     cell->address.sampling,
                     cell->address.side,
@@ -75,8 +87,7 @@ G4bool CalorimeterSD::ProcessHits(G4Step* step,
 
   state.RecordDeposit(
       key, static_cast<int>(sampling.subdetector), cell->cellId,
-      cell->etaCenter, cell->phiCenter, energyMeV,
-      preStep->GetGlobalTime() / ns, pdg,
+      cell->etaCenter, cell->phiCenter, energyMeV, timeNs, pdg,
       track->GetTrackID(), track->GetParentID());
 
   return true;

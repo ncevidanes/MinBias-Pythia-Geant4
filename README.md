@@ -202,6 +202,41 @@ PYTHIA 8.186, a versão da nota, os mesmos parâmetros dão 69,9 mb
 (`docs/cycle-18-remaining-gaps/pr-18.2.md`). Uma produção com o A3 é um
 perfil novo, fora do contrato do Ciclo 14.
 
+#### Janela de integração
+
+```text
+time_window_min_ns = 0
+time_window_max_ns = 150
+```
+
+As duas chaves andam juntas (lacuna 2); sem elas nada muda. Com elas, o
+detector sensível descarta todo passo cujo tempo global, no ponto inicial do
+passo, fica fora de `[min, max]`. O tempo é o mesmo de `time_first_ns`:
+contado a partir do cruzamento, com o vértice sorteado por
+`beam_sigma_t_ns`. O descarte acontece depois da aceitação em η e da
+segmentação, então só conta energia que entraria numa célula. O ROOT não
+ganha coluna: o log informa, em todo BC, a energia e o número de passos
+descartados (`[BC n] janela de tempo: descartados ... MeV em ... passos`).
+Mínimo maior que o máximo, valor não finito e uma chave sem a outra são
+recusados.
+
+O simulador não tem pile-up fora do tempo: cada BC é transportado sozinho.
+A janela corta só a cauda tardia do próprio BC. Valores do ATLAS para
+comparar, todos de fonte pública:
+
+| Valor | O que é | Fonte |
+|---|---|---|
+| 150,5 ns | Tile, digitização: sub-hits com tempo acima disso são ignorados (`MaxHitTime`) | Athena `216c815`, `TileCalorimeter/TileSimAlgs/TileSimAlgs/TileHitVecToCntTool.h`, L151 |
+| sem corte | LAr, Geant4: hits tardios não são descartados; acima de 100 ns vão todos para o último bin de tempo | Athena `216c815`, `LArCalorimeter/LArG4/LArG4Code/src/LArG4SimpleSD.cc`, `getTimeBin` |
+| 150 ns | Geant4 do ATLAS: nêutrons removidos 150 ns depois da interação primária (corte de tracking, não de hit) | arXiv:1005.4568, seção 5.5 |
+| 7 × 25 ns | Tile, leitura: sete amostras espaçadas de 25 ns | arXiv:1007.5423, seções 2 e 3.2 |
+| cerca de 460 ns | LAr, leitura: tempo de deriva dos elétrons no calorímetro EM | arXiv:0912.2642, seção 3.4.3 |
+
+As janelas de pile-up da digitização do Athena (LAr EM de −751 a +101 ns,
+Tile de −200 a +150 ns, nos mesmos arquivos de configuração) dizem quais
+cruzamentos vizinhos entram no BC; elas não têm equivalente aqui. Uma
+produção com janela é um perfil novo, fora do contrato do Ciclo 14.
+
 ### `minbias check`
 
 Confere as ferramentas no `PATH` e o commit do build, valida

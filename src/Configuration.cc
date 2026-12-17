@@ -321,6 +321,8 @@ Configuration Configuration::Load(const std::filesystem::path& filename) {
       "upstream_inner_radius_mm",
       "upstream_thickness_mm",
       "upstream_half_length_mm",
+      "time_window_min_ns",
+      "time_window_max_ns",
   };
   for (const auto& [key, value] : values) {
     (void)value;
@@ -450,8 +452,28 @@ Configuration Configuration::Load(const std::filesystem::path& filename) {
                                               "upstream_half_length_mm");
   }
 
+  const bool hasWindowMin = values.count("time_window_min_ns") != 0;
+  const bool hasWindowMax = values.count("time_window_max_ns") != 0;
+  if (hasWindowMin != hasWindowMax) {
+    throw std::runtime_error(
+        hasWindowMin ? "time_window_min_ns exige time_window_max_ns"
+                     : "time_window_max_ns exige time_window_min_ns");
+  }
+  if (hasWindowMin) {
+    result.timeWindowEnabled = true;
+    result.timeWindowMinNs =
+        ParseDouble(get("time_window_min_ns"), "time_window_min_ns");
+    result.timeWindowMaxNs =
+        ParseDouble(get("time_window_max_ns"), "time_window_max_ns");
+  }
+
   result.Validate();
   return result;
+}
+
+bool Configuration::InTimeWindow(const double timeNs) const {
+  return !timeWindowEnabled ||
+         (timeNs >= timeWindowMinNs && timeNs <= timeWindowMaxNs);
 }
 
 bool Configuration::UpstreamInsideSolenoid() const {
@@ -554,6 +576,16 @@ void Configuration::Validate() const {
           "solenoide");
     }
   }
+  if (timeWindowEnabled) {
+    if (!std::isfinite(timeWindowMinNs) || !std::isfinite(timeWindowMaxNs)) {
+      throw std::runtime_error(
+          "time_window_min_ns e time_window_max_ns devem ser finitos");
+    }
+    if (timeWindowMinNs > timeWindowMaxNs) {
+      throw std::runtime_error(
+          "time_window_min_ns não pode ser maior que time_window_max_ns");
+    }
+  }
   if (fixedInteractions < 0) {
     throw std::runtime_error("fixed_interactions não pode ser negativo");
   }
@@ -631,6 +663,10 @@ void Configuration::Print(std::ostream& output) const {
            << "upstream_thickness_mm = " << upstreamThicknessMm << '\n'
            << "upstream_half_length_mm = " << upstreamHalfLengthMm << '\n'
            << "upstream_in_field = " << UpstreamInsideSolenoid() << '\n';
+  }
+  if (HasTimeWindow()) {
+    output << "time_window_min_ns = " << timeWindowMinNs << '\n'
+           << "time_window_max_ns = " << timeWindowMaxNs << '\n';
   }
   output << "beam_sigma_x_mm = " << beamSigmaXmm << '\n'
          << "beam_sigma_y_mm = " << beamSigmaYmm << '\n'
