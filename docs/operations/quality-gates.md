@@ -310,11 +310,11 @@ COVERAGE_ENFORCE_BASELINE=1
 The canonical baseline identifier is:
 
 ```text
-cycle-17.4
+cycle-18.1
 ```
 
 It derives from `cycle-13.6F2-R1A-R1`; the global counts changed in PRs
-15.7, 17.3 and 17.4 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
+15.7, 17.3, 17.4 and 18.1 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
 
 The baseline expects:
 
@@ -322,12 +322,12 @@ The baseline expects:
 CTest count: 45
 
 global lines:
-  total:    2183
-  executed: 1121
+  total:    2226
+  executed: 1161
 
 global branches:
-  total: 4687
-  taken: 1547
+  total: 4737
+  taken: 1580
 ```
 
 The coverage baseline also records selected component-level line and
@@ -526,7 +526,11 @@ lines and from 797/1789 to 957/2174 branches, exercised by the new
 `configuration_test` cases; `src/DetectorConstruction.cc`, not reached by
 any test, went from 0/63 to 0/110 lines and from 0/90 to 0/194 branches.
 Global lines went from 1065/2072 to 1121/2183 and branches from 1387/4198
-to 1547/4687; the component counts did not change.
+to 1547/4687; the component counts did not change. PR 18.1 added
+`app/cell_map.cc`, run by the new `cell_map` test: 40/43 lines and 33/50
+branches; the lines not executed are the error path. Global lines went from
+1121/2183 to 1161/2226 and branches from 1547/4687 to 1580/4737; the
+component counts did not change.
 
 Current structural expectations are:
 
@@ -537,8 +541,8 @@ lightweight C++ tests:             12
 lightweight Python tests:          16
 lightweight total tests:           28
 clang-tidy translation units:      20
-coverage global lines:      1121/2183
-coverage global branches:   1547/4687
+coverage global lines:      1161/2226
+coverage global branches:   1580/4737
 ```
 
 These values are intentionally explicit.
