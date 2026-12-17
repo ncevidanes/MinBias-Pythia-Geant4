@@ -1,0 +1,38 @@
+! Minimum-bias inelástico pp para o pool de pile-up, com o tune A3 do ATLAS.
+! O número de bunch crossings é controlado pelo Geant4.
+
+Beams:idA = 2212
+Beams:idB = 2212
+Beams:eCM = 14000.
+
+SoftQCD:inelastic = on
+
+! Tune A3 do ATLAS: ATL-PHYS-PUB-2016-017 (CDS 2206965), parâmetros da
+! tabela 5 (p. 7); o resto é o Monash (seção 2.1, p. 3), que é o padrão do
+! PYTHIA 8.312, inclusive o PDF NNPDF2.3 LO (PDF:pSet = 13). A nota usa os
+! nomes do PYTHIA 8.2; no 8.312, BeamRemnants:reconnectRange virou
+! ColourReconnection:range e Diffraction:PomFlux* virou SigmaDiffractive:PomFlux*.
+! Perfil de dupla gaussiana e fluxo de Donnachie-Landshoff: seção 2.1, p. 3.
+MultipartonInteractions:bProfile = 2
+MultipartonInteractions:pT0Ref = 2.45
+! A tabela 5 diz 0.21; o texto da seção 3.2 diz "fixed at Monash value"
+! (0.215). Vale a tabela.
+MultipartonInteractions:ecmPow = 0.21
+MultipartonInteractions:coreRadius = 0.55
+MultipartonInteractions:coreFraction = 0.90
+ColourReconnection:range = 1.8
+SigmaDiffractive:PomFlux = 4
+SigmaDiffractive:PomFluxEpsilon = 0.07
+SigmaDiffractive:PomFluxAlphaPrime = 0.25
+
+Init:showChangedSettings = on
+Init:showChangedParticleData = off
+Next:numberCount = 1000
+Next:numberShowInfo = 1
+Next:numberShowProcess = 0
+Next:numberShowEvent = 0
+
+! A inicialização recebe uma seed determinística derivada de seed_base.
+! Cada subevento é resemeado por seed_base, BCID e índice do subevento.
+Random:setSeed = on
+
