@@ -9,6 +9,7 @@
 
 #include "G4Event.hh"
 #include "G4Exception.hh"
+#include "G4ios.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4ParticleTable.hh"
 #include "G4PhysicalConstants.hh"
@@ -19,6 +20,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <iomanip>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -156,22 +158,40 @@ void PrimaryGeneratorAction::GeneratePythiaPrimaries(G4Event* event) {
     ++state.generatedInteractions;
     state.generatorParticles += pythia_->event.size();
 
-    const double collisionXmm =
-        DrawGaussian(
-            state.bcid, subevent, SeedStream::kVertexX,
-            configuration_.beamSigmaXmm);
-    const double collisionYmm =
-        DrawGaussian(
-            state.bcid, subevent, SeedStream::kVertexY,
-            configuration_.beamSigmaYmm);
-    const double collisionZmm =
-        DrawGaussian(
-            state.bcid, subevent, SeedStream::kVertexZ,
-            configuration_.beamSigmaZmm);
-    const double collisionTns =
-        DrawGaussian(
-            state.bcid, subevent, SeedStream::kVertexT,
-            configuration_.beamSigmaTns);
+    // Cruzamento: o evento sai do centro de massa para o laboratório antes
+    // da auditoria e do corte em eta. Momentos e vértices de produção do
+    // PYTHIA (mm e mm/c) são levados juntos.
+    double crossingBeta = 0.0;
+    if (configuration_.HasCrossingAngle()) {
+      const auto& beamA = pythia_->event[1];
+      crossingBeta = configuration_.CrossingBoostBeta(
+          std::abs(beamA.pz()) / beamA.e());
+      if (configuration_.beamCrossingPlane == "x") {
+        pythia_->event.bst(crossingBeta, 0.0, 0.0);
+      } else {
+        pythia_->event.bst(0.0, crossingBeta, 0.0);
+      }
+    }
+
+    const auto [collisionXmm, collisionYmm, collisionZmm, collisionTns] =
+        configuration_.CollisionPoint(
+            DrawGaussian(state.bcid, subevent, SeedStream::kVertexX,
+                         configuration_.beamSigmaXmm),
+            DrawGaussian(state.bcid, subevent, SeedStream::kVertexY,
+                         configuration_.beamSigmaYmm),
+            DrawGaussian(state.bcid, subevent, SeedStream::kVertexZ,
+                         configuration_.beamSigmaZmm),
+            DrawGaussian(state.bcid, subevent, SeedStream::kVertexT,
+                         configuration_.beamSigmaTns));
+
+    if (configuration_.HasLuminousRegionModel()) {
+      std::ostringstream line;
+      line << std::setprecision(17) << "[BC " << state.bcid
+           << "] região luminosa: interação " << subevent << " vértice "
+           << collisionXmm << ' ' << collisionYmm << ' ' << collisionZmm
+           << " mm " << collisionTns << " ns beta " << crossingBeta;
+      G4cout << line.str() << G4endl;
+    }
 
     for (int index = 0; index < pythia_->event.size(); ++index) {
       const auto& particle = pythia_->event[index];
@@ -293,23 +313,26 @@ void PrimaryGeneratorAction::GenerateSingleParticle(G4Event* event) {
   primary->SetUserInformation(
       new PrimaryLineageInfo(0, configuration_.singleParticlePdg));
 
-  auto* vertex = new G4PrimaryVertex(
-      DrawGaussian(
-          state.bcid, 0, SeedStream::kVertexX,
-          configuration_.beamSigmaXmm) *
-          mm,
-      DrawGaussian(
-          state.bcid, 0, SeedStream::kVertexY,
-          configuration_.beamSigmaYmm) *
-          mm,
-      DrawGaussian(
-          state.bcid, 0, SeedStream::kVertexZ,
-          configuration_.beamSigmaZmm) *
-          mm,
-      DrawGaussian(
-          state.bcid, 0, SeedStream::kVertexT,
-          configuration_.beamSigmaTns) *
-          ns);
+  const auto [collisionXmm, collisionYmm, collisionZmm, collisionTns] =
+      configuration_.CollisionPoint(
+          DrawGaussian(state.bcid, 0, SeedStream::kVertexX,
+                       configuration_.beamSigmaXmm),
+          DrawGaussian(state.bcid, 0, SeedStream::kVertexY,
+                       configuration_.beamSigmaYmm),
+          DrawGaussian(state.bcid, 0, SeedStream::kVertexZ,
+                       configuration_.beamSigmaZmm),
+          DrawGaussian(state.bcid, 0, SeedStream::kVertexT,
+                       configuration_.beamSigmaTns));
+  if (configuration_.HasLuminousRegionModel()) {
+    std::ostringstream line;
+    line << std::setprecision(17) << "[BC " << state.bcid
+         << "] região luminosa: interação 0 vértice " << collisionXmm << ' '
+         << collisionYmm << ' ' << collisionZmm << " mm " << collisionTns
+         << " ns beta 0";
+    G4cout << line.str() << G4endl;
+  }
+  auto* vertex = new G4PrimaryVertex(collisionXmm * mm, collisionYmm * mm,
+                                     collisionZmm * mm, collisionTns * ns);
   vertex->SetPrimary(primary);
   event->AddPrimaryVertex(vertex);
   ++state.transportedParticles;

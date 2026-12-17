@@ -1,10 +1,12 @@
 #include "Configuration.hh"
 
 #include <chrono>
+#include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <random>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -743,6 +745,156 @@ int main() {
                    std::string::npos;
       }
       Require(rejected, "Validate accepted a non-finite time window");
+    }
+
+    // Região luminosa (lacuna 3).
+    {
+      Write(configPath, ValidConfiguration());
+      const auto plain = pg::Configuration::Load(configPath);
+      const std::string plainText = plain.NormalizedText();
+      Require(!plain.HasLuminousRegionModel() &&
+                  plainText.find("beam_mean") == std::string::npos &&
+                  plainText.find("beam_zt") == std::string::npos &&
+                  plainText.find("crossing") == std::string::npos,
+              "luminous region active without keys");
+      const auto same = plain.CollisionPoint(-0.0, 1.25, -3.5, 0.75);
+      Require(std::signbit(same[0]) && same[0] == 0.0 && same[1] == 1.25 &&
+                  same[2] == -3.5 && same[3] == 0.75,
+              "disabled luminous region changed the draws");
+
+      const std::string centre =
+          "beam_mean_x_mm = -0.75\nbeam_mean_y_mm = -0.62\n"
+          "beam_mean_z_mm = 3\nbeam_mean_t_ns = 0.5\n";
+      Write(configPath, ValidConfiguration() + centre);
+      const auto centred = pg::Configuration::Load(configPath);
+      Require(centred.HasBeamCentre() && !centred.HasZtCorrelation() &&
+                  !centred.HasCrossingAngle(),
+              "beam centre keys not loaded");
+      const auto shifted = centred.CollisionPoint(0.0, 0.0, 0.0, 0.0);
+      Require(shifted[0] == -0.75 && shifted[1] == -0.62 &&
+                  shifted[2] == 3.0 && shifted[3] == 0.5,
+              "beam centre not applied");
+      Require(centred.NormalizedText().find(
+                  "beam_mean_x_mm = -0.75\nbeam_mean_y_mm = -0.62\n"
+                  "beam_mean_z_mm = 3\nbeam_mean_t_ns = 0.5\n") !=
+                  std::string::npos,
+              "beam centre missing from the normalized text");
+
+      const std::string sigmas = Replace(
+          Replace(ValidConfiguration(), "beam_sigma_z_mm = 0.0",
+                  "beam_sigma_z_mm = 2.0"),
+          "beam_sigma_t_ns = 0.0", "beam_sigma_t_ns = 0.5");
+      Write(configPath, sigmas + "beam_zt_correlation = 0.6\n");
+      const auto correlated = pg::Configuration::Load(configPath);
+      Require(correlated.HasZtCorrelation() && !correlated.HasBeamCentre(),
+              "z-t correlation not loaded");
+      const auto mixed = correlated.CollisionPoint(0.0, 0.0, 1.0, 1.0);
+      Require(mixed[2] == 1.0 &&
+                  std::abs(mixed[3] - (0.6 * 0.25 + 0.8)) < 1.0e-15,
+              "z-t correlation formula");
+      Require(correlated.NormalizedText().find("beam_zt_correlation = 0.6\n") !=
+                  std::string::npos,
+              "z-t correlation missing from the normalized text");
+      {
+        std::mt19937_64 engine(20261217ULL);
+        std::normal_distribution<double> drawZ(0.0, 2.0);
+        std::normal_distribution<double> drawT(0.0, 0.5);
+        constexpr int kSamples = 200000;
+        double sumZ = 0.0, sumT = 0.0, sumZZ = 0.0, sumTT = 0.0, sumZT = 0.0;
+        for (int sample = 0; sample < kSamples; ++sample) {
+          const double gz = drawZ(engine);
+          const double gt = drawT(engine);
+          const auto point = correlated.CollisionPoint(0.0, 0.0, gz, gt);
+          sumZ += point[2];
+          sumT += point[3];
+          sumZZ += point[2] * point[2];
+          sumTT += point[3] * point[3];
+          sumZT += point[2] * point[3];
+        }
+        const double n = kSamples;
+        const double varZ = sumZZ / n - (sumZ / n) * (sumZ / n);
+        const double varT = sumTT / n - (sumT / n) * (sumT / n);
+        const double cov = sumZT / n - (sumZ / n) * (sumT / n);
+        const double rho = cov / std::sqrt(varZ * varT);
+        // Erro padrão de rho perto de (1 - rho^2) / sqrt(n) = 0.0014.
+        Require(std::abs(rho - 0.6) < 0.01, "sampled z-t correlation");
+        Require(std::abs(std::sqrt(varT) - 0.5) < 0.005,
+                "z-t correlation changed sigma_t");
+      }
+      ExpectAccepted(configPath, sigmas + "beam_zt_correlation = 1\n");
+      ExpectAccepted(configPath, sigmas + "beam_zt_correlation = -1\n");
+
+      const std::string crossing =
+          "beam_half_crossing_angle_urad = 160\nbeam_crossing_plane = y\n";
+      Write(configPath, ValidConfiguration() + crossing);
+      const auto crossed = pg::Configuration::Load(configPath);
+      Require(crossed.HasCrossingAngle() && crossed.HasLuminousRegionModel() &&
+                  crossed.beamCrossingPlane == "y" &&
+                  crossed.beamHalfCrossingAngleUrad == 160.0,
+              "crossing angle not loaded");
+      Require(crossed.NormalizedText().find(
+                  "beam_half_crossing_angle_urad = 160\n"
+                  "beam_crossing_plane = y\n") != std::string::npos,
+              "crossing angle missing from the normalized text");
+      const double alpha = 160.0e-6;
+      Require(std::abs(crossed.CrossingBoostBeta(1.0) - std::sin(alpha)) <
+                  1.0e-18,
+              "crossing boost for massless beams");
+      // Feixe do centro de massa (0, 0, p, E) com p / E = 0.99, levado pelo
+      // boost transversal: p_perp / p_z deve ser tan(alpha).
+      for (const double velocity : {0.99, 0.999999995}) {
+        const double beta = crossed.CrossingBoostBeta(velocity);
+        const double gamma = 1.0 / std::sqrt(1.0 - beta * beta);
+        const double energy = 7000.0;
+        const double pz = velocity * energy;
+        const double pPerp = gamma * beta * energy;
+        Require(std::abs(pPerp / pz - std::tan(alpha)) < 1.0e-15,
+                "crossing boost does not give the half angle");
+      }
+      Write(configPath,
+            ValidConfiguration() +
+                "beam_half_crossing_angle_urad = -160\nbeam_crossing_plane = x\n");
+      Require(pg::Configuration::Load(configPath).CrossingBoostBeta(1.0) < 0.0,
+              "negative crossing angle must boost towards -axis");
+
+      const std::vector<std::pair<std::string, std::string>> invalid{
+          {"beam_mean_x_mm = nan\n", "beam_mean_x_mm"},
+          {"beam_mean_t_ns = inf\n", "beam_mean_t_ns"},
+          {"beam_mean_z_mm = zero\n", "beam_mean_z_mm"},
+          {"beam_zt_correlation = 0.5\n",
+           "beam_zt_correlation exige beam_sigma_z_mm e beam_sigma_t_ns"},
+          {"beam_half_crossing_angle_urad = 160\n",
+           "beam_half_crossing_angle_urad exige beam_crossing_plane"},
+          {"beam_crossing_plane = y\n",
+           "beam_crossing_plane exige beam_half_crossing_angle_urad"},
+          {"beam_half_crossing_angle_urad = 160\nbeam_crossing_plane = z\n",
+           "beam_crossing_plane deve ser x ou y"},
+          {"beam_half_crossing_angle_urad = 2e6\nbeam_crossing_plane = x\n",
+           "beam_half_crossing_angle_urad deve ser finito"},
+          {"beam_half_crossing_angle_urad = nan\nbeam_crossing_plane = x\n",
+           "beam_half_crossing_angle_urad"},
+      };
+      for (const auto& [keys, message] : invalid) {
+        ExpectRejected(configPath, ValidConfiguration() + keys, message);
+      }
+      ExpectRejected(configPath, sigmas + "beam_zt_correlation = 1.5\n",
+                     "beam_zt_correlation deve estar em [-1, 1]");
+      ExpectRejected(configPath, sigmas + "beam_zt_correlation = nan\n",
+                     "beam_zt_correlation");
+      ExpectRejected(configPath, ValidSingleParticleConfiguration() + crossing,
+                     "o ângulo de cruzamento só vale com generator_mode");
+      ExpectAccepted(configPath, ValidSingleParticleConfiguration() + centre);
+
+      pg::Configuration direct = centred;
+      direct.beamMeanYmm = std::numeric_limits<double>::quiet_NaN();
+      bool rejected = false;
+      try {
+        direct.Validate();
+      } catch (const std::exception& error) {
+        rejected = std::string(error.what()).find("o centro do feixe deve ser finito") !=
+                   std::string::npos;
+      }
+      Require(rejected, "Validate accepted a non-finite beam centre");
     }
 
     std::cout << "Configuration tests passed" << std::endl;
