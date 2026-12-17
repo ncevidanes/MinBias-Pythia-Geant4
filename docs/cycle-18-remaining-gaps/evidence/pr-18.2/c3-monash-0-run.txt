@@ -1,0 +1,2 @@
+G4WT0 > [BC 0] interações 50/50, primárias transportadas 2717, células/subeventos 194283
+Simulação concluída: "<disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.2/monash-0.root"

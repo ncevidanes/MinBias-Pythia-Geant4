@@ -190,6 +190,18 @@ escolha do material e do raio do cilindro não vem da fonte.
 Uma produção com campo ou material é um perfil novo, fora do contrato do
 Ciclo 14.
 
+#### Tune A3
+
+`config/pythia_minbias_a3.cmnd` é o `pythia_minbias.cmnd` com o tune A3 do
+ATLAS (lacuna 9), com os parâmetros da tabela 5 de ATL-PHYS-PUB-2016-017
+traduzidos para os nomes do PYTHIA 8.312. Para usá-lo, aponte
+`pythia_config` para ele num `.conf`; a produção continua com o Monash,
+padrão do PYTHIA. No PYTHIA 8.312 o A3 não reproduz a seção de choque
+inelástica fiducial que a nota publica a 13 TeV (73,5 mb contra 69,9 mb); no
+PYTHIA 8.186, a versão da nota, os mesmos parâmetros dão 69,9 mb
+(`docs/cycle-18-remaining-gaps/pr-18.2.md`). Uma produção com o A3 é um
+perfil novo, fora do contrato do Ciclo 14.
+
 ### `minbias check`
 
 Confere as ferramentas no `PATH` e o commit do build, valida

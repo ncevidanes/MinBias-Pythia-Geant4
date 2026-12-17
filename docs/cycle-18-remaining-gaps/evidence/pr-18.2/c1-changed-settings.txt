@@ -1,0 +1,25 @@
+ *-------  PYTHIA Flag + Mode + Parm + Word + FVec + MVec + PVec + WVec Settings (changes only)  ------------------* 
+ |                                                                                                                 | 
+ | Name                                          |                      Now |      Default         Min         Max | 
+ |                                               |                          |                                      | 
+ | Beams:eCM                                     |                13000.000 |    14000.000         0.0             | 
+ | Init:showChangedParticleData                  |                      off |           on                         | 
+ | MultipartonInteractions:bProfile              |                        2 |            3           0           4 | 
+ | MultipartonInteractions:coreFraction          |                  0.90000 |      0.50000         0.0     1.00000 | 
+ | MultipartonInteractions:coreRadius            |                  0.55000 |      0.40000     0.10000     1.00000 | 
+ | MultipartonInteractions:ecmPow                |                  0.21000 |      0.21500         0.0     0.50000 | 
+ | MultipartonInteractions:pT0Ref                |                  2.45000 |      2.28000     0.50000    10.00000 | 
+ | Next:numberCount                              |                        0 |         1000           0             | 
+ | Next:numberShowEvent                          |                        0 |            1           0             | 
+ | Next:numberShowProcess                        |                        0 |            1           0             | 
+ | Random:seed                                   |                        1 |           -1               900000000 | 
+ | Random:setSeed                                |                       on |          off                         | 
+ | SigmaDiffractive:PomFlux                      |                        4 |            1           1           8 | 
+ | SigmaDiffractive:PomFluxEpsilon               |                0.0700000 |    0.0850000   0.0200000     0.15000 | 
+ | SoftQCD:inelastic                             |                       on |          off                         | 
+ |                                                                                                                 | 
+ *-------  End PYTHIA Flag + Mode + Parm + Word + FVec + MVec + PVec + WVec Settings  -----------------------------* 
+
+ --------  PYTHIA Info Listing  ---------------------------------------- 
+ 
+ Beam A: id =   2212, pz =  6.500e+03, e =  6.500e+03, m =  9.383e-01.

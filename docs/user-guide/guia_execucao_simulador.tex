@@ -427,6 +427,15 @@ desde que a estrutura relativa ao arquivo de configuração seja preservada. Um
 \texttt{.conf} em \texttt{validation/cycle-08/}, por exemplo, usa
 \texttt{../../config/pythia\_minbias.cmnd}.
 
+\subsection{Tune A3}
+
+\texttt{config/pythia\_minbias\_a3.cmnd} acrescenta ao
+\texttt{pythia\_minbias.cmnd} o tune A3 do ATLAS (ATL-PHYS-PUB-2016-017,
+tabela 5). Basta apontar \texttt{pythia\_config} para ele num
+\texttt{.conf}. No PYTHIA 8.312 o A3 não reproduz a seção de choque
+inelástica fiducial da nota (73,5~mb contra 69,9~mb a 13~TeV); o registro
+está em \texttt{docs/cycle-18-remaining-gaps/pr-18.2.md}.
+
 \section{Parâmetros que dependem do arquivo \texttt{.conf}}
 
 Os parâmetros abaixo são reconhecidos pelo arquivo de configuração, mas não

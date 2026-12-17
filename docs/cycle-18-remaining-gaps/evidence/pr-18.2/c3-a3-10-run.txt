@@ -1,0 +1,2 @@
+G4WT0 > [BC 10] interações 47/47, primárias transportadas 1920, células/subeventos 136467
+Simulação concluída: "<disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.2/a3-10.root"

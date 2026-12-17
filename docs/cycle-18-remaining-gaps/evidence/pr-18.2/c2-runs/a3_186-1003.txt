@@ -1,0 +1,2 @@
+FIDUCIAL cmnd=a3_186.cmnd seed=1003 generated=5000 accepted=4456 sigmaGen_mb=78.418371 sigmaErr_mb=0.000000
+SIGMA_PROC ND=56.7886 SD_XB=6.4160 SD_AX=6.4160 DD=8.7977

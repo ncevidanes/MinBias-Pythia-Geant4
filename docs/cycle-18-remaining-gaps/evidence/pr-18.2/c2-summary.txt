@@ -1,0 +1,7 @@
+# C2: seção de choque inelástica fiducial a 13 TeV, xi > 1e-6; critério: |desvio| <= 1%
+PYTHIA 8.312, Monash: eventos=20000 sigmaGen=78.049 mb fração=0.9396 sigma_fid=73.33 ± 0.13 mb nota=74.4 desvio=-1.43% FAIL
+PYTHIA 8.312, A3: eventos=20000 sigmaGen=78.049 mb fração=0.9416 sigma_fid=73.49 ± 0.13 mb nota=69.9 desvio=+5.14% FAIL
+PYTHIA 8.186, Monash: eventos=20000 sigmaGen=78.418 mb fração=0.9424 sigma_fid=73.90 ± 0.13 mb nota=74.4 desvio=-0.67% PASS
+PYTHIA 8.186, A3: eventos=20000 sigmaGen=78.418 mb fração=0.8914 sigma_fid=69.90 ± 0.17 mb nota=69.9 desvio=+0.00% PASS
+diagnóstico 8.312, Monash, dampen=off: eventos=20000 sigmaGen=78.049 mb fração=0.9331 sigma_fid=72.82 ± 0.14 mb nota=74.4 desvio=-2.12%
+diagnóstico 8.312, A3, dampen=off: eventos=20000 sigmaGen=78.049 mb fração=0.9351 sigma_fid=72.98 ± 0.14 mb nota=69.9 desvio=+4.41%
