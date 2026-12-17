@@ -1,0 +1,17 @@
++ root -l -b -q <scratch>/repo/scripts/check_blocks.C("<tmp>/blocks.txt")
+
+Processing <scratch>/repo/scripts/check_blocks.C("<tmp>/blocks.txt")...
+BLOCK 0 bcid=0..99 events=100 file=<disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/outputs/cycle14-production/block-00.root
+BLOCK 1 bcid=100..199 events=100 file=<disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/outputs/cycle14-production/block-01.root
+BLOCKS_RANGE=0..199
+BLOCKS_COMMIT=51240a8641426e8f4a48cac49da0a8accbb97224
+BLOCKS_RESULT=PASS blocks=2 bcids=200
++ root -l -b -q <scratch>/repo/scripts/cells_bcs.C("<tmp>/blocks.txt","<tmp>/cell-map.csv","<disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.1/cells-00-01.root","72bc812d539ae6b9cc30cb932632dfb6fab1eb9f")
+
+Processing <scratch>/repo/scripts/cells_bcs.C("<tmp>/blocks.txt","<tmp>/cell-map.csv","<disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.1/cells-00-01.root","72bc812d539ae6b9cc30cb932632dfb6fab1eb9f")...
+CELLS_INPUT bcid=0..199 files=2 hits=39847223
+CELLS_OUTPUT rows=16898217 bcs_with_deposit=200
+CELLS_MAP cells=134144 instrumented=123008 hits_in_uninstrumented=0
+CELLS_RESULT=PASS
+(int) 0
+CELLS_RESULT=PASS

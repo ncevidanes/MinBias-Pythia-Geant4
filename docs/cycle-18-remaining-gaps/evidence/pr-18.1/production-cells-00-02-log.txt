@@ -1,0 +1,11 @@
++ root -l -b -q <scratch>/repo/scripts/check_blocks.C("<tmp>/blocks.txt")
+
+Processing <scratch>/repo/scripts/check_blocks.C("<tmp>/blocks.txt")...
+BLOCK 0 bcid=0..99 events=100 file=<disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/outputs/cycle14-production/block-00.root
+BLOCK 1 bcid=200..299 events=100 file=<disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/outputs/cycle14-production/block-02.root
+[FAIL] lacuna: BCIDs 100 a 199 ausentes entre <disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/outputs/cycle14-production/block-00.root e <disco>/Doutorado/Pythia/PythiaGeantOneStage_V06/outputs/cycle14-production/block-02.root
+BLOCKS_RANGE=0..299
+BLOCKS_COMMIT=51240a8641426e8f4a48cac49da0a8accbb97224
+BLOCKS_RESULT=FAIL failures=1
+CELLS_RESULT=FAIL
+exit=1

@@ -1,0 +1,16 @@
++ root -l -b -q <scratch>/repo/scripts/check_blocks.C("<tmp>/blocks.txt")
+
+Processing <scratch>/repo/scripts/check_blocks.C("<tmp>/blocks.txt")...
+BLOCK 0 bcid=0..2 events=3 file=<scratch>/cells181/smoke.root
+BLOCKS_RANGE=0..2
+BLOCKS_COMMIT=ac42ba2adf7d85f308bc55ef3ca37202092021fb
+BLOCKS_RESULT=PASS blocks=1 bcids=3
++ root -l -b -q <scratch>/repo/scripts/cells_bcs.C("<tmp>/blocks.txt","<tmp>/cell-map.csv","<scratch>/cells181/smoke-cells.root","ac42ba2adf7d85f308bc55ef3ca37202092021fb")
+
+Processing <scratch>/repo/scripts/cells_bcs.C("<tmp>/blocks.txt","<tmp>/cell-map.csv","<scratch>/cells181/smoke-cells.root","ac42ba2adf7d85f308bc55ef3ca37202092021fb")...
+CELLS_INPUT bcid=0..2 files=1 hits=40949
+CELLS_OUTPUT rows=35982 bcs_with_deposit=3
+CELLS_MAP cells=134144 instrumented=123008 hits_in_uninstrumented=0
+CELLS_RESULT=PASS
+(int) 0
+CELLS_RESULT=PASS
