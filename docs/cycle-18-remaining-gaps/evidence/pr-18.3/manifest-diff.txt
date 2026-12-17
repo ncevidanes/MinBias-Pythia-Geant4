@@ -1,0 +1,50 @@
+== A c1 contra B c1
+IGUAL
+== A c2 contra B c2
+IGUAL
+== A c4 contra B c4
+IGUAL
+== A c5 contra B c5
+IGUAL
+== B c2 contra B w1
+--- <disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.3/B/c2.root.manifest.txt	2026-12-17 10:03:36.338585077 -0300
++++ <disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.3/B/w1.root.manifest.txt	2026-12-17 12:49:25.476012941 -0300
+@@ -1,4 +1,4 @@
+-config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/production.conf"
++config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/acc-w1.conf"
+ generator_mode = pythia
+ events = 20
+ first_bcid = 0
+@@ -10,6 +10,8 @@
+ pythia_config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/pythia_minbias.cmnd"
+ physics_list = FTFP_BERT_ATL
+ production_cut_mm = 1
++time_window_min_ns = -1e+12
++time_window_max_ns = 1e+12
+ beam_sigma_x_mm = 0
+ beam_sigma_y_mm = 0
+ beam_sigma_z_mm = 0
+@@ -23,4 +25,4 @@
+ single_particle_kinetic_energy_gev = 10
+ single_particle_eta = 0
+ single_particle_phi = 0
+-output = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c2.root"
++output = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-w1.root"
+== B c2 contra B w2
+--- <disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.3/B/c2.root.manifest.txt	2026-12-17 10:03:36.338585077 -0300
++++ <disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.3/B/w2.root.manifest.txt	2026-12-17 10:45:44.103421173 -0300
+@@ -1,4 +1,4 @@
+-config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/production.conf"
++config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/acc-w2.conf"
+ generator_mode = pythia
+ events = 20
+ first_bcid = 0
+@@ -10,6 +10,8 @@
+ pythia_config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/pythia_minbias.cmnd"
+ physics_list = FTFP_BERT_ATL
+ production_cut_mm = 1
++time_window_min_ns = 0
++time_window_max_ns = 25
+ beam_sigma_x_mm = 0
+ beam_sigma_y_mm = 0
+ beam_sigma_z_mm = 0

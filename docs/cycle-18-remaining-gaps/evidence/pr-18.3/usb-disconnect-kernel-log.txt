@@ -1,0 +1,40 @@
+Dec 17 11:13:00 <host> kernel: usb 2-3: USB disconnect, device number 10
+Dec 17 11:13:00 <host> kernel: device offline error, dev sda, sector 486946680 op 0x1:(WRITE) flags 0x0 phys_seg 1 prio class 2
+Dec 17 11:13:00 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60715505 starting block 60868335)
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on device sda2, logical block 60817130
+Dec 17 11:13:00 <host> kernel: device offline error, dev sda, sector 402044344 op 0x1:(WRITE) flags 0x0 phys_seg 1 prio class 2
+Dec 17 11:13:00 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60710598 starting block 50255543)
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on device sda2, logical block 50204338
+Dec 17 11:13:00 <host> kernel: device offline error, dev sda, sector 482080736 op 0x1:(WRITE) flags 0x0 phys_seg 43 prio class 2
+Dec 17 11:13:00 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60710605 starting block 60260092)
+Dec 17 11:13:00 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60708863 starting block 60260093)
+Dec 17 11:13:00 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60708864 starting block 60260094)
+Dec 17 11:13:00 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60708865 starting block 60260099)
+Dec 17 11:13:00 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60708867 starting block 60260103)
+Dec 17 11:13:00 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60708868 starting block 60260104)
+Dec 17 11:13:00 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60708869 starting block 60260106)
+Dec 17 11:13:00 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60708870 starting block 60260108)
+Dec 17 11:13:00 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60710605, error -5)
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on device sda2, logical block 60208887
+Dec 17 11:13:00 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60708863, error -5)
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on device sda2, logical block 60208888
+Dec 17 11:13:00 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60708864, error -5)
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on device sda2, logical block 60208889
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on device sda2, logical block 60208890
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on device sda2, logical block 60208891
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on device sda2, logical block 60208892
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on device sda2, logical block 60208893
+Dec 17 11:13:00 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60708865, error -5)
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on device sda2, logical block 60208894
+Dec 17 11:13:00 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60708867, error -5)
+Dec 17 11:13:00 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60708868, error -5)
+Dec 17 11:13:00 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60708869, error -5)
+Dec 17 11:13:00 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60708870, error -5)
+Dec 17 11:13:00 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60708876, error -5)
+Dec 17 11:13:00 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60711679, error -5)
+Dec 17 11:13:00 <host> kernel: device offline error, dev sda, sector 409840 op 0x1:(WRITE) flags 0x803000 phys_seg 1 prio class 2
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on dev sda2, logical block 25, lost async page write
+Dec 17 11:13:00 <host> kernel: device offline error, dev sda, sector 409880 op 0x1:(WRITE) flags 0x803000 phys_seg 1 prio class 2
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on dev sda2, logical block 30, lost async page write
+Dec 17 11:13:00 <host> kernel: device offline error, dev sda, sector 410568 op 0x1:(WRITE) flags 0x803000 phys_seg 1 prio class 2
+Dec 17 11:13:00 <host> kernel: Buffer I/O error on dev sda2, logical block 116, lost async page write

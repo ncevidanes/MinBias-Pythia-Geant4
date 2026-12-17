@@ -1,0 +1,22 @@
+== only-min
+exit=1
+Erro: time_window_min_ns exige time_window_max_ns
+== only-max
+exit=1
+Erro: time_window_max_ns exige time_window_min_ns
+== inverted
+exit=1
+Erro: time_window_min_ns não pode ser maior que time_window_max_ns
+== nan-min
+exit=1
+Erro: Valor numérico inválido para time_window_min_ns: nan
+== inf-max
+exit=1
+Erro: Valor numérico inválido para time_window_max_ns: inf
+== text-min
+exit=1
+Erro: Valor numérico inválido para time_window_min_ns: zero
+== w2 válido, dry run (controle)
+exit=0
+time_window_min_ns = 0
+time_window_max_ns = 25

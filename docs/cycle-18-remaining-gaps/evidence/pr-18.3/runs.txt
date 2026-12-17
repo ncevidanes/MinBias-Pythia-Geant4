@@ -1,0 +1,31 @@
+# Execuções do aceite do PR 18.3
+# Aceite: 2026-12-17T09:39:19-03:00 a ; W1 refeito: 2026-12-17T12:49:24-03:00 a 2026-12-17T13:14:49-03:00
+A = bbca56382ac26c6ad5b4233ab940123e3a40f548
+B = aed4e4fb72d1c4004bcf28e4d9b9b054ec357b60
+build A: BUILD_RESULT=PASS commit=bbca56382ac26c6ad5b4233ab940123e3a40f548
+build B: BUILD_RESULT=PASS commit=aed4e4fb72d1c4004bcf28e4d9b9b054ec357b60
+caso  exit  wall  rss_mb  comando
+A/c1 exit=0 0:42.85 159 "./build/pythia_geant --config config/smoke.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c1.root"
+A/c2 exit=0 23:50.75 198 "./build/pythia_geant --config config/production.conf --events 20 --mu 50 --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c2.root"
+A/c4 exit=0 0:04.66 133 "./build/pythia_geant --config validation/cycle-06/single_particle.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c4.root"
+A/c5 exit=0 7:33.10 191 "./build/pythia_geant --config outputs/acc-c5.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c5.root"
+B/c1 exit=0 0:39.56 160 "./build/pythia_geant --config config/smoke.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c1.root"
+B/c2 exit=0 25:36.35 198 "./build/pythia_geant --config config/production.conf --events 20 --mu 50 --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c2.root"
+B/c3 exit=0 16:31.36 241 "./build/pythia_geant --config config/production.conf --events 20 --mu 50 --threads 2 --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c2.root"
+B/c4 exit=0 0:04.47 133 "./build/pythia_geant --config validation/cycle-06/single_particle.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c4.root"
+B/c5 exit=0 6:48.74 191 "./build/pythia_geant --config outputs/acc-c5.conf --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c5.root"
+B/w1-attempt1 exit=1 0:00.04 35 "./build/pythia_geant --config config/acc-w1.conf --events 20 --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c2.root"
+B/w1 exit=0 23:48.96 198 "./build/pythia_geant --config config/acc-w1.conf --events 20 --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-w1.root"
+B/w2 exit=0 25:17.95 172 "./build/pythia_geant --config config/acc-w2.conf --events 20 --output <disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c2.root"
+== sha256sum
+253ad1e4781ee168fbf7bc90de1fcefba38805e6fc11a095eddb959b6212bdfd  A/c1.root
+d90710a687b15bf8e22d6f60b7d530d0bd09c9c64385377892cc7c59d1013517  A/c2.root
+397169c35737bc58e6193fb62d9c45e78cdf04297945ae325e451fce6a00f491  A/c4.root
+d0f7ab112c31c37972939365d7a6264dad95e7163a132f308f9c8af0f344f813  A/c5.root
+303318f2c4256d1b8235ff6f28f6f65af4d47be943d3caf24c708e5b28844e1a  B/c1.root
+57554b16d73829bf7d4e3119655d42744e58e820f4e531e83173091fbda1afe1  B/c2.root
+7713517c4d962f2fe4c1dc46c8d928f3b101f8ca3b48bb791c79ca3a857ea22c  B/c3.root
+79a2a1a1fc9087273238fcc2e5e3d65aa34a5d4c8616dad13d9e78746381a7d2  B/c4.root
+6e0281c53857e9fb7cd78cc0c3a1f847ec4c0edc3ca9a17a717474df7f28500d  B/c5.root
+a8bd9241a20540fd500964a6fe03d5df2d6f70e031a121bef91bb321839f46e7  B/w1.root
+86f4bd1f270f402e694cdf2c17235eff0acd3002a5feddc9c04e5bdd657c5704  B/w2.root

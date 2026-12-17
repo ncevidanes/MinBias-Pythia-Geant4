@@ -436,6 +436,15 @@ tabela 5). Basta apontar \texttt{pythia\_config} para ele num
 inelástica fiducial da nota (73,5~mb contra 69,9~mb a 13~TeV); o registro
 está em \texttt{docs/cycle-18-remaining-gaps/pr-18.2.md}.
 
+\subsection{Janela de integração}
+
+\texttt{time\_window\_min\_ns} e \texttt{time\_window\_max\_ns}, sempre
+juntas, ligam uma janela de tempo no detector sensível. O passo cujo tempo
+global, contado a partir do cruzamento, fica fora de $[\mathrm{min},
+\mathrm{max}]$ não entra na célula. O arquivo ROOT não muda de esquema: a
+energia e o número de passos descartados saem no log, em todo BC. Os valores
+de referência do ATLAS, com as fontes, estão no \texttt{README.md}.
+
 \section{Parâmetros que dependem do arquivo \texttt{.conf}}
 
 Os parâmetros abaixo são reconhecidos pelo arquivo de configuração, mas não
@@ -449,6 +458,7 @@ têm opção em \texttt{minbias run}:
     \texttt{solenoid\_half\_length\_mm};
   \item \texttt{upstream\_material}, \texttt{upstream\_inner\_radius\_mm},
     \texttt{upstream\_thickness\_mm}, \texttt{upstream\_half\_length\_mm};
+  \item \texttt{time\_window\_min\_ns}, \texttt{time\_window\_max\_ns};
   \item \texttt{pythia\_config};
   \item \texttt{physics\_list};
   \item \texttt{production\_cut\_mm};

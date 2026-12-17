@@ -1,0 +1,69 @@
+# Fontes dos valores de referência da janela (README, "Janela de integração")
+# Baixadas e conferidas em 2026-12-17.
+
+## Código do Athena, commit 216c81545946b2496b517200c718fb384873bf79
+# https://gitlab.cern.ch/atlas/athena/-/blob/216c81545946b2496b517200c718fb384873bf79/<arquivo>
+cc6e7a7d3e8adc3ffc1d4d236f2eac809b2bb5d0892ab259292a23a530b9089b  TileHitVecToCntTool.h
+08a074d856b67564e1e846fbd2a8701f18fb0a03798a7a807c6c50b433457218  TileHitVecToCntTool.cxx
+f8e8e6a8c3ff03818627c7939e571287d24b2de8f092b38aa6385dda05b893dd  TileHitVecToCntConfig.py
+752b666a714386597ab0b96639592b9d220893a634269911fda2a1ce140388ac  LArDigitizationConfig.py
+09cddb048d41b5154287a20434d215dc1247bc33b605fe03f69219aa3120100c  LArG4SimpleSD.cc
+
+TileCalorimeter/TileSimAlgs/TileSimAlgs/TileHitVecToCntTool.h:
+  Gaudi::Property<double> m_maxHitTime{this, "MaxHitTime", 150.5*Gaudi::Units::nanosecond,
+      "All sub-hits with time above m_maxHitTime will be ignored"}; //!< all sub-hits with time above m_maxHitTime will be ignored
+TileCalorimeter/TileSimAlgs/src/TileHitVecToCntTool.cxx (onde o corte se aplica):
+320:    if (time < m_maxHitTime){
+357:      if (time < m_maxHitTime){
+TileCalorimeter/TileSimAlgs/python/TileHitVecToCntConfig.py:
+def getTileFirstXing():
+    """Return the earliest bunch crossing time for which interactions will be sent to the TileHitVecToCntTool"""
+    return -200
+
+
+def getTileLastXing():
+    """Return the latest bunch crossing time for which interactions will be sent to the TileHitVecToCntTool"""
+    return 150
+LArCalorimeter/LArDigitization/python/LArDigitizationConfig.py:
+56:    kwargs.setdefault("FirstXing", -751)
+57:    kwargs.setdefault("LastXing", 101)
+70:    kwargs.setdefault("FirstXing", -676)
+71:    kwargs.setdefault("LastXing", 101)
+82:    kwargs.setdefault("FirstXing", -551)
+83:    kwargs.setdefault("LastXing", 101)
+109:            kwargs.setdefault("FirstXing", -751)
+110:            kwargs.setdefault("LastXing", 101)
+LArCalorimeter/LArG4/LArG4Code/src/LArG4SimpleSD.cc, getTimeBin:
+G4int LArG4SimpleSD::getTimeBin(G4double time) const
+{
+    G4int timeBin = INT_MAX;
+    
+    if(m_timeBinType==LArG4SimpleSD::HitTimeBinDefault)
+    {
+        if(time<0.)
+            time=0.;
+        if(time<10.)
+            timeBin = int(time/2.5);
+        else if(time<50.)
+            timeBin = 4 + int((time-10.)/5.);
+        else if(time<100.)
+            timeBin = 12 + int((time-50.)/25.);
+        else
+            timeBin = 14;
+    }
+
+## Artigos (arXiv, PDF lido com pdftotext)
+cd6361a3e574bee416898851396157bf2049cfee22a8c4fa6ba3d514f1e5afd3  1005.4568.pdf
+9b0bb75c946368f3ce8f101984c05801d054d7c3efd72d39d366197df8f96a30  0912.2642.pdf
+2df65dfa950f5fd163ebbdc763530dab2cd987c9f3270fff333d51028aff74e7  1007.5423.pdf
+arXiv:1005.4568 (EPJC 70 (2010) 823), seção 5.5:
+time cut is, therefore, applied which removes all neutrons
+150 ns after the primary interaction. This was found to be
+sufficient time for the hadronic shower development and
+arXiv:0912.2642 (EPJC 70 (2010) 723), seção 3.4.3:
+
+results: a constant value around the expected 460 ns is
+obtained, except near the electrode edges (|η| = 0, 0.8 and
+arXiv:1007.5423 (EPJC 70 (2010) 1193), seções 2 e 3.2:
+only seven samples from one gain are read out from the front-end electronics. A gain switch is used to
+of the digitised signal samples (spaced by 25 ns). Due to the simplicity of its mathematical formulation,
