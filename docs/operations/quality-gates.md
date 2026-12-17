@@ -310,11 +310,11 @@ COVERAGE_ENFORCE_BASELINE=1
 The canonical baseline identifier is:
 
 ```text
-cycle-18.1
+cycle-18.3
 ```
 
 It derives from `cycle-13.6F2-R1A-R1`; the global counts changed in PRs
-15.7, 17.3, 17.4 and 18.1 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
+15.7, 17.3, 17.4, 18.1 and 18.3 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
 
 The baseline expects:
 
@@ -322,12 +322,12 @@ The baseline expects:
 CTest count: 45
 
 global lines:
-  total:    2226
-  executed: 1161
+  total:    2267
+  executed: 1184
 
 global branches:
-  total: 4737
-  taken: 1580
+  total: 4877
+  taken: 1630
 ```
 
 The coverage baseline also records selected component-level line and
@@ -530,7 +530,16 @@ to 1547/4687; the component counts did not change. PR 18.1 added
 `app/cell_map.cc`, run by the new `cell_map` test: 40/43 lines and 33/50
 branches; the lines not executed are the error path. Global lines went from
 1121/2183 to 1161/2226 and branches from 1547/4687 to 1580/4737; the
-component counts did not change.
+component counts did not change. PR 18.3 added the optional time window:
+`src/Configuration.cc` went from 417/464 to 438/488 lines and from
+957/2174 to 1007/2286 branches, exercised by the new `configuration_test`
+cases; `src/CalorimeterSD.cc` (0/38 to 0/45 lines, 0/18 to 0/22 branches)
+and `src/EventAction.cc` (0/38 to 0/46 lines, 0/30 to 0/54 branches) are
+not reached by any test; `src/EventState.cc` went from 65/65 to 67/67
+lines with the two new counters reset in `Reset`, branches unchanged at
+16/23. Global lines went from 1161/2226 to 1184/2267 and branches from
+1580/4737 to 1630/4877; the EventState component count changed as above
+and the other component counts did not change.
 
 Current structural expectations are:
 
@@ -541,8 +550,8 @@ lightweight C++ tests:             12
 lightweight Python tests:          16
 lightweight total tests:           28
 clang-tidy translation units:      20
-coverage global lines:      1161/2226
-coverage global branches:   1580/4737
+coverage global lines:      1184/2267
+coverage global branches:   1630/4877
 ```
 
 These values are intentionally explicit.
