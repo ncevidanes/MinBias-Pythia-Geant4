@@ -1,0 +1,72 @@
+== A c1 contra B c1
+IGUAL
+== A c2 contra B c2
+IGUAL
+== A c4 contra B c4
+IGUAL
+== A c5 contra B c5
+IGUAL
+== B c2 contra B l
+--- <disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.4/B/c2.root.manifest.txt	2026-12-17 20:06:39.230890797 -0300
++++ <disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.4/B/l.root.manifest.txt	2026-12-17 20:06:39.243890974 -0300
+@@ -1,4 +1,4 @@
+-config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/production.conf"
++config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/acc-l.conf"
+ generator_mode = pythia
+ events = 20
+ first_bcid = 0
+@@ -10,17 +10,24 @@
+ pythia_config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/pythia_minbias.cmnd"
+ physics_list = FTFP_BERT_ATL
+ production_cut_mm = 1
+-beam_sigma_x_mm = 0
+-beam_sigma_y_mm = 0
+-beam_sigma_z_mm = 0
+-beam_sigma_t_ns = 0
++beam_sigma_x_mm = 0.0065
++beam_sigma_y_mm = 0.0065
++beam_sigma_z_mm = 33
++beam_sigma_t_ns = 0.15
++beam_mean_x_mm = -0.75
++beam_mean_y_mm = -0.62
++beam_mean_z_mm = 3
++beam_mean_t_ns = 0.5
++beam_zt_correlation = 0.5
++beam_half_crossing_angle_urad = 160
++beam_crossing_plane = y
+ max_abs_eta = 1.8
+ transport_neutrinos = false
+-generator_audit = false
++generator_audit = true
+ check_overlaps = false
+ print_every = 10
+ single_particle_pdg = 11
+ single_particle_kinetic_energy_gev = 10
+ single_particle_eta = 0
+ single_particle_phi = 0
+-output = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-c2.root"
++output = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-l.root"
+== B l0 contra B l
+--- <disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.4/B/l0.root.manifest.txt	2026-12-17 20:18:54.982984896 -0300
++++ <disco>/Doutorado/Pythia/cycle18-acceptance/pr-18.4/B/l.root.manifest.txt	2026-12-17 20:06:39.243890974 -0300
+@@ -1,4 +1,4 @@
+-config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/acc-l0.conf"
++config = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/config/acc-l.conf"
+ generator_mode = pythia
+ events = 20
+ first_bcid = 0
+@@ -19,6 +19,8 @@
+ beam_mean_z_mm = 3
+ beam_mean_t_ns = 0.5
+ beam_zt_correlation = 0.5
++beam_half_crossing_angle_urad = 160
++beam_crossing_plane = y
+ max_abs_eta = 1.8
+ transport_neutrinos = false
+ generator_audit = true
+@@ -28,4 +30,4 @@
+ single_particle_kinetic_energy_gev = 10
+ single_particle_eta = 0
+ single_particle_phi = 0
+-output = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-l0.root"
++output = "<disco>/Doutorado/Pythia/minbias-cycle15-wt/outputs/acc-l.root"

@@ -1,0 +1,5 @@
+Dec 17 21:07:26 <host> kernel: EXT4-fs (sdb2): unmounting filesystem c4c72112-ff11-4e8d-8a98-e6d7978001d3.
+Dec 17 21:07:27 <host> systemd[1]: systemd-poweroff.service: Deactivated successfully.
+Dec 17 21:07:27 <host> systemd[1]: Finished systemd-poweroff.service - System Power Off.
+Dec 17 21:07:27 <host> systemd[1]: Reached target poweroff.target - System Power Off.
+Dec 17 21:07:27 <host> systemd[1]: Shutting down.
