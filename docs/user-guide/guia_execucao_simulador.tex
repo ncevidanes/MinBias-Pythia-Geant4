@@ -574,6 +574,12 @@ espessura em X0. Um material desconhecido só é recusado no início da
 simulação, não no dry run. Uma produção com campo ou material é um perfil
 novo, fora do contrato do Ciclo 14.
 
+Com o solenoide ligado, uma partícula carregada num volume com campo é
+morta quando o tempo global passa de 10000~ns. O corte é fixo e evita que
+um elétron de baixa energia com momento quase todo transversal gire no
+vácuo do solenoide sem fim. O log imprime, por BC, quantas partículas o
+corte matou e a energia cinética delas.
+
 \section{Número fixo de interações}
 
 Para exigir exatamente um número fixo de interações por bunch crossing, use um

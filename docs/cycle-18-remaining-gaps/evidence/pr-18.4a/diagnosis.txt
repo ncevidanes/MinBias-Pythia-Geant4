@@ -1,0 +1,80 @@
+PR 18.4a: diagnóstico do travamento da campanha do PR 18.5
+
+1. Campanha do 18.5, tentativa 1 (build a16ddff, conf single_particle_material.conf do 18.5):
+   pontos 1 a 13 terminaram; o ponto 14 (p11_e100_eta0.7, seed 1714) não terminou e foi parado (exit=143).
+   p11_e1_eta0.2 seed=1701 exit=0 segundos=6 rss_kb=146868
+   p11_e1_eta0.7 seed=1702 exit=0 segundos=5 rss_kb=146324
+   p11_e1_eta1.2 seed=1703 exit=0 segundos=3 rss_kb=147076
+   p11_e3_eta0.2 seed=1704 exit=0 segundos=23 rss_kb=147840
+   p11_e3_eta0.7 seed=1705 exit=0 segundos=19 rss_kb=147492
+   p11_e3_eta1.2 seed=1706 exit=0 segundos=16 rss_kb=147384
+   p11_e10_eta0.2 seed=1707 exit=0 segundos=68 rss_kb=147596
+   p11_e10_eta0.7 seed=1708 exit=0 segundos=65 rss_kb=147384
+   p11_e10_eta1.2 seed=1709 exit=0 segundos=50 rss_kb=149092
+   p11_e30_eta0.2 seed=1710 exit=0 segundos=179 rss_kb=150236
+   p11_e30_eta0.7 seed=1711 exit=0 segundos=179 rss_kb=148612
+   p11_e30_eta1.2 seed=1712 exit=0 segundos=158 rss_kb=149148
+   p11_e100_eta0.2 seed=1713 exit=0 segundos=590 rss_kb=150980
+   exit=143
+
+2. Reprodução isolada: --first-bcid 106 --events 1 --threads 1 --seed 1714 trava no mesmo BC.
+   Backtrace do thread de trabalho sob gdb (build a16ddff, interrompido com SIGINT):
+   #0  0x00007ffff76fddc1 in G4IntegrationDriver<G4TDormandPrince45<G4Mag_UsualEqRhs, 6u> >::OneGoodStep(double*, double const*, double&, double, double, double&, double&) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4geometry.so
+   #1  0x00007ffff76fedce in G4IntegrationDriver<G4TDormandPrince45<G4Mag_UsualEqRhs, 6u> >::AccurateAdvance(G4FieldTrack&, double, double, double) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4geometry.so
+   #2  0x00007ffff7706c57 in G4IntegrationDriver<G4TDormandPrince45<G4Mag_UsualEqRhs, 6u> >::AdvanceChordLimited(G4FieldTrack&, double, double, double) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4geometry.so
+   #3  0x00007ffff77da50f in G4PropagatorInField::ComputeStep(G4FieldTrack&, double, double&, G4VPhysicalVolume*, bool) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4geometry.so
+   #4  0x00007ffff4c49849 in G4Transportation::AlongStepGetPhysicalInteractionLength(G4Track const&, double, double, double&, G4GPILSelection*) () from <home>/miniforge3/envs/ambiente_fisica/lib/./libG4processes.so
+   #5  0x00007ffff7c67ce1 in G4SteppingManager::DefinePhysicalStepLength() () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4tracking.so
+   #6  0x00007ffff7c69119 in G4SteppingManager::Stepping() () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4tracking.so
+   #7  0x00007ffff7c7cd63 in G4TrackingManager::ProcessOneTrack(G4Track*) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4tracking.so
+   #8  0x00007ffff7cc2e71 in G4EventManager::DoProcessing(G4Event*, std::vector<G4Track*, std::allocator<G4Track*> >*, bool) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4event.so
+   #9  0x00007ffff7e00885 in G4WorkerTaskRunManager::ProcessOneEvent(int) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4run.so
+   #10 0x00007ffff7e00186 in G4WorkerTaskRunManager::DoEventLoop(int, char const*, int) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4run.so
+   #11 0x00007ffff7e00776 in G4WorkerTaskRunManager::DoWork() () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4run.so
+   #12 0x00007ffff7dd26db in std::_Function_handler<std::unique_ptr<std::__future_base::_Result_base, std::__future_base::_Result_base::_Deleter> (), std::__future_base::_Task_setter<std::unique_ptr<std::__future_base::_Result<void>, std::__future_base::_Result_base::_Deleter>, std::__future_base::_Task_state<PTL::TaskGroup<void, void, 0l>::exec<G4TaskRunManager::AddEventTask(int)::{lambda()#1}, , void>(G4TaskRunManager::AddEventTask(int)::{lambda()#1})::{lambda()#1}, std::allocator<int>, void ()>::_M_run()::{lambda()#1}, void> >::_M_invoke(std::_Any_data const&) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4run.so
+   #13 0x00007ffff7dc6769 in std::__future_base::_State_baseV2::_M_do_set(std::function<std::unique_ptr<std::__future_base::_Result_base, std::__future_base::_Result_base::_Deleter> ()>*, bool*) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4run.so
+   #14 0x00007ffff58a95f4 in __pthread_once_slow (once_control=0x55555aa1db18, init_routine=0x7ffff5cedf30 <std::__once_proxy()>) at ./nptl/pthread_once.c:116
+   #15 0x00007ffff58a9669 in ___pthread_once (once_control=<optimized out>, init_routine=<optimized out>) at ./nptl/pthread_once.c:143
+   #16 0x00007ffff7dd09f0 in std::__future_base::_Task_state<PTL::TaskGroup<void, void, 0l>::exec<G4TaskRunManager::AddEventTask(int)::{lambda()#1}, , void>(G4TaskRunManager::AddEventTask(int)::{lambda()#1})::{lambda()#1}, std::allocator<int>, void ()>::_M_run() () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4run.so
+   #17 0x00007ffff798546d in PTL::ThreadPool::execute_thread(PTL::VUserTaskQueue*) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4ptl.so.3
+   #18 0x00007ffff7985e54 in PTL::ThreadPool::start_thread(PTL::ThreadPool*, std::vector<std::shared_ptr<PTL::ThreadData>, std::allocator<std::shared_ptr<PTL::ThreadData> > >*, long) () from <home>/miniforge3/envs/ambiente_fisica/lib/libG4ptl.so.3
+   #19 0x00007ffff5cef5e4 in std::execute_native_thread_routine (__p=0x555555a77cd0) at ../../../../../libstdc++-v3/src/c++11/thread.cc:104
+   #20 0x00007ffff58a3eda in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+   #21 0x00007ffff593770c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+3. Build de diagnóstico local (a16ddff + ação de passo que imprime a cada 1000 passos de uma trilha;
+   nunca versionado). Linhas da trilha 60780:
+   DIAG_STEP id=60780 parent=60778 e- n=1000 Ek_MeV=0.11374416379084 r_mm=723.87727761662 z_mm=-2184.4576330488 dir=(0.44532791178381,0.89536754985949,-4.0557200316735e-05) step_mm=623.32143268418 t_ns=3497.8982993656 len_mm=600944.32729367 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=2000 Ek_MeV=0.11374416379084 r_mm=723.82133612429 z_mm=-2187.7688720284 dir=(0.18135836212229,0.98341707555255,-2.4248002770239e-08) step_mm=595.0891438609 t_ns=7014.5965799698 len_mm=1207483.3724316 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=3000 Ek_MeV=0.11374416379084 r_mm=722.44150354927 z_mm=-2187.7708512075 dir=(-0.068114282271619,-0.99767752533102,-1.4144470397655e-11) step_mm=669.87565498767 t_ns=10540.898902248 len_mm=1815678.8651239 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=4000 Ek_MeV=0.11374416379084 r_mm=722.60077396694 z_mm=-2187.770852325 dir=(0.68532033235092,-0.72824174699507,-7.9029161881836e-15) step_mm=678.1136450047 t_ns=14084.919806946 len_mm=2426930.3527311 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=5000 Ek_MeV=0.11374416379084 r_mm=722.758086513 z_mm=-2187.770852325 dir=(-0.98801390187761,0.15436492378965,-4.4568580207034e-18) step_mm=673.30196163241 t_ns=17625.999780979 len_mm=3037674.606241 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=6000 Ek_MeV=0.11374416379084 r_mm=722.67079000126 z_mm=-2187.770852325 dir=(-0.94577712704708,0.32481629570354,-2.5319976958926e-21) step_mm=680.37072602399 t_ns=21163.376123928 len_mm=3647780.079656 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=7000 Ek_MeV=0.11374416379084 r_mm=722.69163670958 z_mm=-2187.770852325 dir=(0.89684784173645,0.44233917842836,-1.4729272163848e-24) step_mm=678.90612121001 t_ns=24690.758914559 len_mm=4256161.925055 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=8000 Ek_MeV=0.11374416379084 r_mm=721.63619217432 z_mm=-2187.770852325 dir=(0.08844109337366,-0.99608140882303,-8.6645283650768e-28) step_mm=604.821338884 t_ns=28215.494321545 len_mm=4864087.1655877 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=9000 Ek_MeV=0.11374416379084 r_mm=722.79110755265 z_mm=-2187.770852325 dir=(-0.18757609942614,0.98225007351696,-5.068955550189e-31) step_mm=563.55722552912 t_ns=31743.905359478 len_mm=5472646.3569194 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=10000 Ek_MeV=0.11374416379084 r_mm=722.19496552983 z_mm=-2187.770852325 dir=(-0.99757689769977,0.069572503014534,-3.0133942379492e-34) step_mm=538.28791743278 t_ns=35261.98208053 len_mm=6079423.1472053 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=11000 Ek_MeV=0.11374416379084 r_mm=721.61789341338 z_mm=-2187.770852325 dir=(0.31779926978177,-0.94815801643301,-1.7230793984738e-37) step_mm=682.11959561687 t_ns=38796.595816433 len_mm=6689052.1427122 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=12000 Ek_MeV=0.11374416379084 r_mm=721.70769651452 z_mm=-2187.770852325 dir=(-0.92694565908481,-0.3751956091212,-9.489748486081e-41) step_mm=669.1917503582 t_ns=42348.753308906 len_mm=7301706.9802191 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=13000 Ek_MeV=0.11374416379084 r_mm=722.28705553257 z_mm=-2187.770852325 dir=(-0.20597526464079,0.97855719830583,-5.1951295111976e-44) step_mm=642.53868997861 t_ns=45898.459867543 len_mm=7913939.0953454 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=14000 Ek_MeV=0.11374416379084 r_mm=721.48744065818 z_mm=-2187.770852325 dir=(0.92458408122798,-0.38097805283219,-2.9184315071135e-47) step_mm=652.52310235495 t_ns=49445.117834539 len_mm=8525645.4076548 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=15000 Ek_MeV=0.11374416379084 r_mm=720.85141983968 z_mm=-2187.770852325 dir=(0.10321571975336,-0.99465899442764,-1.6519851212455e-50) step_mm=550.40458055652 t_ns=52986.887499872 len_mm=9136508.6149869 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=16000 Ek_MeV=0.11374416379084 r_mm=720.53455781085 z_mm=-2187.770852325 dir=(0.56616456355365,-0.82429223396566,-9.4010704840565e-54) step_mm=678.39952710506 t_ns=56526.220873774 len_mm=9746951.6253729 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=17000 Ek_MeV=0.11374416379084 r_mm=720.17514227274 z_mm=-2187.770852325 dir=(-0.66659258724326,-0.74542224452476,-5.3038618818562e-57) step_mm=627.28295820848 t_ns=60070.598978878 len_mm=10358264.720766 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=18000 Ek_MeV=0.11374416379084 r_mm=720.97655362664 z_mm=-2187.770852325 dir=(0.59995391938121,0.80003455839053,-2.9777213895488e-60) step_mm=541.23845336069 t_ns=63614.372400566 len_mm=10969473.523986 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=19000 Ek_MeV=0.11374416379084 r_mm=719.60640401133 z_mm=-2187.770852325 dir=(-0.40989270086825,-0.91213374774478,-1.6772285521894e-63) step_mm=573.88555091253 t_ns=67157.43767583 len_mm=11580560.190355 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=20000 Ek_MeV=0.11374416379084 r_mm=719.40033806955 z_mm=-2187.770852325 dir=(0.16841004108778,-0.98571702737693,-9.3816530610345e-67) step_mm=576.67960409207 t_ns=70703.899177149 len_mm=12192232.617442 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=20001 Ek_MeV=0.11374416379084 r_mm=720.26760247694 z_mm=-2187.770852325 dir=(0.93552784164101,0.3532529653301,-9.3159402518961e-67) step_mm=582.98079556954 t_ns=70707.279285286 len_mm=12192815.598237 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=20002 Ek_MeV=0.11374416379084 r_mm=719.37643611473 z_mm=-2187.770852325 dir=(-0.33153727737946,-0.9434421199564,-9.2554625487819e-67) step_mm=546.41809548343 t_ns=70710.447403797 len_mm=12193362.016333 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=20003 Ek_MeV=0.11374416379084 r_mm=720.27200537192 z_mm=-2187.770852325 dir=(-0.77218480103272,0.63539801152825,-9.1857466450264e-67) step_mm=618.69597028301 t_ns=70714.034587627 len_mm=12193980.712303 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=20004 Ek_MeV=0.11374416379084 r_mm=719.56675061047 z_mm=-2187.770852325 dir=(0.63304897301873,-0.77411174759199,-9.1094303793429e-67) step_mm=670.98950215367 t_ns=70717.924968053 len_mm=12194651.701805 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=20005 Ek_MeV=0.11374416379084 r_mm=719.59290664014 z_mm=-2187.770852325 dir=(-0.8741416489279,-0.48567105906118,-9.0493468030397e-67) step_mm=554.31344317067 t_ns=70721.138863593 len_mm=12195206.015248 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=20006 Ek_MeV=0.11374416379084 r_mm=719.96735771647 z_mm=-2187.770852325 dir=(-0.98637427936452,0.1645168107159,-8.9749700500969e-67) step_mm=665.00642086597 t_ns=70724.994554263 len_mm=12195871.021669 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=20007 Ek_MeV=0.11374416379084 r_mm=719.50847714705 z_mm=-2187.770852325 dir=(0.53319386731772,-0.84599308499229,-8.8989411867458e-67) step_mm=681.99408237855 t_ns=70728.94873897 len_mm=12196553.015752 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=20008 Ek_MeV=0.11374416379084 r_mm=720.32569974002 z_mm=-2187.770852325 dir=(0.87997791815477,0.47501459299689,-8.8395232964145e-67) step_mm=560.0678655522 t_ns=70732.195998509 len_mm=12197113.083617 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=20009 Ek_MeV=0.11374416379084 r_mm=719.99080239162 z_mm=-2187.770852325 dir=(0.99400265412571,-0.10935594904272,-8.781583664123e-67) step_mm=551.21410586278 t_ns=70735.391924169 len_mm=12197664.297723 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+   DIAG_STEP id=60780 parent=60778 e- n=20010 Ek_MeV=0.11374416379084 r_mm=720.16158306764 z_mm=-2187.770852325 dir=(-0.87968372827592,0.47555918475683,-8.7256404225792e-67) step_mm=538.07778074701 t_ns=70738.511685743 len_mm=12198202.375504 pre=SolenoidPhysical post=SolenoidPhysical proc=Transportation
+
+4. Build com o corte (a41ffea) no mesmo BC:
+   Corte de tempo no campo: partículas carregadas em volume com campo são mortas com tempo global > 10000 ns
+   G4WT0 > [BC 106] corte de tempo no campo: 1 partículas carregadas mortas após 10000 ns, energia cinética 0.1137441637908424 MeV

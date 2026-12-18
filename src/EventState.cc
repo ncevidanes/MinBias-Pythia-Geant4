@@ -34,6 +34,8 @@ void EventState::Reset(const int eventIdValue, const int bcidValue) {
   geant4TransportSeed = 0;
   timeWindowDiscardedMeV = 0.0;
   timeWindowDiscardedSteps = 0;
+  fieldTimeCutTracks = 0;
+  fieldTimeCutEnergyMeV = 0.0;
   deposits.clear();
 }
 

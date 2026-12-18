@@ -82,6 +82,19 @@ void EventAction::EndOfEventAction(const G4Event* event) {
          << " MeV em " << state.timeWindowDiscardedSteps << " passos";
     G4cout << line.str() << G4endl;
   }
+  // O corte de tempo no campo só sai nos BCs em que matou alguma partícula.
+  if (configuration_.HasSolenoid()) {
+    const EventState& state = EventState::Instance();
+    if (state.fieldTimeCutTracks > 0) {
+      std::ostringstream line;
+      line << std::setprecision(17) << "[BC " << state.bcid
+           << "] corte de tempo no campo: " << state.fieldTimeCutTracks
+           << " partículas carregadas mortas após "
+           << Configuration::kFieldMaxTimeNs << " ns, energia cinética "
+           << state.fieldTimeCutEnergyMeV << " MeV";
+      G4cout << line.str() << G4endl;
+    }
+  }
   if (Interruption::Requested()) {
     auto* runManager =
         G4RunManager::GetRunManager();

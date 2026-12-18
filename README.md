@@ -169,6 +169,13 @@ da execução imprime o X0 do material e a espessura em X0. Um nome de
 material que o Geant4 não conhece só é recusado no início da simulação, não
 no dry run.
 
+Com o solenoide ligado, uma partícula carregada num volume com campo é
+morta quando o tempo global passa de 10000 ns (PR 18.4a). Sem isso, um
+elétron de baixa energia com momento quase todo transversal pode girar no
+vácuo do solenoide sem fim, e o Geant4 não o trata como looper. O corte é
+fixo, sem chave. O log imprime uma linha por BC com o número de partículas
+mortas e a energia cinética delas; com o solenoide desligado, nada muda.
+
 Valores de referência do ATLAS, de ATLAS Collaboration, *The ATLAS
 Experiment at the CERN Large Hadron Collider*, JINST 3 (2008) S08003:
 

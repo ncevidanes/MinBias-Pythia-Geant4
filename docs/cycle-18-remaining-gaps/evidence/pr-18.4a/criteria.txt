@@ -1,0 +1,41 @@
+# Critérios de aceite do PR 18.4a (corte de tempo no campo do solenoide)
+# Fixados antes de rodar. Se um critério se mostrar mal escolhido depois de
+# ver os dados, o PR registra a falha e leva a decisão ao responsável.
+
+Problema: na campanha do PR 18.5 (campo de 2 T e G4_Al), o BC 106 do ponto
+e- 100 GeV eta 0.7, semente 1714, trava: um e- de 0,114 MeV com pz ~ 0 gira
+no vácuo do volume do solenoide sem fim (build de diagnóstico: 20000 passos,
+12 km, 70 us, r ~ 720 mm). O Geant4 não o trata como looper.
+
+Decisões do responsável (2026-12-18):
+- ação de passo que mata partícula carregada em volume com campo quando o
+  tempo global passa de 10000 ns, o corte que FTFP_BERT_ATL já aplica a
+  nêutrons; fixo, sem chave;
+- registrada só com o solenoide ligado; conta as partículas mortas e a
+  energia cinética delas, por BC, só no log.
+
+Referência A = a16ddff (master). Candidato B = head do PR. Mesmo worktree,
+mesma máquina, como no Ciclo 15.
+
+Solenoide desligado (C1 a C5 do Ciclo 15):
+- F1: C1, C2, C4, C5: compare_root.C A contra B com exclusões
+  git_commit,git_describe: COMPARE_RESULT=PASS nos quatro.
+- F2: manifestos de C1, C2, C4, C5 idênticos entre A e B fora de git_commit
+  e git_describe.
+- F3: C3 (--threads 2) em B contra o C2 de A por chave (compare_keyed.py,
+  exclusões git_commit,git_describe,threads,normalized_config): PASS.
+- F4: audit_root.C com AUDIT_RESULT=PASS em todos os arquivos de A e de B.
+- F5: os logs de C1 a C5 de B não têm linha "corte de tempo".
+
+Solenoide ligado, evidence/pr-18.4a/single_particle_material.conf, 1 thread:
+- F6: pontos sem corte. e- 10 GeV eta 0.7 semente 1708 e pi+ 10 GeV eta 0.2
+  semente 1722, phi 0.3, 400 eventos, em A e em B. PASS se o log de B não
+  tem linha "corte de tempo" por BC e compare_root.C A contra B dá PASS com
+  as exclusões git_commit,git_describe. Se o log de B tiver corte, o par é
+  relatado e não conta como PASS.
+- F7: o caso que travava. e- 100 GeV eta 0.7, semente 1714, BC 106, 1
+  evento, em B: termina em menos de 300 s, com uma linha "corte de tempo"
+  para o BC 106. A não é rodado nesse caso (trava).
+
+- F8: CTest completo, 45/45 (os testes novos entram em configuration e
+  event_state_behavior).

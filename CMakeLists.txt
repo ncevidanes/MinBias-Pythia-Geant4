@@ -189,6 +189,7 @@ add_executable(
   src/RootOutput.cc
   src/RunAction.cc
   src/Sampling.cc
+  src/SteppingAction.cc
   src/TrackingAction.cc
 )
 

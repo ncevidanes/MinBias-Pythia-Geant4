@@ -1,0 +1,9 @@
+== B c1: 0 linhas de corte por BC, 0 linha de início
+== B c2: 0 linhas de corte por BC, 0 linha de início
+== B c3: 0 linhas de corte por BC, 0 linha de início (primeira execução, saída acc-c3.root; ver c3-rerun abaixo)
+== B c4: 0 linhas de corte por BC, 0 linha de início
+== B c5: 0 linhas de corte por BC, 0 linha de início
+== B f6e: 0 linhas de corte por BC, 1 linha de início
+== B f6p: 0 linhas de corte por BC, 1 linha de início
+== B f7: 1 linhas de corte por BC, 1 linha de início
+G4WT0 > [BC 106] corte de tempo no campo: 1 partículas carregadas mortas após 10000 ns, energia cinética 0.1137441637908424 MeV
