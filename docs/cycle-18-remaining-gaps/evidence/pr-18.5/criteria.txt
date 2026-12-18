@@ -1,0 +1,37 @@
+# Critério de aceite do PR 18.5 (calibração com material), fixado antes da campanha.
+# Base: master a16ddff2694c3ab859cee4e22a515f987d60f688. Decisões (2026-12-18):
+# G4_Al, 1,9 X0, raio interno 1250 mm (fora do campo); critério do simulador
+# por git diff contra a16ddff no lugar do sha256sum -c da revisão 2, que já
+# falha em seis arquivos depois dos PRs 18.3 e 18.4.
+
+M1 simulador intacto: git diff a16ddff..HEAD vazio em src/, include/, app/,
+   config/production.conf, config/pythia_minbias.cmnd e config/calibration.csv.
+
+M2 campanha: o procedimento do PR 17.2 (pdg 11 e 211; E 1, 3, 10, 30 e 100 GeV;
+   eta 0.2, 0.7 e 1.2; phi 0.3; 400 eventos; 2 threads; sementes 1701 a 1730)
+   com evidence/pr-18.5/single_particle_material.conf, no build de a16ddff.
+   PASS se os 30 pontos terminam com código 0 e cada log tem:
+   - "Material à frente: G4_Al, X0 = 88.9632 mm" e espessura em X0 com
+     |t/X0 - 1.9| <= 0.001;
+   - upstream_in_field = false e solenoid_field_tesla = 2;
+   - nenhuma linha "Overlap is detected".
+
+M3 constantes: scripts/calibration_constants.py --tile-reference-gev 10 sobre
+   os 30 arquivos, gerando config/calibration-material.csv e
+   config/calibration-material-points.csv, com CALIBRATION_CONSTANTS_RESULT=PASS
+   e 30 pontos com 400 eventos.
+
+M4 fechamento, como no PR 17.2: minbias calibrate --table
+   config/calibration-material.csv nos 30 arquivos (30 CALIBRATE_RESULT=PASS) e
+   closure_check.py do PR 17.2:
+   - edep_calibrated_mev = edep_mev * c em todas as linhas (diferença máxima 0);
+   - pi+ de 10 GeV, média dos 3 eta: |resposta - 1| <= 2 sigma;
+   - elétrons, média dos 15 pontos: igual à prevista pela tabela por ponto a
+     1e-6 (não é 1 por construção, como no PR 17.2).
+
+M5 diferença para config/calibration.csv: razão das duas constantes e c_LAr
+   por ponto com e sem material, registradas; sem limiar.
+
+M6 CTest completo: 45/45.
+
+Uma falha é relatada e decidida antes de qualquer mudança neste critério.
