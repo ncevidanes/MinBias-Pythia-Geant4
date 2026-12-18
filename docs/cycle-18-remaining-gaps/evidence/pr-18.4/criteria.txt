@@ -1,0 +1,75 @@
+# Critérios de aceite do PR 18.4 (lacuna 3, região luminosa)
+# Fixados antes de rodar, segundo docs/cycle-18-remaining-gaps/plan.md, seção 6.
+# Se um critério se mostrar mal escolhido depois de ver os dados, o PR
+# registra a falha e leva a decisão ao responsável antes de qualquer critério novo.
+
+Decisões do responsável (2026-12-17):
+- correlação z-t por um coeficiente rho (beam_zt_correlation) aplicado aos
+  dois sorteios gaussianos existentes, sem sorteio novo;
+- o vértice de cada interação vai só para o log; o esquema continua 4;
+- ângulo como meio-ângulo, beam_half_crossing_angle_urad, mais
+  beam_crossing_plane = x ou y, as duas chaves só juntas;
+- valores de referência do ATLAS no README com fonte (sources.txt).
+
+Referência A = bbca563. Candidato B = head do PR. Mesmo worktree, mesma
+máquina, como no Ciclo 15 (docs/cycle-15-reorganization/contract.md).
+
+Chaves desligadas (C1 a C5 do Ciclo 15):
+- K1: C1, C2, C4, C5: compare_root.C A contra B com exclusões
+  git_commit,git_describe: COMPARE_RESULT=PASS nos quatro.
+- K2: manifestos de C1, C2, C4, C5 idênticos entre A e B (diff -u vazio).
+- K3: C3 (--threads 2) em B contra o C2 de A por chave (compare_keyed.py,
+  exclusões git_commit,git_describe,threads,normalized_config): PASS.
+- K4: audit_root.C com AUDIT_RESULT=PASS em todos os arquivos de A e de B.
+- K5: os logs de C1 a C5 de B não têm linha "região luminosa".
+
+Chaves ligadas, em B, config/production.conf com --events 20 --mu 50
+(BCIDs 0 a 19), generator_audit = true e:
+  beam_sigma_x_mm = 0.0065    beam_sigma_y_mm = 0.0065
+  beam_sigma_z_mm = 33        beam_sigma_t_ns = 0.15
+  beam_mean_x_mm = -0.75      beam_mean_y_mm = -0.62
+  beam_mean_z_mm = 3          beam_mean_t_ns = 0.5
+  beam_zt_correlation = 0.5
+Execução L: com beam_half_crossing_angle_urad = 160 e beam_crossing_plane = y.
+Execução L0: as mesmas chaves, sem as duas do cruzamento.
+sigma_x, sigma_y, sigma_z e o centro seguem a leitura dos gráficos de 2024
+(sources.txt); sigma_t, mean_t e rho são valores de teste, sem fonte.
+N = número de linhas "região luminosa" do log de L.
+
+- L1, centro:
+  - N igual à soma de generated_interactions da árvore events de L, e as
+    linhas cobrem os BCIDs 0 a 19;
+  - para x, y, z e t: |média amostral - centro| <= 3 sigma / sqrt(N);
+  - para x, y, z e t: |desvio padrão amostral - sigma| <= 3 sigma / sqrt(2N)
+    (o rho não pode mudar o sigma_t marginal).
+- L2, correlação z-t: coeficiente amostral r de (z, t) do log de L com
+  |r - 0.5| <= 3 (1 - 0.5^2) / sqrt(N).
+- L3, cruzamento (L contra L0; o boost não consome número aleatório, então
+  os eventos do PYTHIA são os mesmos):
+  - o beta é o mesmo em todas as linhas do log de L e |beta / sin(160e-6) - 1|
+    <= 1e-7; em L0 o beta das linhas é 0;
+  - as árvores generator de L e L0 têm as mesmas linhas, na mesma ordem, com
+    bcid, subevent, index, pdg e status iguais;
+  - para cada linha, (px, py, pz, E) de L igual ao boost de beta em y aplicado
+    à mesma linha de L0, com |diferença| <= 1e-12 E_L0 + 1e-15 GeV por
+    componente; o mesmo para (x, y, z, t) de produção, com
+    |diferença| <= 1e-12 (|y| + |t|) + 1e-15 mm;
+  - por interação, a soma de (px, py, pz, E) das partículas finais de L igual
+    a (0, gamma beta sqrt(s), 0, gamma sqrt(s)), sqrt(s) = 14000 GeV, com
+    |diferença| <= 1e-8 sqrt(s) por componente (folga para o resíduo de
+    conservação do próprio PYTHIA).
+- L4, configurações recusadas em dry run, cada uma com mensagem própria:
+  beam_mean_x_mm nan; beam_mean_t_ns inf; beam_zt_correlation 1.5;
+  beam_zt_correlation 0.5 com sigma_z e sigma_t nulos; ângulo sem plano;
+  plano sem ângulo; plano z; ângulo 2e6 microrad; ângulo com
+  generator_mode = single_particle; beam_zt_correlation não numérico. Uma
+  configuração válida com todas as chaves passa no mesmo dry run.
+
+As 8 comparações de L1 e a de L2 usam 3 desvios padrão; a chance de alguma
+falhar por flutuação, com o modelo certo, é da ordem de 2 a 3 %.
+
+Testes:
+- T1: CTest sem falhas, com a contagem declarada no PR.
+- T2: inventário da revisão 2: os arquivos alterados do contrato são
+  declarados; config/production.conf e config/pythia_minbias.cmnd mantêm o
+  sha256.

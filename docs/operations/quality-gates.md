@@ -310,11 +310,11 @@ COVERAGE_ENFORCE_BASELINE=1
 The canonical baseline identifier is:
 
 ```text
-cycle-18.3
+cycle-18.4
 ```
 
 It derives from `cycle-13.6F2-R1A-R1`; the global counts changed in PRs
-15.7, 17.3, 17.4, 18.1 and 18.3 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
+15.7, 17.3, 17.4, 18.1, 18.3 and 18.4 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
 
 The baseline expects:
 
@@ -322,12 +322,12 @@ The baseline expects:
 CTest count: 45
 
 global lines:
-  total:    2267
-  executed: 1184
+  total:    2349
+  executed: 1242
 
 global branches:
-  total: 4877
-  taken: 1630
+  total: 5167
+  taken: 1741
 ```
 
 The coverage baseline also records selected component-level line and
@@ -539,7 +539,14 @@ not reached by any test; `src/EventState.cc` went from 65/65 to 67/67
 lines with the two new counters reset in `Reset`, branches unchanged at
 16/23. Global lines went from 1161/2226 to 1184/2267 and branches from
 1580/4737 to 1630/4877; the EventState component count changed as above
-and the other component counts did not change.
+and the other component counts did not change. PR 18.4 added the optional
+luminous region (beam centre, z-t correlation and crossing angle):
+`src/Configuration.cc` went from 438/488 to 496/550 lines and from
+1007/2286 to 1118/2510 branches, exercised by the new `configuration_test`
+cases; `src/PrimaryGeneratorAction.cc` (0/169 to 0/189 lines, 0/82 to
+0/148 branches) is not reached by any test. Global lines went from
+1184/2267 to 1242/2349 and branches from 1630/4877 to 1741/5167; the
+component counts did not change.
 
 Current structural expectations are:
 
@@ -550,8 +557,8 @@ lightweight C++ tests:             12
 lightweight Python tests:          16
 lightweight total tests:           28
 clang-tidy translation units:      20
-coverage global lines:      1184/2267
-coverage global branches:   1630/4877
+coverage global lines:      1242/2349
+coverage global branches:   1741/5167
 ```
 
 These values are intentionally explicit.

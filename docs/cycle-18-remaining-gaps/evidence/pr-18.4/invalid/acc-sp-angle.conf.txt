@@ -1,0 +1,30 @@
+# Fonte unitária para validar transporte e resposta da geometria simplificada.
+generator_mode = single_particle
+
+events = 10
+first_bcid = 0
+threads = 1
+seed_base = 512
+
+single_particle_pdg = 11
+single_particle_kinetic_energy_gev = 10.0
+single_particle_eta = 0.0
+single_particle_phi = 0.0
+
+physics_list = FTFP_BERT_ATL
+production_cut_mm = 1.0
+
+beam_sigma_x_mm = 0.0
+beam_sigma_y_mm = 0.0
+beam_sigma_z_mm = 0.0
+beam_sigma_t_ns = 0.0
+
+max_abs_eta = 1.8
+transport_neutrinos = false
+generator_audit = true
+check_overlaps = true
+print_every = 1
+
+output = ../outputs/single_electron_10gev.root
+beam_half_crossing_angle_urad = 160
+beam_crossing_plane = y

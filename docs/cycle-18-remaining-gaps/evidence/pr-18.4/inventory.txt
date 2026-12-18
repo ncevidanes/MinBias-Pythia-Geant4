@@ -1,0 +1,20 @@
+config/production.conf: OK
+config/pythia_minbias.cmnd: OK
+include/Configuration.hh: FAILED
+include/SeedPolicy.hh: OK
+include/StableRandom.hh: OK
+include/RootSchema.hh: OK
+include/ParticleDecision.hh: OK
+include/EventState.hh: FAILED
+include/CellSegmentation.hh: OK
+include/Sampling.hh: OK
+include/RootOutput.hh: OK
+src/Configuration.cc: FAILED
+src/PrimaryGeneratorAction.cc: FAILED
+src/EventAction.cc: FAILED
+src/RootOutput.cc: OK
+src/CellSegmentation.cc: OK
+src/Sampling.cc: OK
+src/DetectorConstruction.cc: FAILED
+app/main.cc: OK
+sha256sum: WARNING: 6 computed checksums did NOT match

@@ -1,0 +1,175 @@
+Dec 17 18:02:48 <host> kernel: ACPI Error: Needed [Integer/String/Buffer], found [Reference] 00000000a783c2c4 (20251212/exresop-388)
+Dec 17 18:02:48 <host> kernel: ACPI Error: AE_AML_OPERAND_TYPE, While resolving operands for [Add] (20251212/dswexec-433)
+Dec 17 18:02:48 <host> kernel: 
+Dec 17 18:02:48 <host> kernel: 
+                                    Initialized Local Variables for Method [_FST]:
+Dec 17 18:02:48 <host> kernel:   Local0: 00000000f2492c35 <Obj>           Integer 0000000000000002
+Dec 17 18:02:48 <host> kernel:   Local1: 00000000a783c2c4 [Index] 00000000bcc00be5 Integer 0000000000001144
+Dec 17 18:02:48 <host> kernel: 
+Dec 17 18:02:48 <host> kernel: No Arguments are initialized for method [_FST]
+Dec 17 18:02:48 <host> kernel: 
+Dec 17 18:02:48 <host> kernel: ACPI Error: Aborting method \_SB.PC00.LPCB.FAN0._FST due to previous error (AE_AML_OPERAND_TYPE) (20251212/psparse-543)
+Dec 17 18:02:48 <host> kernel: acpi-fan PNP0C0B:00: Error retrieving current fan status: -5
+Dec 17 18:03:00 <host> kernel: usb 2-3: USB disconnect, device number 12
+Dec 17 18:03:00 <host> kernel: EXT4-fs (sda2): shut down requested (2)
+Dec 17 18:03:00 <host> kernel: Aborting journal on device sda2-8.
+Dec 17 18:03:00 <host> kernel: blk_print_req_error: 48 callbacks suppressed
+Dec 17 18:03:00 <host> kernel: device offline error, dev sda, sector 973750312 op 0x1:(WRITE) flags 0x809800 phys_seg 1 prio class 2
+Dec 17 18:03:00 <host> kernel: buffer_io_error: 82 callbacks suppressed
+Dec 17 18:03:00 <host> kernel: Buffer I/O error on dev sda2, logical block 121667584, lost sync page write
+Dec 17 18:03:00 <host> kernel: JBD2: I/O error when updating journal superblock for sda2-8.
+Dec 17 18:03:00 <host> kernel: EXT4-fs (sda2): unmounting filesystem c4c72112-ff11-4e8d-8a98-e6d7978001d3.
+Dec 17 18:03:02 <host> kernel: usb 2-3: new SuperSpeed USB device number 13 using xhci_hcd
+Dec 17 18:03:02 <host> kernel: usb 2-3: New USB device found, idVendor=04e8, idProduct=61b6, bcdDevice=13.01
+Dec 17 18:03:02 <host> kernel: usb 2-3: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+Dec 17 18:03:02 <host> kernel: usb 2-3: Product: Samsung M3 Portable
+Dec 17 18:03:02 <host> kernel: usb 2-3: Manufacturer: Samsung M3 Portable
+Dec 17 18:03:02 <host> kernel: usb 2-3: SerialNumber: 03B67DF5130000A9
+Dec 17 18:03:02 <host> kernel: usb-storage 2-3:1.0: USB Mass Storage device detected
+Dec 17 18:03:02 <host> kernel: scsi host2: usb-storage 2-3:1.0
+Dec 17 18:03:03 <host> kernel: scsi 2:0:0:0: Direct-Access     Samsung  M3 Portable      1301 PQ: 0 ANSI: 6
+Dec 17 18:03:03 <host> kernel: sd 2:0:0:0: Attached scsi generic sg0 type 0
+Dec 17 18:03:05 <host> kernel: sd 2:0:0:0: [sda] 1953525168 512-byte logical blocks: (1.00 TB/932 GiB)
+Dec 17 18:03:05 <host> kernel: sd 2:0:0:0: [sda] Write Protect is off
+Dec 17 18:03:05 <host> kernel: sd 2:0:0:0: [sda] Mode Sense: 33 00 00 08
+Dec 17 18:03:05 <host> kernel: sd 2:0:0:0: [sda] No Caching mode page found
+Dec 17 18:03:05 <host> kernel: sd 2:0:0:0: [sda] Assuming drive cache: write through
+Dec 17 18:03:05 <host> kernel:  sda: sda1 sda2 sda3
+Dec 17 18:03:05 <host> kernel: sd 2:0:0:0: [sda] Attached SCSI disk
+Dec 17 18:33:52 <host> kernel: ACPI Error: Needed [Integer/String/Buffer], found [Reference] 00000000c9b6592e (20251212/exresop-388)
+Dec 17 18:33:52 <host> kernel: ACPI Error: AE_AML_OPERAND_TYPE, While resolving operands for [Add] (20251212/dswexec-433)
+Dec 17 18:33:52 <host> kernel: 
+Dec 17 18:33:52 <host> kernel: 
+                                    Initialized Local Variables for Method [_FST]:
+Dec 17 18:33:52 <host> kernel:   Local0: 00000000a1778087 <Obj>           Integer 0000000000000002
+Dec 17 18:33:52 <host> kernel:   Local1: 00000000c9b6592e [Index] 00000000bcc00be5 Integer 0000000000001144
+Dec 17 18:33:52 <host> kernel: 
+Dec 17 18:33:52 <host> kernel: No Arguments are initialized for method [_FST]
+Dec 17 18:33:52 <host> kernel: 
+Dec 17 18:33:52 <host> kernel: ACPI Error: Aborting method \_SB.PC00.LPCB.FAN0._FST due to previous error (AE_AML_OPERAND_TYPE) (20251212/psparse-543)
+Dec 17 18:33:52 <host> kernel: acpi-fan PNP0C0B:00: Error retrieving current fan status: -5
+Dec 17 18:37:34 <host> kernel: ACPI Error: Needed [Integer/String/Buffer], found [Reference] 00000000ccfa9462 (20251212/exresop-388)
+Dec 17 18:37:34 <host> kernel: ACPI Error: AE_AML_OPERAND_TYPE, While resolving operands for [Add] (20251212/dswexec-433)
+Dec 17 18:37:34 <host> kernel: 
+Dec 17 18:37:34 <host> kernel: 
+                                    Initialized Local Variables for Method [_FST]:
+Dec 17 18:37:34 <host> kernel:   Local0: 00000000cc1cf510 <Obj>           Integer 0000000000000003
+Dec 17 18:37:34 <host> kernel:   Local1: 00000000ccfa9462 [Index] 0000000075148c7a Integer 000000000000127A
+Dec 17 18:37:34 <host> kernel: 
+Dec 17 18:37:34 <host> kernel: No Arguments are initialized for method [_FST]
+Dec 17 18:37:34 <host> kernel: 
+Dec 17 18:37:34 <host> kernel: ACPI Error: Aborting method \_SB.PC00.LPCB.FAN0._FST due to previous error (AE_AML_OPERAND_TYPE) (20251212/psparse-543)
+Dec 17 18:37:34 <host> kernel: acpi-fan PNP0C0B:00: Error retrieving current fan status: -5
+Dec 17 18:42:44 <host> kernel: ACPI Error: Needed [Integer/String/Buffer], found [Reference] 000000004cbc98ec (20251212/exresop-388)
+Dec 17 18:42:44 <host> kernel: ACPI Error: AE_AML_OPERAND_TYPE, While resolving operands for [Add] (20251212/dswexec-433)
+Dec 17 18:42:44 <host> kernel: 
+Dec 17 18:42:44 <host> kernel: 
+                                    Initialized Local Variables for Method [_FST]:
+Dec 17 18:42:44 <host> kernel:   Local0: 000000005987ba62 <Obj>           Integer 0000000000000002
+Dec 17 18:42:44 <host> kernel:   Local1: 000000004cbc98ec [Index] 00000000bcc00be5 Integer 0000000000001144
+Dec 17 18:42:44 <host> kernel: 
+Dec 17 18:42:44 <host> kernel: No Arguments are initialized for method [_FST]
+Dec 17 18:42:44 <host> kernel: 
+Dec 17 18:42:44 <host> kernel: ACPI Error: Aborting method \_SB.PC00.LPCB.FAN0._FST due to previous error (AE_AML_OPERAND_TYPE) (20251212/psparse-543)
+Dec 17 18:42:44 <host> kernel: acpi-fan PNP0C0B:00: Error retrieving current fan status: -5
+Dec 17 19:13:43 <host> kernel: ACPI Error: Needed [Integer/String/Buffer], found [Reference] 0000000096d91dcf (20251212/exresop-388)
+Dec 17 19:13:43 <host> kernel: ACPI Error: AE_AML_OPERAND_TYPE, While resolving operands for [Add] (20251212/dswexec-433)
+Dec 17 19:13:43 <host> kernel: 
+Dec 17 19:13:43 <host> kernel: 
+                                    Initialized Local Variables for Method [_FST]:
+Dec 17 19:13:43 <host> kernel:   Local0: 000000005d04b59c <Obj>           Integer 0000000000000003
+Dec 17 19:13:43 <host> kernel:   Local1: 0000000096d91dcf [Index] 0000000075148c7a Integer 000000000000127A
+Dec 17 19:13:43 <host> kernel: 
+Dec 17 19:13:43 <host> kernel: No Arguments are initialized for method [_FST]
+Dec 17 19:13:43 <host> kernel: 
+Dec 17 19:13:43 <host> kernel: ACPI Error: Aborting method \_SB.PC00.LPCB.FAN0._FST due to previous error (AE_AML_OPERAND_TYPE) (20251212/psparse-543)
+Dec 17 19:13:43 <host> kernel: acpi-fan PNP0C0B:00: Error retrieving current fan status: -5
+Dec 17 19:21:26 <host> kernel: audit: type=1400 audit(1797546086.594:194927): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cpu.max" pid=566873 comm="blocking-7" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+Dec 17 19:21:26 <host> kernel: audit: type=1400 audit(1797546086.594:194928): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/cpu.max" pid=566873 comm="blocking-7" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:21:26 <host> kernel: audit: type=1400 audit(1797546086.594:194929): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/cpu.max" pid=566873 comm="blocking-7" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:21:26 <host> kernel: audit: type=1400 audit(1797546086.594:194930): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/cpu.max" pid=566873 comm="blocking-7" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:21:26 <host> kernel: audit: type=1400 audit(1797546086.606:194931): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cpu.max" pid=566873 comm="blocking-7" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+Dec 17 19:21:26 <host> kernel: audit: type=1400 audit(1797546086.606:194932): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/cpu.max" pid=566873 comm="blocking-7" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:21:26 <host> kernel: audit: type=1400 audit(1797546086.606:194933): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/cpu.max" pid=566873 comm="blocking-7" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:21:26 <host> kernel: audit: type=1400 audit(1797546086.606:194934): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/cpu.max" pid=566873 comm="blocking-7" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:21:26 <host> kernel: audit: type=1400 audit(1797546086.620:194935): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cpu.max" pid=566873 comm="blocking-7" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+Dec 17 19:21:26 <host> kernel: audit: type=1400 audit(1797546086.620:194936): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/cpu.max" pid=566873 comm="blocking-7" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:21:33 <host> kernel: usblp1: removed
+Dec 17 19:21:33 <host> kernel: kauditd_printk_skb: 63 callbacks suppressed
+Dec 17 19:21:33 <host> kernel: audit: type=1107 audit(1797546093.989:195000): pid=2526 uid=996 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/ColorManager" interface="org.freedesktop.ColorManager" member="DeviceRemoved" name=":1.24" mask="receive" pid=566873 label="snap.firefox.firefox" peer_pid=2972 peer_label="unconfined"
+                                     exe="/usr/bin/dbus-daemon" sauid=996 hostname=? addr=? terminal=?'
+Dec 17 19:21:34 <host> kernel: audit: type=1107 audit(1797546094.007:195001): pid=2526 uid=996 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/ColorManager" interface="org.freedesktop.ColorManager" member="DeviceAdded" name=":1.24" mask="receive" pid=566873 label="snap.firefox.firefox" peer_pid=2972 peer_label="unconfined"
+                                     exe="/usr/bin/dbus-daemon" sauid=996 hostname=? addr=? terminal=?'
+Dec 17 19:21:36 <host> kernel: audit: type=1107 audit(1797546096.034:195002): pid=2526 uid=996 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/ColorManager" interface="org.freedesktop.ColorManager" member="DeviceRemoved" name=":1.24" mask="receive" pid=566873 label="snap.firefox.firefox" peer_pid=2972 peer_label="unconfined"
+                                     exe="/usr/bin/dbus-daemon" sauid=996 hostname=? addr=? terminal=?'
+Dec 17 19:21:36 <host> kernel: audit: type=1107 audit(1797546096.038:195003): pid=2526 uid=996 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/ColorManager" interface="org.freedesktop.ColorManager" member="DeviceAdded" name=":1.24" mask="receive" pid=566873 label="snap.firefox.firefox" peer_pid=2972 peer_label="unconfined"
+                                     exe="/usr/bin/dbus-daemon" sauid=996 hostname=? addr=? terminal=?'
+Dec 17 19:22:13 <host> kernel: audit: type=1400 audit(1797546133.846:195004): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cpu.max" pid=566873 comm="blocking-9" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+Dec 17 19:22:13 <host> kernel: audit: type=1400 audit(1797546133.846:195005): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/cpu.max" pid=566873 comm="blocking-9" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:22:13 <host> kernel: audit: type=1400 audit(1797546133.846:195006): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/cpu.max" pid=566873 comm="blocking-9" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:22:13 <host> kernel: audit: type=1400 audit(1797546133.846:195007): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/cpu.max" pid=566873 comm="blocking-9" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:22:13 <host> kernel: audit: type=1400 audit(1797546133.854:195008): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cpu.max" pid=566873 comm="blocking-9" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+Dec 17 19:22:13 <host> kernel: audit: type=1400 audit(1797546133.854:195009): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/cpu.max" pid=566873 comm="blocking-9" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:22:13 <host> kernel: audit: type=1400 audit(1797546133.854:195010): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/cpu.max" pid=566873 comm="blocking-9" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:22:13 <host> kernel: audit: type=1400 audit(1797546133.854:195011): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/cpu.max" pid=566873 comm="blocking-9" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 17 19:22:13 <host> kernel: audit: type=1107 audit(1797546133.915:195012): pid=2526 uid=996 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_method_call"  bus="system" path="/org/freedesktop/ColorManager" interface="org.freedesktop.ColorManager" member="FindDeviceById" mask="send" name=":1.24" pid=566873 label="snap.firefox.firefox" peer_pid=2972 peer_label="unconfined"
+                                     exe="/usr/bin/dbus-daemon" sauid=996 hostname=? addr=? terminal=?'
+Dec 17 19:22:14 <host> kernel: audit: type=1400 audit(1797546134.046:195013): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/cpu.max" pid=566873 comm="blocking-9" requested_mask="r" denied_mask="r" fsuid=1000 ouid=1000
+Dec 17 19:26:06 <host> kernel: EXT4-fs (sda2): recovery complete
+Dec 17 19:26:06 <host> kernel: EXT4-fs (sda2): mounted filesystem c4c72112-ff11-4e8d-8a98-e6d7978001d3 r/w with ordered data mode. Quota mode: none.
+Dec 17 19:38:10 <host> kernel: usb 2-3: USB disconnect, device number 13
+Dec 17 19:38:10 <host> kernel: device offline error, dev sda, sector 1234939704 op 0x1:(WRITE) flags 0x0 phys_seg 1 prio class 2
+Dec 17 19:38:10 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60715306 starting block 154367463)
+Dec 17 19:38:10 <host> kernel: buffer_io_error: 57 callbacks suppressed
+Dec 17 19:38:10 <host> kernel: Buffer I/O error on device sda2, logical block 154316258
+Dec 17 19:38:10 <host> kernel: device offline error, dev sda, sector 1234939712 op 0x1:(WRITE) flags 0x4000 phys_seg 188 prio class 2
+Dec 17 19:38:10 <host> kernel: device offline error, dev sda, sector 1234941760 op 0x1:(WRITE) flags 0x4000 phys_seg 68 prio class 2
+Dec 17 19:38:10 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60715306 starting block 154367720)
+Dec 17 19:38:10 <host> kernel: device offline error, dev sda, sector 1234942568 op 0x1:(WRITE) flags 0x0 phys_seg 131 prio class 2
+Dec 17 19:38:10 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60715306 starting block 154367821)
+Dec 17 19:38:10 <host> kernel: device offline error, dev sda, sector 1234944040 op 0x1:(WRITE) flags 0x4000 phys_seg 182 prio class 2
+Dec 17 19:38:10 <host> kernel: device offline error, dev sda, sector 1234946088 op 0x1:(WRITE) flags 0x0 phys_seg 74 prio class 2
+Dec 17 19:38:10 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60715306 starting block 154368261)
+Dec 17 19:38:10 <host> kernel: device offline error, dev sda, sector 1234946904 op 0x1:(WRITE) flags 0x4000 phys_seg 187 prio class 2
+Dec 17 19:38:10 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60715306, error -5)
+Dec 17 19:38:10 <host> kernel: Buffer I/O error on device sda2, logical block 154316616
+Dec 17 19:38:10 <host> kernel: Buffer I/O error on device sda2, logical block 154316617
+Dec 17 19:38:10 <host> kernel: Buffer I/O error on device sda2, logical block 154316618
+Dec 17 19:38:10 <host> kernel: Buffer I/O error on device sda2, logical block 154316619
+Dec 17 19:38:10 <host> kernel: Buffer I/O error on device sda2, logical block 154316620
+Dec 17 19:38:10 <host> kernel: Buffer I/O error on device sda2, logical block 154316621
+Dec 17 19:38:10 <host> kernel: Buffer I/O error on device sda2, logical block 154316622
+Dec 17 19:38:10 <host> kernel: Buffer I/O error on device sda2, logical block 154316623
+Dec 17 19:38:10 <host> kernel: Buffer I/O error on device sda2, logical block 154316624
+Dec 17 19:38:10 <host> kernel: device offline error, dev sda, sector 1234948952 op 0x1:(WRITE) flags 0x0 phys_seg 70 prio class 2
+Dec 17 19:38:10 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60715306 starting block 154368619)
+Dec 17 19:38:10 <host> kernel: device offline error, dev sda, sector 1234949752 op 0x1:(WRITE) flags 0x4000 phys_seg 181 prio class 2
+Dec 17 19:38:10 <host> kernel: device offline error, dev sda, sector 1234951800 op 0x1:(WRITE) flags 0x0 phys_seg 76 prio class 2
+Dec 17 19:38:10 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60715306 starting block 154368975)
+Dec 17 19:38:10 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60715306 starting block 154369340)
+Dec 17 19:38:10 <host> kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 16 writing to inode 60715306 starting block 154369446)
+Dec 17 19:38:10 <host> kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 60715306, error -5)
+Dec 17 19:38:10 <host> kernel: Aborting journal on device sda2-8.
+Dec 17 19:38:10 <host> kernel: Buffer I/O error on dev sda2, logical block 121667584, lost sync page write
+Dec 17 19:38:10 <host> kernel: JBD2: I/O error when updating journal superblock for sda2-8.
+Dec 17 19:38:10 <host> kernel: EXT4-fs (sda2): shut down requested (2)
+Dec 17 19:38:11 <host> kernel: usb 2-3: new SuperSpeed USB device number 14 using xhci_hcd
+Dec 17 19:38:11 <host> kernel: usb 2-3: New USB device found, idVendor=04e8, idProduct=61b6, bcdDevice=13.01
+Dec 17 19:38:11 <host> kernel: usb 2-3: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+Dec 17 19:38:11 <host> kernel: usb 2-3: Product: Samsung M3 Portable
+Dec 17 19:38:11 <host> kernel: usb 2-3: Manufacturer: Samsung M3 Portable
+Dec 17 19:38:11 <host> kernel: usb 2-3: SerialNumber: 03B67DF5130000A9
+Dec 17 19:38:11 <host> kernel: usb-storage 2-3:1.0: USB Mass Storage device detected
+Dec 17 19:38:11 <host> kernel: scsi host3: usb-storage 2-3:1.0
+Dec 17 19:38:12 <host> kernel: scsi 3:0:0:0: Direct-Access     Samsung  M3 Portable      1301 PQ: 0 ANSI: 6
+Dec 17 19:38:12 <host> kernel: sd 3:0:0:0: Attached scsi generic sg0 type 0
+Dec 17 19:38:12 <host> kernel: sd 3:0:0:0: [sdb] 1953525168 512-byte logical blocks: (1.00 TB/932 GiB)
+Dec 17 19:38:12 <host> kernel: sd 3:0:0:0: [sdb] Write Protect is off
+Dec 17 19:38:12 <host> kernel: sd 3:0:0:0: [sdb] Mode Sense: 33 00 00 08
+Dec 17 19:38:12 <host> kernel: sd 3:0:0:0: [sdb] No Caching mode page found
+Dec 17 19:38:12 <host> kernel: sd 3:0:0:0: [sdb] Assuming drive cache: write through
+Dec 17 19:38:12 <host> kernel:  sdb: sdb1 sdb2 sdb3
+Dec 17 19:38:12 <host> kernel: sd 3:0:0:0: [sdb] Attached SCSI disk
+Dec 17 19:38:56 <host> kernel: EXT4-fs (sda2): unmounting filesystem c4c72112-ff11-4e8d-8a98-e6d7978001d3.
+Dec 17 19:39:07 <host> kernel: EXT4-fs (sdb2): recovery complete
+Dec 17 19:39:07 <host> kernel: EXT4-fs (sdb2): mounted filesystem c4c72112-ff11-4e8d-8a98-e6d7978001d3 r/w with ordered data mode. Quota mode: none.

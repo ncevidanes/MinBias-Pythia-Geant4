@@ -1,6 +1,7 @@
 #ifndef PYTHIAGEANT_CONFIGURATION_HH
 #define PYTHIAGEANT_CONFIGURATION_HH
 
+#include <array>
 #include <filesystem>
 #include <iosfwd>
 #include <map>
@@ -55,6 +56,16 @@ struct Configuration {
   double timeWindowMinNs = 0.0;
   double timeWindowMaxNs = 0.0;
 
+  // Região luminosa (lacuna 3). Todos em zero e plano vazio: desligada, e
+  // o vértice da colisão é o de antes, sem sorteio novo.
+  double beamMeanXmm = 0.0;
+  double beamMeanYmm = 0.0;
+  double beamMeanZmm = 0.0;
+  double beamMeanTns = 0.0;
+  double beamZtCorrelation = 0.0;
+  double beamHalfCrossingAngleUrad = 0.0;
+  std::string beamCrossingPlane;
+
   // Raio interno do primeiro amostrador (PSB) e meias dimensões do mundo,
   // os limites dos volumes acima. DetectorConstruction confere o raio.
   static constexpr double kCalorimeterInnerRadiusMm = 1460.0;
@@ -78,6 +89,25 @@ struct Configuration {
   bool HasTimeWindow() const { return timeWindowEnabled; }
   // Verdadeiro sem janela; com janela, se timeNs está em [min, max].
   bool InTimeWindow(double timeNs) const;
+  bool HasBeamCentre() const {
+    return beamMeanXmm != 0.0 || beamMeanYmm != 0.0 || beamMeanZmm != 0.0 ||
+           beamMeanTns != 0.0;
+  }
+  bool HasZtCorrelation() const { return beamZtCorrelation != 0.0; }
+  bool HasCrossingAngle() const { return !beamCrossingPlane.empty(); }
+  bool HasLuminousRegionModel() const {
+    return HasBeamCentre() || HasZtCorrelation() || HasCrossingAngle();
+  }
+  // Ponto da colisão a partir dos sorteios gaussianos centrados (mm e ns):
+  // soma o centro e, com correlação rho, troca gt por
+  // rho * (sigma_t / sigma_z) * gz + sqrt(1 - rho^2) * gt. Desligada,
+  // devolve os sorteios sem tocar neles.
+  std::array<double, 4> CollisionPoint(double gx, double gy, double gz,
+                                       double gt) const;
+  // Velocidade do boost do centro de massa para o laboratório, ao longo do
+  // eixo do plano de cruzamento, para feixes com velocidade beamVelocity
+  // (|p|/E no centro de massa): cada feixe sai inclinado do meio-ângulo.
+  double CrossingBoostBeta(double beamVelocity) const;
   // Com os dois ligados, o cilindro de material inteiro dentro do volume do
   // solenoide fica nele e sente o campo; Validate recusa sobreposição parcial.
   bool UpstreamInsideSolenoid() const;

@@ -1,0 +1,43 @@
+== mean-nan
+exit=1
+Erro: Valor numérico inválido para beam_mean_x_mm: nan
+== mean-inf
+exit=1
+Erro: Valor numérico inválido para beam_mean_t_ns: inf
+== rho-big
+exit=1
+Erro: beam_zt_correlation deve estar em [-1, 1]
+== rho-nosigma
+exit=1
+Erro: beam_zt_correlation exige beam_sigma_z_mm e beam_sigma_t_ns positivos
+== angle-only
+exit=1
+Erro: beam_half_crossing_angle_urad exige beam_crossing_plane
+== plane-only
+exit=1
+Erro: beam_crossing_plane exige beam_half_crossing_angle_urad
+== plane-z
+exit=1
+Erro: beam_crossing_plane deve ser x ou y
+== angle-big
+exit=1
+Erro: beam_half_crossing_angle_urad deve ser finito e menor que pi/2 em módulo
+== rho-text
+exit=1
+Erro: Valor numérico inválido para beam_zt_correlation: meio
+== sp-angle
+exit=1
+Erro: o ângulo de cruzamento só vale com generator_mode = pythia
+== l válido, dry run (controle)
+exit=0
+beam_sigma_x_mm = 0.0065
+beam_sigma_y_mm = 0.0065
+beam_sigma_z_mm = 33
+beam_sigma_t_ns = 0.15
+beam_mean_x_mm = -0.75
+beam_mean_y_mm = -0.62
+beam_mean_z_mm = 3
+beam_mean_t_ns = 0.5
+beam_zt_correlation = 0.5
+beam_half_crossing_angle_urad = 160
+beam_crossing_plane = y

@@ -1,0 +1,8 @@
+L0: 978 interações; |dif| máx 0.00364 GeV; mediana 3.54e-08; acima de 1.4e-4 GeV: 6
+   bcid 2 sub 46: px_gev=+4.66e-05 py_gev=-1.65e-05 pz_gev=-0.00364 energy_gev=-0.00364
+   bcid 8 sub 6: px_gev=-3.94e-06 py_gev=-6.61e-06 pz_gev=+0.000697 energy_gev=-0.000698
+   bcid 1 sub 17: px_gev=-4.02e-06 py_gev=+4.55e-06 pz_gev=-0.000259 energy_gev=+0.000259
+L: 978 interações; |dif| máx 0.00364 GeV; mediana 3.54e-08; acima de 1.4e-4 GeV: 6
+   bcid 2 sub 46: px_gev=+4.66e-05 py_gev=-1.71e-05 pz_gev=-0.00364 energy_gev=-0.00364
+   bcid 8 sub 6: px_gev=-3.94e-06 py_gev=-6.73e-06 pz_gev=+0.000697 energy_gev=-0.000698
+   bcid 1 sub 17: px_gev=-4.02e-06 py_gev=+4.6e-06 pz_gev=-0.000259 energy_gev=+0.000259

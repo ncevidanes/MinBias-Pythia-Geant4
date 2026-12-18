@@ -1,0 +1,6 @@
+== B c1: 0 linhas 'região luminosa'
+== B c2: 0 linhas 'região luminosa'
+== B c3: 0 linhas 'região luminosa'
+== B c4: 0 linhas 'região luminosa'
+== B c5: 0 linhas 'região luminosa'
+== B c3 (terceira execução): 0 linhas 'região luminosa'

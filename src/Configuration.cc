@@ -8,12 +8,14 @@
 #include <cstdio>
 #include <iterator>
 #include <fstream>
+#include <initializer_list>
 #include <iomanip>
 #include <limits>
 #include <sstream>
 #include <stdexcept>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 
 namespace pg {
 namespace {
@@ -323,6 +325,13 @@ Configuration Configuration::Load(const std::filesystem::path& filename) {
       "upstream_half_length_mm",
       "time_window_min_ns",
       "time_window_max_ns",
+      "beam_mean_x_mm",
+      "beam_mean_y_mm",
+      "beam_mean_z_mm",
+      "beam_mean_t_ns",
+      "beam_zt_correlation",
+      "beam_half_crossing_angle_urad",
+      "beam_crossing_plane",
   };
   for (const auto& [key, value] : values) {
     (void)value;
@@ -467,6 +476,31 @@ Configuration Configuration::Load(const std::filesystem::path& filename) {
         ParseDouble(get("time_window_max_ns"), "time_window_max_ns");
   }
 
+  for (const auto& [key, target] :
+       std::initializer_list<std::pair<const char*, double*>>{
+           {"beam_mean_x_mm", &result.beamMeanXmm},
+           {"beam_mean_y_mm", &result.beamMeanYmm},
+           {"beam_mean_z_mm", &result.beamMeanZmm},
+           {"beam_mean_t_ns", &result.beamMeanTns},
+           {"beam_zt_correlation", &result.beamZtCorrelation}}) {
+    *target = ParseDouble(optional(key, "0.0"), key);
+  }
+  const bool hasCrossingAngle =
+      values.count("beam_half_crossing_angle_urad") != 0;
+  const bool hasCrossingPlane = values.count("beam_crossing_plane") != 0;
+  if (hasCrossingAngle != hasCrossingPlane) {
+    throw std::runtime_error(
+        hasCrossingAngle
+            ? "beam_half_crossing_angle_urad exige beam_crossing_plane"
+            : "beam_crossing_plane exige beam_half_crossing_angle_urad");
+  }
+  if (hasCrossingAngle) {
+    result.beamHalfCrossingAngleUrad =
+        ParseDouble(get("beam_half_crossing_angle_urad"),
+                    "beam_half_crossing_angle_urad");
+    result.beamCrossingPlane = get("beam_crossing_plane");
+  }
+
   result.Validate();
   return result;
 }
@@ -474,6 +508,31 @@ Configuration Configuration::Load(const std::filesystem::path& filename) {
 bool Configuration::InTimeWindow(const double timeNs) const {
   return !timeWindowEnabled ||
          (timeNs >= timeWindowMinNs && timeNs <= timeWindowMaxNs);
+}
+
+std::array<double, 4> Configuration::CollisionPoint(const double gx,
+                                                    const double gy,
+                                                    const double gz,
+                                                    const double gt) const {
+  if (!HasBeamCentre() && !HasZtCorrelation()) {
+    return {gx, gy, gz, gt};
+  }
+  double t = gt;
+  if (HasZtCorrelation()) {
+    const double rho = beamZtCorrelation;
+    t = rho * (beamSigmaTns / beamSigmaZmm) * gz +
+        std::sqrt(1.0 - rho * rho) * gt;
+  }
+  return {beamMeanXmm + gx, beamMeanYmm + gy, beamMeanZmm + gz,
+          beamMeanTns + t};
+}
+
+double Configuration::CrossingBoostBeta(const double beamVelocity) const {
+  // Boost ao longo do eixo do plano com gamma * beta = v * tan(alpha): o
+  // feixe (0, 0, +-p*) do centro de massa sai com p_perp / p_z = tan(alpha).
+  const double alpha = beamHalfCrossingAngleUrad * 1.0e-6;
+  const double gammaBeta = beamVelocity * std::tan(alpha);
+  return gammaBeta / std::sqrt(1.0 + gammaBeta * gammaBeta);
 }
 
 bool Configuration::UpstreamInsideSolenoid() const {
@@ -586,6 +645,37 @@ void Configuration::Validate() const {
           "time_window_min_ns não pode ser maior que time_window_max_ns");
     }
   }
+  for (const double mean :
+       {beamMeanXmm, beamMeanYmm, beamMeanZmm, beamMeanTns}) {
+    if (!std::isfinite(mean)) {
+      throw std::runtime_error("o centro do feixe deve ser finito");
+    }
+  }
+  if (!std::isfinite(beamZtCorrelation) || beamZtCorrelation < -1.0 ||
+      beamZtCorrelation > 1.0) {
+    throw std::runtime_error("beam_zt_correlation deve estar em [-1, 1]");
+  }
+  if (HasZtCorrelation() && (beamSigmaZmm <= 0.0 || beamSigmaTns <= 0.0)) {
+    throw std::runtime_error(
+        "beam_zt_correlation exige beam_sigma_z_mm e beam_sigma_t_ns "
+        "positivos");
+  }
+  if (HasCrossingAngle()) {
+    if (beamCrossingPlane != "x" && beamCrossingPlane != "y") {
+      throw std::runtime_error("beam_crossing_plane deve ser x ou y");
+    }
+    constexpr double kHalfPiUrad = 1.57079632679489661923e6;
+    if (!std::isfinite(beamHalfCrossingAngleUrad) ||
+        std::abs(beamHalfCrossingAngleUrad) >= kHalfPiUrad) {
+      throw std::runtime_error(
+          "beam_half_crossing_angle_urad deve ser finito e menor que pi/2 "
+          "em módulo");
+    }
+    if (generatorMode != "pythia") {
+      throw std::runtime_error(
+          "o ângulo de cruzamento só vale com generator_mode = pythia");
+    }
+  }
   if (fixedInteractions < 0) {
     throw std::runtime_error("fixed_interactions não pode ser negativo");
   }
@@ -671,8 +761,22 @@ void Configuration::Print(std::ostream& output) const {
   output << "beam_sigma_x_mm = " << beamSigmaXmm << '\n'
          << "beam_sigma_y_mm = " << beamSigmaYmm << '\n'
          << "beam_sigma_z_mm = " << beamSigmaZmm << '\n'
-         << "beam_sigma_t_ns = " << beamSigmaTns << '\n'
-         << "max_abs_eta = " << maxAbsEta << '\n'
+         << "beam_sigma_t_ns = " << beamSigmaTns << '\n';
+  if (HasBeamCentre()) {
+    output << "beam_mean_x_mm = " << beamMeanXmm << '\n'
+           << "beam_mean_y_mm = " << beamMeanYmm << '\n'
+           << "beam_mean_z_mm = " << beamMeanZmm << '\n'
+           << "beam_mean_t_ns = " << beamMeanTns << '\n';
+  }
+  if (HasZtCorrelation()) {
+    output << "beam_zt_correlation = " << beamZtCorrelation << '\n';
+  }
+  if (HasCrossingAngle()) {
+    output << "beam_half_crossing_angle_urad = " << beamHalfCrossingAngleUrad
+           << '\n'
+           << "beam_crossing_plane = " << beamCrossingPlane << '\n';
+  }
+  output << "max_abs_eta = " << maxAbsEta << '\n'
          << "transport_neutrinos = " << transportNeutrinos << '\n'
          << "generator_audit = " << generatorAudit << '\n'
          << "check_overlaps = " << checkOverlaps << '\n'
