@@ -40,6 +40,11 @@ void RequireCountersReset(const pg::EventState& state) {
           "segmentationFailures was not reset");
   Require(state.geant4TransportSeed == 0,
           "geant4TransportSeed was not reset");
+  Require(state.timeWindowDiscardedMeV == 0.0 &&
+              state.timeWindowDiscardedSteps == 0,
+          "time window counters were not reset");
+  Require(state.fieldTimeCutTracks == 0 && state.fieldTimeCutEnergyMeV == 0.0,
+          "field time cut counters were not reset");
 }
 
 void CheckCellKeyOrdering() {
@@ -77,6 +82,10 @@ void CheckReset(pg::EventState& state) {
   state.unlineagedSteps = 11;
   state.segmentationFailures = 12;
   state.geant4TransportSeed = 13;
+  state.timeWindowDiscardedMeV = 14.0;
+  state.timeWindowDiscardedSteps = 15;
+  state.fieldTimeCutTracks = 16;
+  state.fieldTimeCutEnergyMeV = 17.0;
 
   state.deposits.emplace(pg::CellKey{0, 0, 1, 0, 0}, pg::CellDeposit{});
 

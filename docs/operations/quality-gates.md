@@ -225,7 +225,7 @@ clang-format-21
 At the Cycle 13.7 baseline, the formatting gate expects exactly:
 
 ```text
-55 tracked C/C++ source and header files
+57 tracked C/C++ source and header files
 ```
 
 The CI invocation uses dry-run error mode:
@@ -507,7 +507,10 @@ repository baseline, with the CTest count updated in Cycle 15 (36 to 38) in PR 1
 (38 to 39), in PR 16.2 (39 to 40), in PR 17.1 (40 to 41) and in PR 17.2
 (41 to 43) and PR 18.1 (43 to 45); PR 18.1 also added `app/cell_map.cc`
 (tracked C/C++ files 54 to 55, lightweight translation units 19 to 20) and
-the lightweight test `cell_map` (Python tests 15 to 16).
+the lightweight test `cell_map` (Python tests 15 to 16). PR 18.4a added
+`include/SteppingAction.hh` and `src/SteppingAction.cc` (tracked C/C++
+files 55 to 57); they need Geant4 and stay out of the lightweight
+translation units.
 The files moved to `validation/` in Cycle 15 remain tracked, compiled and
 tested. PR 15.7 added `--first-bcid` to `app/main.cc`: 4 new lines and 8
 new branches, all executed by the new CLI tests, which also reach the
@@ -552,7 +555,7 @@ Current structural expectations are:
 
 ```text
 full CTest tests:                  45
-tracked C/C++ files:               55
+tracked C/C++ files:               57
 lightweight C++ tests:             12
 lightweight Python tests:          16
 lightweight total tests:           28

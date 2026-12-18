@@ -61,6 +61,9 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
     solenoidLogical_->SetVisAttributes(G4VisAttributes::GetInvisible());
     new G4PVPlacement(nullptr, {}, solenoidLogical_, "SolenoidPhysical",
                       worldLogical, false, 0, configuration_.checkOverlaps);
+    G4cout << "Corte de tempo no campo: partículas carregadas em volume com "
+              "campo são mortas com tempo global > "
+           << Configuration::kFieldMaxTimeNs << " ns" << G4endl;
   }
 
   if (configuration_.HasUpstreamMaterial()) {

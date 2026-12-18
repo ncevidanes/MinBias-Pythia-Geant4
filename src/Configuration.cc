@@ -541,6 +541,12 @@ bool Configuration::UpstreamInsideSolenoid() const {
          upstreamHalfLengthMm <= solenoidHalfLengthMm;
 }
 
+bool Configuration::KillsInField(const bool volumeHasField, const double charge,
+                                 const double globalTimeNs) const {
+  return HasSolenoid() && volumeHasField && charge != 0.0 &&
+         globalTimeNs > kFieldMaxTimeNs;
+}
+
 void Configuration::Validate() const {
   if (generatorMode != "pythia" && generatorMode != "single_particle") {
     throw std::runtime_error(

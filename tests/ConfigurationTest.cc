@@ -629,10 +629,28 @@ int main() {
                   outside.NormalizedText().find("upstream_in_field = false") !=
                       std::string::npos,
               "outer material cylinder reported inside the field");
+      // Corte de tempo no campo: só com solenoide, em volume com campo, para
+      // partícula carregada e tempo estritamente acima de kFieldMaxTimeNs.
+      {
+        const double cut = pg::Configuration::kFieldMaxTimeNs;
+        Require(cut == 10000.0, "field time cut is not 10000 ns");
+        Require(both.KillsInField(true, -1.0, cut + 1.0) &&
+                    both.KillsInField(true, 1.0, 1.0e9),
+                "charged particle past the cut not killed in the field");
+        Require(!both.KillsInField(true, -1.0, cut) &&
+                    !both.KillsInField(true, -1.0, cut - 1.0),
+                "particle killed at or before the cut");
+        Require(!both.KillsInField(true, 0.0, cut + 1.0),
+                "neutral particle killed by the field time cut");
+        Require(!both.KillsInField(false, -1.0, cut + 1.0),
+                "particle killed outside the field volumes");
+      }
       // Só material, e só campo encostado no PSB.
       Write(configPath, ValidConfiguration() + upstream);
       Require(!pg::Configuration::Load(configPath).UpstreamInsideSolenoid(),
               "material without solenoid reported inside the field");
+      Require(!pg::Configuration::Load(configPath).KillsInField(true, -1.0, 1.0e9),
+              "field time cut active without solenoid");
       ExpectAccepted(configPath,
                      ValidConfiguration() +
                          Replace(solenoid, "radius_mm = 1200",

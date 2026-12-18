@@ -61,6 +61,10 @@ class EventState {
   // Janela de integração (lacuna 2): só vai para o log, não para o ROOT.
   double timeWindowDiscardedMeV = 0.0;
   long long timeWindowDiscardedSteps = 0;
+  // Corte de tempo no campo: partículas mortas e a energia cinética delas.
+  // Só vai para o log.
+  int fieldTimeCutTracks = 0;
+  double fieldTimeCutEnergyMeV = 0.0;
   std::map<CellKey, CellDeposit> deposits;
 
  private:

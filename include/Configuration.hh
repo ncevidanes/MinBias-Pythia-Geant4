@@ -70,6 +70,11 @@ struct Configuration {
   // os limites dos volumes acima. DetectorConstruction confere o raio.
   static constexpr double kCalorimeterInnerRadiusMm = 1460.0;
   static constexpr double kWorldRadiusMm = 6000.0;
+  // Corte de tempo no campo: com o solenoide ligado, uma partícula carregada
+  // num volume com campo é morta quando o tempo global passa deste valor,
+  // o mesmo corte que FTFP_BERT_ATL aplica aos nêutrons. Sem ele, um elétron
+  // de baixa energia com pz ~ 0 gira no vácuo do solenoide sem fim.
+  static constexpr double kFieldMaxTimeNs = 10000.0;
   static constexpr double kWorldHalfLengthMm = 10000.0;
 
   std::string interactionMode = "poisson";
@@ -111,6 +116,9 @@ struct Configuration {
   // Com os dois ligados, o cilindro de material inteiro dentro do volume do
   // solenoide fica nele e sente o campo; Validate recusa sobreposição parcial.
   bool UpstreamInsideSolenoid() const;
+  // Verdadeiro se o passo deve matar a partícula pelo corte de tempo no campo.
+  bool KillsInField(bool volumeHasField, double charge,
+                    double globalTimeNs) const;
 
   void Validate() const;
   void Print(std::ostream& output) const;
