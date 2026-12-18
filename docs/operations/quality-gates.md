@@ -310,11 +310,11 @@ COVERAGE_ENFORCE_BASELINE=1
 The canonical baseline identifier is:
 
 ```text
-cycle-18.4
+cycle-18.4a
 ```
 
 It derives from `cycle-13.6F2-R1A-R1`; the global counts changed in PRs
-15.7, 17.3, 17.4, 18.1, 18.3 and 18.4 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
+15.7, 17.3, 17.4, 18.1, 18.3, 18.4 and 18.4a and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
 
 The baseline expects:
 
@@ -322,12 +322,12 @@ The baseline expects:
 CTest count: 45
 
 global lines:
-  total:    2349
-  executed: 1242
+  total:    2383
+  executed: 1247
 
 global branches:
-  total: 5167
-  taken: 1741
+  total: 5238
+  taken: 1749
 ```
 
 The coverage baseline also records selected component-level line and
@@ -549,7 +549,19 @@ luminous region (beam centre, z-t correlation and crossing angle):
 cases; `src/PrimaryGeneratorAction.cc` (0/169 to 0/189 lines, 0/82 to
 0/148 branches) is not reached by any test. Global lines went from
 1184/2267 to 1242/2349 and branches from 1630/4877 to 1741/5167; the
-component counts did not change.
+component counts did not change. PR 18.4a added the time cut in the
+solenoid field: `src/Configuration.cc` went from 496/550 to 499/553 lines
+and from 1118/2510 to 1126/2523 branches, exercised by the new
+`configuration_test` cases; `src/EventState.cc` went from 67/67 to 69/69
+lines with the two new counters reset in `Reset`, branches unchanged at
+16/23; `src/SteppingAction.cc` (new, 0/13 lines, 0/6 branches),
+`src/EventAction.cc` (0/46 to 0/57 lines, 0/54 to 0/84 branches),
+`src/DetectorConstruction.cc` (0/110 to 0/113 lines, 0/194 to 0/206
+branches) and `src/ActionInitialization.cc` (0/11 to 0/13 lines, 0/34 to
+0/44 branches) are not reached by any test. Global lines went from
+1242/2349 to 1247/2383 and branches from 1741/5167 to 1749/5238; the
+EventState component count changed as above and the other component
+counts did not change.
 
 Current structural expectations are:
 
@@ -560,8 +572,8 @@ lightweight C++ tests:             12
 lightweight Python tests:          16
 lightweight total tests:           28
 clang-tidy translation units:      20
-coverage global lines:      1242/2349
-coverage global branches:   1741/5167
+coverage global lines:      1247/2383
+coverage global branches:   1749/5238
 ```
 
 These values are intentionally explicit.
