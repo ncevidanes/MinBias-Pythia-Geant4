@@ -178,12 +178,18 @@ novo, e a revisão 3 diz o que muda para quem lê a produção do Ciclo 14.
 | 18.2 | Lacuna 9: `.cmnd` do A3 e comparação com Monash | Ver seção 6 |
 | 18.3 | Lacuna 2: janela de integração | Ver seção 6 |
 | 18.4 | Lacuna 3: região luminosa | Ver seção 6 |
+| 18.4a | Corte de tempo no campo do solenoide | `evidence/pr-18.4a/criteria.txt` |
 | 18.5 | Calibração com campo e material | Ver seção 6 |
 | 18.6 | Revisão 3 do contrato e gate refeito | Inventário novo, 13 testes do contrato, dry run |
 | 18.7 | Fechamento: plano de reorganização atualizado, escopo da lacuna 8, README do ciclo, auditoria de release | Só documentação e `audit_release.sh` |
 
 Os PRs 18.1, 18.2 e 18.5 não mudam o simulador e são independentes entre
 si. O 18.4 vem depois do 18.3 porque os dois mexem em `Configuration`.
+
+O 18.4a entrou depois do plano: a primeira campanha do 18.5 travou num
+evento com o solenoide ligado (`pr-18.4a.md`). Ele muda o simulador só com
+o solenoide ligado e vem antes do 18.5, que roda sobre o `master` com o
+corte.
 
 ## 6. Critério de aceite
 

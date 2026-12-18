@@ -1,0 +1,30 @@
+== A/c1
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+== A/c2
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+== A/c4
+AUDIT_RESULT=PASS schema=4 events=10 hits=1456 generator=10
+== A/c5
+AUDIT_RESULT=PASS schema=4 events=5 hits=1001548 generator=0
+== A/f6e
+AUDIT_RESULT=PASS schema=4 events=400 hits=71582 generator=400
+== A/f6p
+AUDIT_RESULT=PASS schema=4 events=400 hits=302305 generator=400
+== B/c1
+AUDIT_RESULT=PASS schema=4 events=3 hits=40949 generator=5455
+== B/c2
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+== B/c3
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+== B/c4
+AUDIT_RESULT=PASS schema=4 events=10 hits=1456 generator=10
+== B/c5
+AUDIT_RESULT=PASS schema=4 events=5 hits=1001548 generator=0
+== B/f6e
+AUDIT_RESULT=PASS schema=4 events=400 hits=71582 generator=400
+== B/f6p
+AUDIT_RESULT=PASS schema=4 events=400 hits=302305 generator=400
+
+== B/c3 (segunda execução, saída acc-c2.root)
+AUDIT_RESULT=PASS schema=4 events=20 hits=3806641 generator=0
+B c3: 0 linhas de corte

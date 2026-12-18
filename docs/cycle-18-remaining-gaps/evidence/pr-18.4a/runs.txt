@@ -1,0 +1,34 @@
+PR 18.4a: execuções do aceite (worktree <home>/minbias-work/acc-wt, disco interno)
+A = a16ddff2694c3ab859cee4e22a515f987d60f688  B = a41ffea64bbb95c020f45d693456cdca4fb421e2
+Aceite: 2026-12-18T18:06:35-03:00 a 2026-12-18T19:19:37-03:00, scripts/run-acceptance.sh
+C3 refeito: termina 2026-12-18T19:37:45-03:00, scripts/rerun-c3.sh; a primeira execução gravou acc-c3.root
+  e falhou no F3 só por output_file e normalized_config (c3-attempt1-keyed-vs-A-c2.json).
+
+lado caso tempo rss_kb saida sha256
+A c1 0:45.59 162880 exit=0 9d2f3f195bc00ec07a5d6aa088bbf3164decd841d7649058334264ed0198475c
+A c2 27:44.72 201296 exit=0 23cca3a4bb55a13889ebc80fe3ef2db4bb4eaf55936bfa593517ea713ad04842
+A c4 0:04.75 136720 exit=0 ce8038d40138d37340e0362f08d07cea45a8cf0115c6385e08dd42e4aa5a6fe3
+A c5 8:16.58 194376 exit=0 7bbeff210dd3edd821aeead23a1cbd20a01612788b25e9b8e70c34353fad08b3
+A f6e 2:19.27 139892 exit=0 800c80e05fd83c418807b65880c67c02a4d8c76edca99adb166fd8235144f9b0
+A f6p 3:10.93 142644 exit=0 1de01f0f868e6c9bc8312e853db63f59362d0a03e3bc88d4d87fb02e9416b4d7
+B c1 0:43.37 163240 exit=0 807270034097d59c5cc9d4c25d757260c160cfaed08a05350eb1efd2665a8234
+B c2 26:55.89 203172 exit=0 e90dacc21331159dd1265caccf3b2ade4789c3a1a9343191c3502f7e4d6bc5c5
+B c3 17:04.70 239756 exit=0 e5ee0cb5985f434135502ba59dd7e37b6a0aaae9f4f8422646385f99b0d10079
+B c4 0:05.14 137028 exit=0 fbe1b940668dc7ee5cb1beaa4a7f06016bfe181fbfbe502406f70e23d39610fb
+B c5 8:34.59 195080 exit=0 4a65df07d2125b4d36717e8f120fa20811fba724f444aae49e1ac19cce3fc4ad
+B f6e 2:20.21 141072 exit=0 4c6c59090e121add7201a24a4625139ce7cba2f943a453adadea23b43a54aea1
+B f6p 3:07.29 143508 exit=0 fdbc98a93731c716ea2f7e185b206e0a5376596e4597c87737bb6a6b51047cb4
+B f7 exit=0 segundos=6 a4a1f84bde2de30ac48610025326d2d9ab98c5e3c83541c1ae3b89e65f674975
+
+Comandos (em <home>/minbias-work/acc-wt):
+PROD="--config config/production.conf --events 20 --mu 50"
+SP="--config outputs/acc-material.conf --generator-mode single_particle --particle-phi 0.3 --events 400 --threads 1"
+( runcase $side c1 --config config/smoke.conf
+runcase $side c4 --config validation/cycle-06/single_particle.conf
+runcase $side c5 --config outputs/acc-c5.conf
+runcase $side f6e $SP --particle-pdg 11 --particle-kinetic-energy-gev 10 --particle-eta 0.7 --seed 1708
+runcase $side f6p $SP --particle-pdg 211 --particle-kinetic-energy-gev 10 --particle-eta 0.2 --seed 1722 ) &
+runcase $side c2 $PROD &
+(cd $W && timeout -s KILL 300 ./build/pythia_geant --config outputs/acc-material.conf --generator-mode single_particle --particle-pdg 11 --particle-kinetic-energy-gev 100 --particle-eta 0.7 --particle-phi 0.3 --events 1 --first-bcid 106 --threads 1 --seed 1714 --output $W/outputs/acc-f7.root > $E/B/f7.log 2>&1)
+mv $W/outputs/acc-f7.root* $E/B/ 2>/dev/null
+runcase B c3 $PROD --threads 2
