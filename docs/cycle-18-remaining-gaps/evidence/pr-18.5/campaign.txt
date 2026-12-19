@@ -1,0 +1,34 @@
+commit: 30ce0517d8b8b6b9716d43f6e018b648f4683961 build: 634eb1aa83dd4cbb8c5d6e00a4461e31e55499a4
+2026-12-18T20:49:40-03:00
+p11_e1_eta0.2 seed=1701 exit=0 segundos=6 rss_kb=146120
+p11_e1_eta0.7 seed=1702 exit=0 segundos=6 rss_kb=146628
+p11_e1_eta1.2 seed=1703 exit=0 segundos=6 rss_kb=146616
+p11_e3_eta0.2 seed=1704 exit=0 segundos=21 rss_kb=147500
+p11_e3_eta0.7 seed=1705 exit=0 segundos=22 rss_kb=147456
+p11_e3_eta1.2 seed=1706 exit=0 segundos=16 rss_kb=147772
+p11_e10_eta0.2 seed=1707 exit=0 segundos=66 rss_kb=148148
+p11_e10_eta0.7 seed=1708 exit=0 segundos=63 rss_kb=149524
+p11_e10_eta1.2 seed=1709 exit=0 segundos=57 rss_kb=148812
+p11_e30_eta0.2 seed=1710 exit=0 segundos=199 rss_kb=149928
+p11_e30_eta0.7 seed=1711 exit=0 segundos=199 rss_kb=149012
+p11_e30_eta1.2 seed=1712 exit=0 segundos=187 rss_kb=148368
+p11_e100_eta0.2 seed=1713 exit=0 segundos=749 rss_kb=141744
+p11_e100_eta0.7 seed=1714 exit=0 segundos=861 rss_kb=145956
+p11_e100_eta1.2 seed=1715 exit=0 segundos=625 rss_kb=148484
+p211_e1_eta0.2 seed=1716 exit=0 segundos=17 rss_kb=147920
+p211_e1_eta0.7 seed=1717 exit=0 segundos=14 rss_kb=148724
+p211_e1_eta1.2 seed=1718 exit=0 segundos=10 rss_kb=148292
+p211_e3_eta0.2 seed=1719 exit=0 segundos=37 rss_kb=149464
+p211_e3_eta0.7 seed=1720 exit=0 segundos=40 rss_kb=150536
+p211_e3_eta1.2 seed=1721 exit=0 segundos=31 rss_kb=151212
+p211_e10_eta0.2 seed=1722 exit=0 segundos=88 rss_kb=153356
+p211_e10_eta0.7 seed=1723 exit=0 segundos=98 rss_kb=154180
+p211_e10_eta1.2 seed=1724 exit=0 segundos=94 rss_kb=153404
+p211_e30_eta0.2 seed=1725 exit=0 segundos=191 rss_kb=155580
+p211_e30_eta0.7 seed=1726 exit=0 segundos=241 rss_kb=155976
+p211_e30_eta1.2 seed=1727 exit=0 segundos=248 rss_kb=156268
+p211_e100_eta0.2 seed=1728 exit=0 segundos=480 rss_kb=158048
+p211_e100_eta0.7 seed=1729 exit=0 segundos=624 rss_kb=159428
+p211_e100_eta1.2 seed=1730 exit=0 segundos=810 rss_kb=159072
+2026-12-18T22:31:26-03:00
+exit=0

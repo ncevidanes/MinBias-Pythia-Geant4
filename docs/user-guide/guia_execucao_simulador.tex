@@ -263,6 +263,13 @@ dispersão entre energias e valores de $\eta$, está em
 \texttt{config/calibration-points.csv}. A saída do simulador continua em
 energia visível.
 
+Com o solenoide e o material à frente ligados, use
+\texttt{--table config/calibration-material.csv}, medida com 2~T e um
+cilindro de G4\_Al de 1,9~X0 fora do campo (PR 18.5). Nela a constante do
+LAr varia muito com a energia e com $\eta$, porque o elétron de baixa
+energia perde parte da energia no material; a tabela por ponto está em
+\texttt{config/calibration-material-points.csv}.
+
 \subsection{Soma por BC e mapa de células: \texttt{minbias cells}}
 
 \begin{lstlisting}[style=shell]

@@ -1,0 +1,16 @@
+commit: d2cd1847154d64cb83719d9bb648a81b11e66f11 build: a16ddff2694c3ab859cee4e22a515f987d60f688
+2026-12-18T15:54:43-03:00
+p11_e1_eta0.2 seed=1701 exit=0 segundos=6 rss_kb=146868
+p11_e1_eta0.7 seed=1702 exit=0 segundos=5 rss_kb=146324
+p11_e1_eta1.2 seed=1703 exit=0 segundos=3 rss_kb=147076
+p11_e3_eta0.2 seed=1704 exit=0 segundos=23 rss_kb=147840
+p11_e3_eta0.7 seed=1705 exit=0 segundos=19 rss_kb=147492
+p11_e3_eta1.2 seed=1706 exit=0 segundos=16 rss_kb=147384
+p11_e10_eta0.2 seed=1707 exit=0 segundos=68 rss_kb=147596
+p11_e10_eta0.7 seed=1708 exit=0 segundos=65 rss_kb=147384
+p11_e10_eta1.2 seed=1709 exit=0 segundos=50 rss_kb=149092
+p11_e30_eta0.2 seed=1710 exit=0 segundos=179 rss_kb=150236
+p11_e30_eta0.7 seed=1711 exit=0 segundos=179 rss_kb=148612
+p11_e30_eta1.2 seed=1712 exit=0 segundos=158 rss_kb=149148
+p11_e100_eta0.2 seed=1713 exit=0 segundos=590 rss_kb=150980
+exit=143
