@@ -140,14 +140,14 @@ V: verificado no código. D: dedução, com a base indicada.
 | # | Lacuna | V/D | Evidência |
 |---|---|---|---|
 | 1 | Não há pile-up fora do tempo. Um G4Event é um bunch crossing; não existe espaçamento entre bunches nem sobreposição de BCs vizinhos. Resolvida no PR 17.1, offline: `minbias overlay` soma os BCs vizinhos com o tempo deslocado, sem mudar o simulador (`docs/cycle-17-open-gaps/pr-17.1.md`). | V | `PrimaryGeneratorAction::GeneratePrimaries` usa `bcid = firstBcid + eventId`; nenhuma chave de espaçamento em `allowedKeys` de `Configuration.cc` |
-| 2 | Não há janela de integração temporal; depósitos atrasados, por exemplo de nêutrons lentos, somam no mesmo BC. | V | `CalorimeterSD::ProcessHits` aceita qualquer `GetGlobalTime` |
-| 3 | Região luminosa parcial: quatro gaussianas independentes por subevento, centradas em zero, sem correlação z–t, sem ângulo de cruzamento e sem deslocamento. Os sigmas nominais são 0, e o contrato proíbe substituí-los sem revisão. | V | `DrawStableVertexGaussian`, `config/production.conf`, `physics-contract.md` |
-| 4 | Saída por célula e por BC parcial: `hits` é esparso por `(bcid, subevent, célula)`; o total por BC exige somar subeventos fora do simulador; células sem depósito não aparecem e o ROOT não traz mapa de células, então não é possível enumerá-las sem o código de `CellSegmentation`. `cell_id` é gravado como double. | V | `src/RootOutput.cc` (linhas 60 a 79), `EventState::RecordDeposit` |
+| 2 | Não há janela de integração temporal; depósitos atrasados, por exemplo de nêutrons lentos, somam no mesmo BC. Resolvida no PR 18.3: chaves opcionais `time_window_min_ns` e `time_window_max_ns`, desligadas no perfil nominal; a energia descartada sai só no log (`docs/cycle-18-remaining-gaps/pr-18.3.md`). | V | `CalorimeterSD::ProcessHits` aceita qualquer `GetGlobalTime` |
+| 3 | Região luminosa parcial: quatro gaussianas independentes por subevento, centradas em zero, sem correlação z–t, sem ângulo de cruzamento e sem deslocamento. Os sigmas nominais são 0, e o contrato proíbe substituí-los sem revisão. Resolvida no PR 18.4: chaves opcionais para o centro, a correlação z–t e o meio-ângulo de cruzamento, desligadas no perfil nominal (`docs/cycle-18-remaining-gaps/pr-18.4.md`). | V | `DrawStableVertexGaussian`, `config/production.conf`, `physics-contract.md` |
+| 4 | Saída por célula e por BC parcial: `hits` é esparso por `(bcid, subevent, célula)`; o total por BC exige somar subeventos fora do simulador; células sem depósito não aparecem e o ROOT não traz mapa de células, então não é possível enumerá-las sem o código de `CellSegmentation`. `cell_id` é gravado como double. Resolvida no PR 18.1, offline: `minbias cells` soma por `(BC, célula)` com `cell_id` inteiro e escreve o mapa das células, sem mudar o simulador (`docs/cycle-18-remaining-gaps/pr-18.1.md`). | V | `src/RootOutput.cc` (linhas 60 a 79), `EventState::RecordDeposit` |
 | 5 | Apenas energia visível, sem fração de amostragem nem calibração. Resolvida no PR 17.2, offline: constantes por subdetector em `config/calibration.csv` e `minbias calibrate`; a saída do simulador continua em energia visível (`docs/cycle-17-open-gaps/pr-17.2.md`). | V | O detector sensível só é associado aos volumes ativos em `DetectorConstruction.cc` |
 | 6 | Não há digitização: forma de pulso, ruído, ADC, filtro ótimo. Fora do escopo pela decisão D3; deixa de ser lacuna. O que resta como lacuna é a interface: a saída por célula e por BC (item 4) precisa ser consumível pela ferramenta de digitização. | V (ausência) | Nenhuma ocorrência em `src/` e `include/` |
 | 7 | Não há campo magnético nem material antes do calorímetro. Resolvida no PR 17.4: campo solenoidal uniforme e cilindro de material por chaves opcionais do `.conf`, desligadas no perfil nominal (`docs/cycle-17-open-gaps/pr-17.4.md`). | V | O mundo é vácuo e `ConstructSDandField` só registra detectores sensíveis. D: sem o solenoide, partículas carregadas de baixo pT chegam ao calorímetro; o efeito não foi medido |
-| 8 | Cobertura limitada a \|eta\| ≤ 1.8, sem EMEC, HEC e FCal. | V | `Configuration::Validate`, README |
-| 9 | O tune do PYTHIA não é fixado. | V/D | V: `pythia_minbias.cmnd` não tem `Tune:pp`. D: vale o padrão do PYTHIA 8.312 (Monash, segundo o manual, a conferir), não o A3 usado pelo ATLAS para pile-up |
+| 8 | Cobertura limitada a \|eta\| ≤ 1.8, sem EMEC, HEC e FCal. Aberta; o escopo para um ciclo próprio está em `docs/cycle-18-remaining-gaps/lacuna-8-escopo.md`. | V | `Configuration::Validate`, README |
+| 9 | O tune do PYTHIA não é fixado. Parcialmente resolvida no PR 18.2: `config/pythia_minbias_a3.cmnd` com os parâmetros do A3 da nota ATL-PHYS-PUB-2016-017; o perfil nominal continua no Monash. No PYTHIA 8.312 o A3 não reproduz a seção de choque fiducial da nota (+5,1%; no 8.186 reproduz), com a causa não identificada (`docs/cycle-18-remaining-gaps/pr-18.2.md`). | V/D | V: `pythia_minbias.cmnd` não tem `Tune:pp`. D: vale o padrão do PYTHIA 8.312 (Monash, segundo o manual, a conferir), não o A3 usado pelo ATLAS para pile-up |
 | 10 | μ é constante na execução, sem perfil bunch a bunch. Resolvida no PR 17.3: chave opcional `mu_profile`, desligada no perfil nominal (`docs/cycle-17-open-gaps/pr-17.3.md`). | V | Um único `meanInteractions` |
 | 11 | Produção particionada sem `--first-bcid` na CLI e sem ferramenta de junção. Resolvida: `--first-bcid` no PR 15.7 e `minbias inspect --blocks` no PR 16.2, que confere os blocos sem juntá-los (`docs/cycle-16-gaps-11-12/pr-16.2.md`). | V/D | V para a CLI (`app/main.cc`). Para a junção, foram verificados apenas os nomes e cabeçalhos dos scripts |
 | 12 | `git_commit` é capturado no configure do CMake, não no build. Resolvida no PR 16.1: `BuildInfo.hh` é regenerado a cada build (`docs/cycle-16-gaps-11-12/pr-16.1.md`). | V | `CMakeLists.txt`, linha 110. Hoje `run.sh` sempre reconfigura; separar build de execução cria risco de proveniência defasada |
@@ -162,6 +162,16 @@ tocaram o contrato; a 7 e a 10 mudaram arquivos do inventário e passaram
 pela revisão 2 (`docs/cycle-14-minimum-bias-physics-production/contract-revision-2.md`),
 que autoriza só o perfil nominal, com as chaves novas desligadas. Continuam
 abertas as lacunas 2, 3, 4, 8 e 9.
+
+Atualização do Ciclo 18 (`docs/cycle-18-remaining-gaps/README.md`): as
+lacunas 2, 3 e 4 foram resolvidas e a 9 em parte. A 4 e a 9 ficaram fora
+do simulador e não tocaram o contrato; a 2 e a 3 mudaram arquivos do
+inventário, assim como o corte de tempo no campo do solenoide do PR 18.4a,
+e passaram pela revisão 3
+(`docs/cycle-14-minimum-bias-physics-production/contract-revision-3.md`),
+que substitui a revisão 2 e também autoriza só o perfil nominal, com as
+chaves novas desligadas. Continua aberta a lacuna 8, com escopo registrado
+para um ciclo próprio, e a parte da 9 que depende da versão do PYTHIA.
 
 ## 3. Interface de comando
 
