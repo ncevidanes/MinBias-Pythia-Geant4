@@ -2,9 +2,11 @@
 
 ## Status
 
-Proposta, para revisão no PR 18.0. Nenhum código foi escrito. As decisões
-de desenho abaixo foram tomadas pelo responsável em 2026-12-16. Os pontos
-marcados como "a decidir" precisam de resposta antes do PR que os usa.
+Concluído em 2026-12-19; o fechamento está em `README.md`, nesta pasta, e
+o escopo da lacuna 8 em `lacuna-8-escopo.md`. O texto abaixo é o plano como
+foi aprovado no PR 18.0, mais o PR 18.4a, que entrou depois. As decisões de
+desenho foram tomadas pelo responsável em 2026-12-16; as decisões tomadas
+durante os PRs estão nos registros de cada um.
 
 Commit de base: `bbca563` (merge do PR #45, fechamento do Ciclo 17, tag
 `cycle-17-open-gaps`). A numeração das lacunas é a da seção 2 de
