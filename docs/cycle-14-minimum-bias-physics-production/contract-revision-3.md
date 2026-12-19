@@ -2,11 +2,11 @@
 
 ## Situação do gate
 
-ABERTO. A evidência abaixo está completa. O gate só fecha com a declaração
-do responsável pelo projeto, registrada aqui antes do merge do PR 18.6.
-Até lá, o `master` não fica autorizado para produção nominal.
+FECHADO. Depois de ler a evidência abaixo, o responsável pelo projeto
+declarou em 2026-12-19 que o gate da revisão 3 passou. A declaração foi feita
+antes do merge do PR 18.6.
 
-Depois da declaração, a autorização vale para qualquer commit em que os 19
+A autorização vale para qualquer commit em que os 19
 arquivos tenham os hashes de
 `evidence/revision-3/physics-contract-files.sha256`. No `master`, o
 primeiro desses commits é o merge do PR 18.4a (`634eb1a`). A autorização
