@@ -387,6 +387,24 @@ com píons de 10 GeV (11,88). A tabela por ponto está em
 de física do contrato. Termina com `CALIBRATE_RESULT=PASS` ou `FAIL`. A
 saída não pode existir.
 
+Para produções com o solenoide e o material à frente ligados (seção "Campo
+solenoidal e material à frente"), há uma segunda tabela,
+`config/calibration-material.csv`, medida no commit `634eb1a` com o mesmo
+procedimento e a configuração
+`docs/cycle-18-remaining-gaps/evidence/pr-18.5/single_particle_material.conf`:
+2 T, raio 1230 mm, meia altura 2900 mm, e um cilindro de G4_Al de 1,9 X0
+(169,03 mm) com raio interno 1250 mm, fora do campo. A espessura vem da
+leitura da figura 5.1 de JINST 3 (2008) S08003 feita no PR 17.4; o
+material e o raio são uma escolha, não vêm da fonte. Use-a com
+`--table config/calibration-material.csv`. LAr: 5,022, contra 4,154 sem
+material; Tile: 11,44, contra 11,88. A constante do LAr varia muito com a
+energia e com η (dispersão de 104% entre os pontos), porque o elétron de
+baixa energia perde boa parte dela no material antes do calorímetro: a
+resposta calibrada vai de 0,49 (1 GeV, η 1,2) a 1,20 (100 GeV, η 1,2). Uma
+constante só não descreve bem essa perda. A tabela por ponto está em
+`config/calibration-material-points.csv`, e o registro em
+`docs/cycle-18-remaining-gaps/pr-18.5.md`.
+
 ### `minbias cells`
 
 ```bash

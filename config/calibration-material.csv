@@ -1,0 +1,13 @@
+# Constantes de calibração (lacuna 5, Ciclo 17).
+# Medidas com partícula única no commit 634eb1aa83dd4cbb8c5d6e00a4461e31e55499a4.
+# Medição: evidence/pr-18.5/single_particle_material.conf (solenoide 2 T, raio 1230 mm, meia altura 2900 mm; G4_Al de 169.030 mm = 1,9 X0, raio interno 1250 mm, fora do campo), build 634eb1aa83dd4cbb8c5d6e00a4461e31e55499a4, FTFP_BERT_ATL, corte 1 mm; PDG 11 e 211; E 1, 3, 10, 30, 100 GeV; eta 0.2, 0.7, 1.2; phi 0.3; 400 eventos por ponto, 2 threads, sementes 1701 a 1730
+# Energia de referência: energia cinética da partícula.
+# LAr: escala EM, média simples de 15 pontos de elétron; maior desvio relativo entre pontos 1.0436.
+# Tile: escala hadrônica, píons de 10 GeV, média de 3 valores de eta; maior desvio relativo 0.0284; a parte
+# do píon no LAr é corrigida com a constante EM, sem correção e/h.
+# Vale para a geometria e a lista de física do contrato; com material
+# à frente (PR 17.4) a tabela deve ser refeita.
+# Tabela por ponto: sha256 2cee5e13b45dc0aa688cbc7c98162528ea27b051266211334385587baf9a709d.
+subdetector,scale,constant,stat_uncertainty
+0,em,5.021885,0.015485
+1,hadronic,11.437467,0.128589

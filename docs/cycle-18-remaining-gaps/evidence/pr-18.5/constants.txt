@@ -1,0 +1,3 @@
+CALIBRATION_LAR constant=5.021885 stat=0.015485 spread=1.0436 points=15
+CALIBRATION_TILE constant=11.437467 stat=0.128589 spread=0.0284 points=3 reference_gev=10
+CALIBRATION_CONSTANTS_RESULT=PASS

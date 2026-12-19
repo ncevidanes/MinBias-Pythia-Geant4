@@ -1,0 +1,95 @@
+Test project <home>/minbias-work/repo/build
+      Start 10: pythia_reseed
+      Start 45: calibration_constants
+      Start 44: cells_bcs
+      Start 42: apply_calibration
+ 1/45 Test #42: apply_calibration .......................   Passed   35.86 sec
+      Start 40: check_blocks
+ 2/45 Test #44: cells_bcs ...............................   Passed   40.75 sec
+      Start 41: overlay_bcs
+ 3/45 Test #40: check_blocks ............................   Passed   39.64 sec
+      Start 37: compare_root_exclusions
+ 4/45 Test #41: overlay_bcs .............................   Passed   37.98 sec
+      Start 14: cli_invalid_inputs
+ 5/45 Test #45: calibration_constants ...................   Passed   80.32 sec
+      Start 43: cell_map
+ 6/45 Test #14: cli_invalid_inputs ......................   Passed    2.29 sec
+      Start 31: performance_reproducibility_analyzer
+ 7/45 Test #43: cell_map ................................   Passed    1.47 sec
+      Start 33: partition_root_adapter
+ 8/45 Test #31: performance_reproducibility_analyzer ....   Passed    2.64 sec
+      Start 38: minbias_cli
+ 9/45 Test #33: partition_root_adapter ..................   Passed    2.19 sec
+      Start 34: cycle10_metadata_analyzer
+10/45 Test #38: minbias_cli .............................   Passed    2.06 sec
+      Start 35: cycle11_schema4_analyzer
+11/45 Test #34: cycle10_metadata_analyzer ...............   Passed    2.58 sec
+      Start 17: single_particle_analyzer_cli
+12/45 Test #17: single_particle_analyzer_cli ............   Passed    0.72 sec
+      Start 39: build_info_generation
+13/45 Test #35: cycle11_schema4_analyzer ................   Passed    1.85 sec
+      Start 20: statistical_campaign_executor
+14/45 Test #20: statistical_campaign_executor ...........   Passed    0.14 sec
+      Start 21: longitudinal_containment
+15/45 Test #39: build_info_generation ...................   Passed    0.51 sec
+      Start 18: statistical_aggregator
+16/45 Test #21: longitudinal_containment ................   Passed    0.13 sec
+      Start 22: hadronic_tail_systematics
+17/45 Test #18: statistical_aggregator ..................   Passed    0.17 sec
+      Start 29: neutrino_transport_stage83_executor
+18/45 Test #22: hadronic_tail_systematics ...............   Passed    0.13 sec
+      Start 23: hadronic_tail_aggregator
+19/45 Test #23: hadronic_tail_aggregator ................   Passed    0.21 sec
+      Start 36: performance_reproducibility_executor
+20/45 Test #29: neutrino_transport_stage83_executor .....   Passed    0.35 sec
+      Start 19: root_schema_contract
+21/45 Test #36: performance_reproducibility_executor ....   Passed    0.21 sec
+      Start 28: neutrino_transport_stage83_preflight
+22/45 Test #19: root_schema_contract ....................   Passed    0.09 sec
+      Start 26: neutrino_transport_preflight
+23/45 Test #28: neutrino_transport_stage83_preflight ....   Passed    0.15 sec
+      Start 30: performance_reproducibility_preflight
+24/45 Test #26: neutrino_transport_preflight ............   Passed    0.21 sec
+      Start 24: integrated_minbias_preflight
+25/45 Test #30: performance_reproducibility_preflight ...   Passed    0.12 sec
+      Start 27: neutrino_transport_executor
+26/45 Test #27: neutrino_transport_executor .............   Passed    0.14 sec
+      Start 25: integrated_minbias_executor
+27/45 Test #24: integrated_minbias_preflight ............   Passed    0.21 sec
+      Start 32: partition_stability_analyzer
+28/45 Test #25: integrated_minbias_executor .............   Passed    0.14 sec
+      Start 11: configuration
+29/45 Test #32: partition_stability_analyzer ............   Passed    0.16 sec
+      Start  2: cell_segmentation
+30/45 Test #11: configuration ...........................   Passed    0.06 sec
+      Start  3: seed_policy
+31/45 Test  #3: seed_policy .............................   Passed    0.04 sec
+      Start 15: single_particle_kinematics
+32/45 Test #15: single_particle_kinematics ..............   Passed    0.00 sec
+      Start 12: output_transaction
+33/45 Test #12: output_transaction ......................   Passed    0.01 sec
+      Start 16: single_particle_analysis
+34/45 Test #16: single_particle_analysis ................   Passed    0.00 sec
+      Start  5: transport_seed_policy
+35/45 Test  #2: cell_segmentation .......................   Passed    0.07 sec
+      Start 13: interruption
+36/45 Test  #5: transport_seed_policy ...................   Passed    0.01 sec
+      Start  8: lineage_info
+37/45 Test #13: interruption ............................   Passed    0.01 sec
+      Start  9: stable_random
+38/45 Test  #9: stable_random ...........................   Passed    0.00 sec
+      Start  1: particle_decision
+39/45 Test  #8: lineage_info ............................   Passed    0.01 sec
+      Start  4: root_schema
+40/45 Test  #1: particle_decision .......................   Passed    0.01 sec
+      Start  7: event_state_behavior
+41/45 Test  #4: root_schema .............................   Passed    0.01 sec
+      Start  6: event_state_transport_seed
+42/45 Test  #7: event_state_behavior ....................   Passed    0.01 sec
+43/45 Test  #6: event_state_transport_seed ..............   Passed    0.00 sec
+44/45 Test #37: compare_root_exclusions .................   Passed   16.73 sec
+45/45 Test #10: pythia_reseed ...........................   Passed  211.73 sec
+
+100% tests passed, 0 tests failed out of 45
+
+Total Test time (real) = 211.73 sec

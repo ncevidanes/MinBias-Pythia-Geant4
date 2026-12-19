@@ -1,0 +1,44 @@
+M1: git diff 634eb1a..HEAD em src/ include/ app/ config/production.conf config/pythia_minbias.cmnd config/calibration.csv
+linhas de diff: 0
+
+M2: linhas conferidas em cada log (1 = presente; overlap = número de 'Overlap is detected')
+p11_e100_eta0.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e100_eta0.7 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e100_eta1.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e10_eta0.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e10_eta0.7 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e10_eta1.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e1_eta0.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e1_eta0.7 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e1_eta1.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e30_eta0.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e30_eta0.7 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e30_eta1.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e3_eta0.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e3_eta0.7 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p11_e3_eta1.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e100_eta0.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e100_eta0.7 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e100_eta1.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e10_eta0.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e10_eta0.7 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e10_eta1.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e1_eta0.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e1_eta0.7 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e1_eta1.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e30_eta0.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e30_eta0.7 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e30_eta1.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e3_eta0.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e3_eta0.7 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+p211_e3_eta1.2 material=1 in_field_false=1 field_2T=1 overlap=0 [espessura = 169.03 mm = 1.9 X0]
+
+t/X0 = 1.8999991007517716  |t/X0 - 1.9| = 8.992482283254333e-07
+
+Cortes de tempo no campo (PR 18.4a) nos 30 logs:
+p11_e100_eta0.7.log:[BC 106] corte de tempo no campo: 1 partículas carregadas mortas após 10000 ns, energia cinética 0.1137441637908424 MeV
+p11_e100_eta1.2.log:[BC 190] corte de tempo no campo: 1 partículas carregadas mortas após 10000 ns, energia cinética 0.033230742941153593 MeV
+p211_e100_eta0.2.log:[BC 91] corte de tempo no campo: 1 partículas carregadas mortas após 10000 ns, energia cinética 0.16027992918074646 MeV
+p211_e100_eta0.7.log:[BC 165] corte de tempo no campo: 1 partículas carregadas mortas após 10000 ns, energia cinética 0.54712151531541353 MeV
+p211_e100_eta1.2.log:[BC 64] corte de tempo no campo: 1 partículas carregadas mortas após 10000 ns, energia cinética 0.93945079915643404 MeV
+p211_e30_eta1.2.log:[BC 357] corte de tempo no campo: 1 partículas carregadas mortas após 10000 ns, energia cinética 0.41132981361742271 MeV
