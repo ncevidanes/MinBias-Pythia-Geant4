@@ -216,7 +216,8 @@ void CheckPackedLayout() {
               *id == ((pg::CellId{9} << 19) | (pg::CellId{1} << 18) |
                       (pg::CellId{35} << 8) | pg::CellId{63}),
           "barrel cell_id changed value");
-  Require(*id < (pg::CellId{1} << 23), "barrel cell_id left 23 bits");
+  Require(id.has_value() && *id < (pg::CellId{1} << 23),
+          "barrel cell_id left 23 bits");
   Require(static_cast<int>(pg::Subdetector::LAr) == 0 &&
               static_cast<int>(pg::Subdetector::Tile) == 1 &&
               static_cast<int>(pg::Subdetector::EMEC) == 2 &&
