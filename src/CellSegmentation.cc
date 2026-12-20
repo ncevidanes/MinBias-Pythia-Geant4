@@ -24,7 +24,7 @@ constexpr CellId kEtaMask = (CellId{1} << kEtaBits) - CellId{1};
 constexpr CellId kSamplingMask =
     (CellId{1} << kSamplingBits) - CellId{1};
 constexpr int kLargestSamplingId =
-    static_cast<int>(SamplingId::TileExt3);
+    static_cast<int>(SamplingId::EMEC3);
 
 static_assert(kSamplingShift + kSamplingBits == kPackedCellIdBits,
               "The packed cell ID layout must use exactly 24 bits.");
@@ -136,21 +136,61 @@ CellSegmentation::CellSegmentation(Sampling sampling)
   }
 
   // Com |eta| mínimo, os índices de eta contam a partir de minAbsEta em cada
-  // lado e o lado vem do sinal. Sem ele, contam de -maxAbsEta a maxAbsEta.
-  numberEtaBins_ =
-      IsBanded()
-          ? ExactBinCount(sampling_.maxAbsEta - sampling_.minAbsEta,
-                          sampling_.deltaEta, "eta")
-          : ExactBinCount(2.0 * sampling_.maxAbsEta, sampling_.deltaEta,
-                          "eta");
-  numberPhiBins_ =
-      ExactBinCount(kTwoPi, sampling_.deltaPhi, "phi");
+  // lado, faixa por faixa, e o lado vem do sinal. Sem ele, contam de
+  // -maxAbsEta a maxAbsEta.
+  std::vector<EtaBand> bands = sampling_.etaBands;
+  if (bands.empty() && sampling_.minAbsEta > 0.0) {
+    bands.push_back({sampling_.minAbsEta, sampling_.maxAbsEta,
+                     sampling_.deltaEta, sampling_.deltaPhi});
+  }
+  if (!bands.empty()) {
+    if (bands.front().minAbsEta != sampling_.minAbsEta ||
+        bands.back().maxAbsEta != sampling_.maxAbsEta) {
+      throw std::invalid_argument(
+          "Sampling eta bands must span [minAbsEta, maxAbsEta]");
+    }
+    int firstEtaIndex = 0;
+    for (std::size_t i = 0; i < bands.size(); ++i) {
+      const EtaBand& band = bands[i];
+      if (i > 0 && band.minAbsEta != bands[i - 1].maxAbsEta) {
+        throw std::invalid_argument("Sampling eta bands must be contiguous");
+      }
+      Band compiled;
+      compiled.minAbsEta = band.minAbsEta;
+      compiled.maxAbsEta = band.maxAbsEta;
+      compiled.deltaEta = band.deltaEta;
+      compiled.deltaPhi = band.deltaPhi;
+      compiled.etaBins = ExactBinCount(band.maxAbsEta - band.minAbsEta,
+                                       band.deltaEta, "eta");
+      compiled.phiBins = ExactBinCount(kTwoPi, band.deltaPhi, "phi");
+      compiled.firstEtaIndex = firstEtaIndex;
+      firstEtaIndex += compiled.etaBins;
+      numberPhiBins_ = std::max(numberPhiBins_, compiled.phiBins);
+      bands_.push_back(compiled);
+    }
+    numberEtaBins_ = firstEtaIndex;
+  } else {
+    numberEtaBins_ = ExactBinCount(2.0 * sampling_.maxAbsEta,
+                                   sampling_.deltaEta, "eta");
+    numberPhiBins_ = ExactBinCount(kTwoPi, sampling_.deltaPhi, "phi");
+  }
 
   if (numberEtaBins_ - 1 > static_cast<int>(kEtaMask) ||
       numberPhiBins_ - 1 > static_cast<int>(kPhiMask)) {
     throw std::invalid_argument(
         "Sampling granularity exceeds the packed cell_id field width");
   }
+}
+
+const CellSegmentation::Band* CellSegmentation::BandOfIndex(
+    const int etaIndex) const {
+  for (const Band& band : bands_) {
+    if (etaIndex >= band.firstEtaIndex &&
+        etaIndex < band.firstEtaIndex + band.etaBins) {
+      return &band;
+    }
+  }
+  return nullptr;
 }
 
 std::optional<CellGeometry> CellSegmentation::Locate(
@@ -171,11 +211,25 @@ std::optional<CellGeometry> CellSegmentation::Locate(
   }
 
   int etaIndex = 0;
+  double deltaPhi = sampling_.deltaPhi;
   if (IsBanded()) {
-    etaIndex = absEta == sampling_.maxAbsEta
-                   ? numberEtaBins_ - 1
-                   : static_cast<int>(std::floor(
-                         (absEta - sampling_.minAbsEta) / sampling_.deltaEta));
+    // A faixa que contém |eta|; a borda de cima de uma faixa é a de baixo da
+    // seguinte, e |eta| = maxAbsEta fica na última divisão.
+    const Band* band = &bands_.back();
+    for (const Band& candidate : bands_) {
+      if (absEta < candidate.maxAbsEta) {
+        band = &candidate;
+        break;
+      }
+    }
+    const int local =
+        absEta == band->maxAbsEta
+            ? band->etaBins - 1
+            : std::min(band->etaBins - 1,
+                       static_cast<int>(std::floor(
+                           (absEta - band->minAbsEta) / band->deltaEta)));
+    etaIndex = band->firstEtaIndex + std::max(0, local);
+    deltaPhi = band->deltaPhi;
   } else if (eta == sampling_.maxAbsEta) {
     etaIndex = numberEtaBins_ - 1;
   } else if (eta == 0.0) {
@@ -184,8 +238,8 @@ std::optional<CellGeometry> CellSegmentation::Locate(
     etaIndex = static_cast<int>(std::floor(
         (eta + sampling_.maxAbsEta) / sampling_.deltaEta));
   }
-  const int phiIndex = static_cast<int>(
-      std::floor((*normalizedPhi + kPi) / sampling_.deltaPhi));
+  const int phiIndex =
+      static_cast<int>(std::floor((*normalizedPhi + kPi) / deltaPhi));
 
   if (etaIndex < 0 || etaIndex >= numberEtaBins_ || phiIndex < 0 ||
       phiIndex >= numberPhiBins_) {
@@ -212,18 +266,26 @@ std::optional<CellGeometry> CellSegmentation::Describe(
 
   double etaMin = 0.0;
   double etaMax = 0.0;
+  double deltaPhi = sampling_.deltaPhi;
   if (IsBanded()) {
-    const double low =
-        sampling_.minAbsEta + address.etaIndex * sampling_.deltaEta;
-    const double high = low + sampling_.deltaEta;
+    const Band* band = BandOfIndex(address.etaIndex);
+    if (band == nullptr || address.phiIndex >= band->phiBins) {
+      return std::nullopt;
+    }
+    const int local = address.etaIndex - band->firstEtaIndex;
+    const double low = band->minAbsEta + local * band->deltaEta;
+    const double high = local == band->etaBins - 1
+                            ? band->maxAbsEta
+                            : low + band->deltaEta;
     etaMin = address.side < 0 ? -high : low;
     etaMax = address.side < 0 ? -low : high;
+    deltaPhi = band->deltaPhi;
   } else if (!DescribeContinuousEta(address, &etaMin, &etaMax)) {
     return std::nullopt;
   }
 
-  const double phiMin = -kPi + address.phiIndex * sampling_.deltaPhi;
-  const double phiMax = phiMin + sampling_.deltaPhi;
+  const double phiMin = -kPi + address.phiIndex * deltaPhi;
+  const double phiMax = phiMin + deltaPhi;
   const auto cellId = EncodeCellId(address);
   if (!cellId.has_value()) {
     return std::nullopt;

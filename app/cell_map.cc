@@ -11,7 +11,11 @@
 // coberta pelo volume ativo do amostrador (cilindro de rMin a RMax e de
 // zCenter - zHalfLength a zCenter + zHalfLength). Os dois lados do Tile
 // estendido têm o mesmo id de amostrador; a célula é instrumentada se
-// cruzar qualquer um deles.
+// cruzar qualquer um deles. Num disco do end-cap, a faixa é a de |eta| entre
+// (zFront, rOuter) e (zBack, rMin), dos dois lados.
+//
+// Com --endcap, o mapa inclui o presampler do end-cap e o EMEC (PR 19.3).
+// Sem ele, a saída é a do barril, igual à de antes do Ciclo 19.
 
 #include "CellSegmentation.hh"
 #include "Sampling.hh"
@@ -23,6 +27,7 @@
 #include <iostream>
 #include <map>
 #include <optional>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -36,6 +41,10 @@ struct EtaRange {
 // Faixa de η dos pontos do cilindro. η = asinh(z / r) cresce com z e, para
 // z fixo, se afasta de zero quando r diminui.
 EtaRange VolumeEtaRange(const pg::Sampling& sampling) {
+  if (sampling.shape == pg::SamplingShape::Disk) {
+    return {std::asinh(sampling.zFrontMm / sampling.RMaxMm()),
+            std::asinh(sampling.ZBackMm() / sampling.rMinMm)};
+  }
   const double zLow = sampling.zCenterMm - sampling.zHalfLengthMm;
   const double zHigh = sampling.zCenterMm + sampling.zHalfLengthMm;
   const double rMin = sampling.rMinMm;
@@ -53,9 +62,23 @@ struct Row {
 
 }  // namespace
 
-int main() {
+int main(int argc, char** argv) {
   try {
-    const std::vector<pg::Sampling> samplings = pg::MakeBarrelSamplings();
+    bool endcap = false;
+    for (int i = 1; i < argc; ++i) {
+      if (std::string(argv[i]) == "--endcap") {
+        endcap = true;
+      } else {
+        std::cerr << "Uso: cell_map [--endcap]\n";
+        return 2;
+      }
+    }
+    std::vector<pg::Sampling> samplings = pg::MakeBarrelSamplings();
+    if (endcap) {
+      for (pg::Sampling& sampling : pg::MakeEndcapSamplings()) {
+        samplings.push_back(std::move(sampling));
+      }
+    }
     std::map<pg::CellId, Row> rows;
     for (const pg::Sampling& sampling : samplings) {
       const pg::CellSegmentation segmentation(sampling);
@@ -68,8 +91,14 @@ int main() {
             if (!cell.has_value()) {
               continue;
             }
-            const bool crosses = std::min(cell->etaMax, volume.high) >
-                                 std::max(cell->etaMin, volume.low);
+            double low = cell->etaMin;
+            double high = cell->etaMax;
+            if (sampling.shape == pg::SamplingShape::Disk && side < 0) {
+              low = -cell->etaMax;
+              high = -cell->etaMin;
+            }
+            const bool crosses = std::min(high, volume.high) >
+                                 std::max(low, volume.low);
             auto [it, inserted] = rows.try_emplace(cell->cellId);
             if (inserted) {
               it->second.cell = *cell;

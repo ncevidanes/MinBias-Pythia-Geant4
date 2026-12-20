@@ -69,6 +69,12 @@ struct Configuration {
   // Raio interno do primeiro amostrador (PSB) e meias dimensões do mundo,
   // os limites dos volumes acima. DetectorConstruction confere o raio.
   static constexpr double kCalorimeterInnerRadiusMm = 1460.0;
+  // Face da frente do presampler do end-cap (TDR, CERN/LHCC 96-41, seção
+  // 7.4, p. 248). Com o end-cap ligado, solenoide e cilindro de material
+  // terminam antes dela em z.
+  static constexpr double kEndcapFrontZMm = 3625.0;
+  static constexpr double kBarrelMaxAbsEta = 1.8;
+  static constexpr double kEndcapMaxAbsEta = 4.9;
   static constexpr double kWorldRadiusMm = 6000.0;
   // Corte de tempo no campo: com o solenoide ligado, uma partícula carregada
   // num volume com campo é morta quando o tempo global passa deste valor,
@@ -83,8 +89,9 @@ struct Configuration {
   bool transportNeutrinos = false;
   bool generatorAudit = false;
   bool checkOverlaps = false;
-  // Calorímetros do end-cap (lacuna 8, Ciclo 19). Desligado por padrão; até
-  // o PR 19.3, que cria os volumes, Validate recusa true.
+  // Calorímetros do end-cap (lacuna 8, Ciclo 19). Desligado por padrão.
+  // Ligado, cria o presampler do end-cap e o EMEC (PR 19.3) e permite
+  // max_abs_eta até kEndcapMaxAbsEta.
   bool endcapCalorimeters = false;
 
   static Configuration Load(const std::filesystem::path& filename);

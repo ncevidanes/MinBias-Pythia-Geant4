@@ -1,4 +1,5 @@
 #include "CellSegmentation.hh"
+#include "EndcapGeometry.hh"
 #include "Sampling.hh"
 
 #include <cmath>
@@ -7,6 +8,7 @@
 #include <map>
 #include <set>
 #include <stdexcept>
+#include <vector>
 #include <string>
 #include <utility>
 
@@ -183,7 +185,7 @@ void CheckCentralSplit(const std::map<int, pg::Sampling>& samplings) {
 void CheckInvalidInputs(const std::map<int, pg::Sampling>& samplings) {
   Require(!pg::EncodeCellId({0, 0, 0, 0}).has_value(),
           "side=0 was accepted");
-  Require(!pg::EncodeCellId({10, 1, 0, 0}).has_value(),
+  Require(!pg::EncodeCellId({14, 1, 0, 0}).has_value(),
           "Unknown sampling was accepted");
   Require(!pg::EncodeCellId({0, 1, 1024, 0}).has_value(),
           "Oversized eta index was accepted");
@@ -322,6 +324,170 @@ void CheckDiskShape(const std::map<int, pg::Sampling>& samplings) {
 
 }  // namespace
 
+// Segmentação do end-cap (PR 19.3): faixas da tabela 1.3 do JINST 3 S08003.
+// O número de células por lado bate com os canais de leitura da tabela
+// (1536 do presampler e 62208 do EMEC, nos dois lados).
+void CheckEndcapSegmentation() {
+  const auto endcap = pg::MakeEndcapSamplings();
+  Require(endcap.size() == 4, "Expected PSE, EMEC1, EMEC2 and EMEC3");
+  const std::map<int, int> expectedPerSide{
+      {static_cast<int>(pg::SamplingId::PSE), 768},
+      {static_cast<int>(pg::SamplingId::EMEC1), 14272},
+      {static_cast<int>(pg::SamplingId::EMEC2), 11712},
+      {static_cast<int>(pg::SamplingId::EMEC3), 5120},
+  };
+  std::set<pg::CellId> ids;
+  int emecCells = 0;
+  for (const pg::Sampling& sampling : endcap) {
+    Require(sampling.shape == pg::SamplingShape::Disk, "end-cap must be disk");
+    Require(sampling.subdetector == pg::Subdetector::EMEC,
+            "PSE and EMEC belong to the EMEC subdetector");
+    const pg::CellSegmentation segmentation(sampling);
+    int perSide = 0;
+    for (const int side : {-1, 1}) {
+      int count = 0;
+      for (int eta = 0; eta < segmentation.NumberEtaBins(); ++eta) {
+        for (int phi = 0; phi < segmentation.NumberPhiBins(); ++phi) {
+          const auto cell = segmentation.Describe({sampling.id, side, eta, phi});
+          if (!cell.has_value()) {
+            continue;
+          }
+          ++count;
+          Require(ids.insert(cell->cellId).second, "repeated end-cap cell_id");
+          const auto located =
+              segmentation.Locate(cell->etaCenter, cell->phiCenter);
+          Require(located.has_value() && located->cellId == cell->cellId,
+                  "end-cap cell centre does not locate its own cell");
+        }
+      }
+      perSide = count;
+    }
+    Require(perSide == expectedPerSide.at(sampling.id),
+            sampling.name + " cell count per side");
+    if (sampling.id != static_cast<int>(pg::SamplingId::PSE)) {
+      emecCells += 2 * perSide;
+    }
+  }
+  Require(emecCells == 62208, "EMEC must have 62208 cells on both sides");
+
+  // Fronteiras das faixas do EMEC1: |eta| = 1,5 abre a faixa de 0,025/8 e
+  // 2,5 abre a roda interna, com delta phi de pi/32. O optional é conferido
+  // por Require(has_value()) antes do acesso.
+  // NOLINTBEGIN(bugprone-unchecked-optional-access)
+  const pg::CellSegmentation emec1(endcap[1]);
+  const auto atBoundary = emec1.Locate(1.5, 0.0);
+  const auto belowBoundary = emec1.Locate(1.4999, 0.0);
+  Require(atBoundary.has_value() && belowBoundary.has_value() &&
+              atBoundary->address.etaIndex == 4 &&
+              belowBoundary->address.etaIndex == 3,
+          "EMEC1 band boundary at 1.5");
+  RequireNear(atBoundary->etaMax - atBoundary->etaMin, 0.025 / 8.0, 1.0e-12,
+              "EMEC1 width at 1.5");
+  const auto inner = emec1.Locate(-3.15, 3.0);
+  Require(inner.has_value() && inner->address.side == -1 &&
+              inner->address.etaIndex == emec1.NumberEtaBins() - 1,
+          "EMEC1 last cell at eta = -3.15");
+  RequireNear(inner->phiMax - inner->phiMin, kPi / 32.0, 1.0e-12,
+              "EMEC1 inner wheel delta phi");
+  Require(!emec1.Locate(1.3, 0.0).has_value() &&
+              !emec1.Locate(3.25, 0.0).has_value(),
+          "EMEC1 located outside 1.375 < |eta| < 3.2");
+  // NOLINTEND(bugprone-unchecked-optional-access)
+  const pg::CellSegmentation emec2(endcap[2]);
+  Require(!emec2.Describe({emec2.Definition().id, 1,
+                           emec2.NumberEtaBins() - 1, 100})
+               .has_value(),
+          "EMEC2 inner wheel accepted phi index beyond its 64 bins");
+
+  // Faixas que não cobrem [minAbsEta, maxAbsEta] ou não são contíguas.
+  pg::Sampling broken = endcap[2];
+  broken.etaBands[1].minAbsEta = 1.45;
+  bool threw = false;
+  try {
+    const pg::CellSegmentation invalid(broken);
+  } catch (const std::invalid_argument&) {
+    threw = true;
+  }
+  Require(threw, "non-contiguous eta bands accepted");
+}
+
+// Geometria do EMEC (PR 19.3) com comprimentos de radiação nominais: as
+// fatias ficam no envelope, não se sobrepõem e seguem as fronteiras em X0.
+void CheckEmecGeometry() {
+  const pg::EmecWheelParameters outer = pg::EmecOuterWheel();
+  const pg::EmecWheelParameters inner = pg::EmecInnerWheel();
+  const double r25 = pg::EtaLineRadiusMm(2.5, pg::kEmecZFrontMm);
+  const double r32 = pg::EtaLineRadiusMm(3.2, pg::kEmecZFrontMm);
+  RequireNear(pg::EmecGapMm(outer, r25), 0.9, 1.0e-12, "outer gap at 2.5");
+  RequireNear(pg::EmecGapMm(outer, pg::kEmecROuterMm), 2.7, 1.0e-12,
+              "outer gap at the outer radius");
+  RequireNear(pg::EmecGapMm(inner, r32), 1.5, 1.0e-12, "inner gap at 3.2");
+  RequireNear(pg::EmecGapMm(inner, r25), 2.7, 1.0e-12, "inner gap at 2.5");
+  RequireNear(pg::EmecGapMm(inner, r25 + 50.0), 2.7, 1.0e-12,
+              "inner gap clamped beyond the wheel edge");
+  RequireNear(r32, 302.0, 1.0, "eta = 3.2 line at the EMEC front");
+
+  const auto presampler = pg::BuildPresamplerSlabs();
+  Require(presampler.size() == 1 && presampler[0].active &&
+              presampler[0].zFrontMm == 3625.0 &&
+              presampler[0].zBackMm == 3629.0 &&
+              presampler[0].rMinMm == 1232.0 &&
+              presampler[0].rMaxMm == 1700.0,
+          "presampler slab");
+
+  bool threw = false;
+  try {
+    (void)pg::BuildEmecSlabs({0.0, 7.0, 140.0});
+  } catch (const std::invalid_argument&) {
+    threw = true;
+  }
+  Require(threw, "non-positive radiation length accepted");
+
+  const pg::EmecRadiationLengths x0{7.3, 6.94, 140.0};
+  const std::vector<pg::EndcapSlab> slabs = pg::BuildEmecSlabs(x0);
+  Require(slabs.size() > 1000, "too few EMEC slabs");
+  const double zBack = pg::kEmecZFrontMm + pg::kEmecDepthMm;
+  std::set<int> outerIds;
+  std::set<int> innerIds;
+  for (const pg::EndcapSlab& slab : slabs) {
+    Require(slab.zFrontMm >= pg::kEmecZFrontMm - 1.0e-9 &&
+                slab.zBackMm <= zBack + 1.0e-9 &&
+                slab.zFrontMm < slab.zBackMm,
+            "EMEC slab outside the envelope in z");
+    Require(slab.rMaxMm <= pg::kEmecROuterMm + 1.0e-9 &&
+                slab.rMinMm >= pg::EtaLineRadiusMm(3.2, slab.zBackMm) - 1.0e-9 &&
+                slab.rMinMm < slab.rMaxMm,
+            "EMEC slab outside the envelope in r");
+    if (slab.wheel == pg::EndcapWheel::EmecOuter) {
+      Require(slab.rMinMm >= pg::EtaLineRadiusMm(2.5, slab.zBackMm) - 1.0e-9,
+              "outer wheel slab inside eta = 2.5");
+      outerIds.insert(slab.samplingId);
+    } else {
+      Require(slab.rMaxMm <= pg::EtaLineRadiusMm(2.5, slab.zFrontMm) + 1.0e-9,
+              "inner wheel slab beyond eta = 2.5");
+      innerIds.insert(slab.samplingId);
+    }
+  }
+  Require(outerIds == std::set<int>{11, 12, 13} &&
+              innerIds == std::set<int>{11, 12},
+          "EMEC samplings per wheel");
+
+  // Sem sobreposição: duas fatias que se cruzam em z não se cruzam em r.
+  for (std::size_t i = 0; i < slabs.size(); ++i) {
+    for (std::size_t j = i + 1; j < slabs.size(); ++j) {
+      const pg::EndcapSlab& a = slabs[i];
+      const pg::EndcapSlab& b = slabs[j];
+      const bool zOverlap = std::min(a.zBackMm, b.zBackMm) -
+                                std::max(a.zFrontMm, b.zFrontMm) >
+                            1.0e-9;
+      const bool rOverlap = std::min(a.rMaxMm, b.rMaxMm) -
+                                std::max(a.rMinMm, b.rMinMm) >
+                            1.0e-9;
+      Require(!(zOverlap && rOverlap), "EMEC slabs overlap");
+    }
+  }
+}
+
 int main() {
   try {
     const auto all = pg::MakeBarrelSamplings();
@@ -337,6 +503,8 @@ int main() {
     CheckPackedLayout();
     CheckBandedSegmentation(samplings);
     CheckDiskShape(samplings);
+    CheckEndcapSegmentation();
+    CheckEmecGeometry();
 
     std::cout << "Cell segmentation tests passed" << std::endl;
     return 0;

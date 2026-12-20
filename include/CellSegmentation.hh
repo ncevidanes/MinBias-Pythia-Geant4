@@ -5,6 +5,7 @@
 
 #include <cstdint>
 #include <optional>
+#include <vector>
 
 namespace pg {
 
@@ -47,19 +48,35 @@ class CellSegmentation {
 
   const Sampling& Definition() const { return sampling_; }
   int NumberEtaBins() const { return numberEtaBins_; }
+  // Com faixas de granularidade, o maior número de divisões em phi; um
+  // índice de phi além da faixa da célula não é endereçável.
   int NumberPhiBins() const { return numberPhiBins_; }
 
   std::optional<CellGeometry> Locate(double eta, double phi) const;
   std::optional<CellGeometry> Describe(const CellAddress& address) const;
 
  private:
-  bool IsBanded() const { return sampling_.minAbsEta > 0.0; }
+  // Faixa de |eta| com granularidade própria e o primeiro índice de eta
+  // dela.
+  struct Band {
+    double minAbsEta = 0.0;
+    double maxAbsEta = 0.0;
+    double deltaEta = 0.0;
+    double deltaPhi = 0.0;
+    int etaBins = 0;
+    int phiBins = 0;
+    int firstEtaIndex = 0;
+  };
+
+  bool IsBanded() const { return !bands_.empty(); }
+  const Band* BandOfIndex(int etaIndex) const;
   // Faixa em eta de uma célula da segmentação contínua (sem |eta| mínimo);
   // falso se o lado não combina com o índice.
   bool DescribeContinuousEta(const CellAddress& address, double* etaMinOut,
                              double* etaMaxOut) const;
 
   Sampling sampling_;
+  std::vector<Band> bands_;
   int numberEtaBins_ = 0;
   int numberPhiBins_ = 0;
 };

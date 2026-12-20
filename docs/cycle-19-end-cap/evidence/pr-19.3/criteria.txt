@@ -1,0 +1,66 @@
+# Critérios de aceite do PR 19.3 (presampler do end-cap e EMEC).
+# Fixados antes do aceite. Se um critério se mostrar mal escolhido depois
+# de ver os dados, o PR registra a falha e leva a decisão ao responsável.
+
+Decisões do responsável (2026-12-20):
+- o gap de LAr do EMEC segue o raio em anéis concêntricos, cada um com gap
+  fixo, na reta de gap contra raio da roda;
+- o absorvedor tem chumbo, aço e prepreg, como na fonte;
+- as fronteiras entre EMEC1, EMEC2 e EMEC3 ficam, em cada anel, na
+  profundidade que acumula 6 e 24 X0 (roda externa) e 24 X0 (interna) da
+  pilha modelada, sem o criostato à frente.
+
+Declaração: antes de fixar estes critérios, uma varredura de
+desenvolvimento rodou (material_scan, phi = 0,3, eta de 1,45 a 3,1) para
+conferir que a geometria montava. Ela deu, na soma EMEC1 + EMEC2 + EMEC3,
+27,4 X0 em |eta| = 1,5, 40,4 em 2,45 e de 28,5 a 35,9 na roda interna. As
+tolerâncias de H7 foram escolhidas depois de ver esses números; o registro
+do PR diz isso. O critério de 15% em torno da fonte foi o considerado no
+desenho, mas não há como provar que foi escrito antes da varredura.
+
+Referência A = 7d97c71 (master, merge do PR 19.2). Candidato B = head do
+PR. Mesmo worktree, mesma máquina. O C3 grava em acc-c2.root.
+
+Chave ausente (C1 a C5 do Ciclo 15):
+- H1: C1, C2, C4, C5: compare_root.C A contra B com exclusões
+  git_commit,git_describe: COMPARE_RESULT=PASS nos quatro.
+- H2: manifestos de C1, C2, C4, C5 idênticos entre A e B.
+- H3: C3 (--threads 2) de B contra o C2 de A por chave (compare_keyed.py,
+  exclusões git_commit,git_describe,threads,normalized_config): PASS.
+- H4: audit_root.C com AUDIT_RESULT=PASS em todos os arquivos de A e de B,
+  inclusive os de chave ligada.
+- H5: build/cell_map sem opção idêntico byte a byte entre A e B.
+
+Chave ligada (só B), com validation/cycle-19/endcap_single_electron.conf
+(elétron de 50 GeV, phi = 0,3, check_overlaps = true) e cópias com outro
+eta:
+- H6: sobreposições: todas as corridas de chave ligada saem com código 0, o
+  log não tem "Overlap is detected" nem G4Exception, e o número de
+  "Checking overlaps ... OK!" é declarado.
+- H7: espessura em X0, por build/material_scan em phi = 0,3, somando EMEC1,
+  EMEC2 e EMEC3:
+  - roda externa, eta = 1,5: de 20,4 a 27,6 X0 (24 X0 da fonte, mais ou
+    menos 15%; JINST 3 S08003, seção 5.2.3, p. 116);
+  - roda externa, eta = 2,45: de 32,3 a 43,7 X0 (38 X0, mais ou menos 15%);
+  - roda externa, eta de 1,5 a 2,45 em passos de 0,05 (e 2,45): nenhum
+    ponto mais de 0,5 X0 abaixo do anterior;
+  - roda interna, eta de 2,55 a 3,15 em passos de 0,05: cada ponto de 22,1
+    a 41,4 X0 (26 a 36 X0 da fonte, mais ou menos 15%) e nenhum mais de
+    0,5 X0 abaixo do anterior;
+  - fronteiras, roda externa, eta de 1,6 a 2,45: EMEC1 de 5 a 7 X0 e
+    EMEC1 + EMEC2 de 22,5 a 25,5 X0; roda interna, eta de 2,55 a 3,15:
+    EMEC1 de 22,5 a 25,5 X0.
+- H8: build/cell_map --endcap: linhas do barril iguais às da saída sem
+  opção, 1536 células no presampler do end-cap e 62208 no EMEC (canais de
+  leitura da tabela 1.3 do JINST, p. 9), sem cell_id repetido.
+- H9: todo cell_id gravado em hits pelas corridas de chave ligada está em
+  build/cell_map --endcap.
+- H10: elétron de 50 GeV, 20 eventos por ponto, eta = 1,65, 2,0, 2,3, 2,8 e
+  3,0: a fração da energia gravada em hits no subdetector EMEC (2) é de
+  pelo menos 0,95 em cada ponto; em eta = 1,65 o presampler do end-cap
+  (amostrador 10) tem energia gravada maior que zero.
+- H11: minimum bias com production.conf mais "endcap_calorimeters = true" e
+  "max_abs_eta = 4.9", 2 BCs com mu = 50: tempo e memória medidos e
+  registrados, sem critério de valor; a saída entra em H4 e H9.
+
+- H12: CTest completo com zero falhas e contagem declarada.

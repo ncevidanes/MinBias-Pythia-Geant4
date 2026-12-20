@@ -14,6 +14,7 @@
 #include "Sampling.hh"
 
 #include <cmath>
+#include <utility>
 
 namespace pg {
 
@@ -212,6 +213,79 @@ std::vector<Sampling> MakeBarrelSamplings() {
   return samplings;
 }
 
+namespace {
+
+// Disco do end-cap com a segmentação das faixas dadas. O envelope do EMEC
+// é o volume ativo do TDR (CERN/LHCC 96-41, seção 7.1, p. 224): face da
+// frente em z = 3704 mm, 510 mm de profundidade, raio externo de 2034 mm e
+// borda interna na linha de eta = 3,2 (302 mm na face da frente).
+Sampling MakeEndcapDisk(const SamplingId id, const Subdetector subdetector,
+                        std::vector<EtaBand> bands) {
+  Sampling sampling{};
+  sampling.id = static_cast<int>(id);
+  sampling.name = SamplingName(sampling.id);
+  sampling.subdetector = subdetector;
+  sampling.absorberMaterial = "G4_Galactic";
+  sampling.activeMaterial = "G4_lAr";
+  sampling.layers = 0;
+  sampling.absorberThicknessMm = 0.0;
+  sampling.activeThicknessMm = 0.0;
+  sampling.rMinMm = 302.0;
+  sampling.zHalfLengthMm = 0.0;
+  sampling.zCenterMm = 0.0;
+  sampling.deltaEta = bands.front().deltaEta;
+  sampling.deltaPhi = bands.front().deltaPhi;
+  sampling.maxAbsEta = bands.back().maxAbsEta;
+  sampling.minAbsEta = bands.front().minAbsEta;
+  sampling.shape = SamplingShape::Disk;
+  sampling.rOuterMm = 2034.0;
+  sampling.zFrontMm = 3704.0;
+  sampling.depthMm = 510.0;
+  sampling.etaBands = std::move(bands);
+  return sampling;
+}
+
+}  // namespace
+
+// Granularidade: JINST 3 S08003, tabela 1.3, p. 9. Delta phi = 0,1 vira
+// pi/32 e 0,025 vira pi/128, como no barril (64 e 256 divisões).
+std::vector<Sampling> MakeEndcapSamplings() {
+  constexpr double pi = 3.14159265358979323846;
+  constexpr double coarsePhi = pi / 32.0;
+  constexpr double finePhi = pi / 128.0;
+
+  std::vector<Sampling> samplings;
+
+  // Presampler: z = 3625 mm e raios de 1232 a 1700 mm (TDR, seção 7.4,
+  // p. 248); duas camadas de 2 mm de LAr (JINST, seção 5.2.3, p. 117),
+  // aqui uma camada de 4 mm, sem absorvedor.
+  Sampling pse = MakeEndcapDisk(SamplingId::PSE, Subdetector::EMEC,
+                                {{1.5, 1.8, 0.025, coarsePhi}});
+  pse.layers = 1;
+  pse.activeThicknessMm = 4.0;
+  pse.rMinMm = 1232.0;
+  pse.rOuterMm = 1700.0;
+  pse.zFrontMm = 3625.0;
+  pse.depthMm = 0.0;
+  samplings.push_back(pse);
+
+  samplings.push_back(MakeEndcapDisk(SamplingId::EMEC1, Subdetector::EMEC,
+                                     {{1.375, 1.425, 0.050, coarsePhi},
+                                      {1.425, 1.5, 0.025, coarsePhi},
+                                      {1.5, 1.8, 0.025 / 8.0, coarsePhi},
+                                      {1.8, 2.0, 0.025 / 6.0, coarsePhi},
+                                      {2.0, 2.4, 0.025 / 4.0, coarsePhi},
+                                      {2.4, 2.5, 0.025, coarsePhi},
+                                      {2.5, 3.2, 0.1, coarsePhi}}));
+  samplings.push_back(MakeEndcapDisk(SamplingId::EMEC2, Subdetector::EMEC,
+                                     {{1.375, 1.425, 0.050, finePhi},
+                                      {1.425, 2.5, 0.025, finePhi},
+                                      {2.5, 3.2, 0.1, coarsePhi}}));
+  samplings.push_back(MakeEndcapDisk(SamplingId::EMEC3, Subdetector::EMEC,
+                                     {{1.5, 2.5, 0.050, finePhi}}));
+  return samplings;
+}
+
 std::string SamplingName(const int id) {
   switch (static_cast<SamplingId>(id)) {
     case SamplingId::PSB:
@@ -234,6 +308,14 @@ std::string SamplingName(const int id) {
       return "TileExt2";
     case SamplingId::TileExt3:
       return "TileExt3";
+    case SamplingId::PSE:
+      return "PSE";
+    case SamplingId::EMEC1:
+      return "EMEC1";
+    case SamplingId::EMEC2:
+      return "EMEC2";
+    case SamplingId::EMEC3:
+      return "EMEC3";
   }
   return "Unknown";
 }

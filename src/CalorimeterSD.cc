@@ -48,7 +48,10 @@ G4bool CalorimeterSD::ProcessHits(G4Step* step,
   const G4ThreeVector& position = preStep->GetPosition();
   const double eta = Pseudorapidity(position);
   const Sampling& sampling = segmentation_.Definition();
-  if (std::abs(eta) > sampling.maxAbsEta) {
+  // Fora da faixa de |eta| do amostrador, o passo não entra em célula. No
+  // end-cap isso inclui |eta| < minAbsEta, nos cantos do disco (PR 19.3).
+  if (std::abs(eta) > sampling.maxAbsEta ||
+      std::abs(eta) < sampling.minAbsEta) {
     return false;
   }
 

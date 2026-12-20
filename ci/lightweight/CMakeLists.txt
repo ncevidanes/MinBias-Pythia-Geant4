@@ -70,6 +70,7 @@ add_lightweight_cpp_test(
   cell_segmentation
   "${REPOSITORY_ROOT}/tests/CellSegmentationTest.cc"
   "${REPOSITORY_ROOT}/src/CellSegmentation.cc"
+  "${REPOSITORY_ROOT}/src/EndcapGeometry.cc"
   "${REPOSITORY_ROOT}/src/Sampling.cc"
 )
 
