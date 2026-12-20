@@ -205,6 +205,120 @@ void CheckInvalidInputs(const std::map<int, pg::Sampling>& samplings) {
   Require(threw, "Non-divisible EMB1 granularity was accepted");
 }
 
+// cell_id de 24 bits (PR 19.2): o campo do amostrador cresce para cima e o
+// valor de uma célula do barril é o mesmo da fórmula de 23 bits.
+void CheckPackedLayout() {
+  Require(pg::kPackedCellIdBits == 24, "cell_id must use 24 bits");
+  Require(pg::kMaxPackedCellId == (pg::CellId{1} << 24) - 1,
+          "kMaxPackedCellId must be 2^24 - 1");
+  const auto id = pg::EncodeCellId({9, 1, 35, 63});
+  Require(id.has_value() &&
+              *id == ((pg::CellId{9} << 19) | (pg::CellId{1} << 18) |
+                      (pg::CellId{35} << 8) | pg::CellId{63}),
+          "barrel cell_id changed value");
+  Require(*id < (pg::CellId{1} << 23), "barrel cell_id left 23 bits");
+  Require(static_cast<int>(pg::Subdetector::LAr) == 0 &&
+              static_cast<int>(pg::Subdetector::Tile) == 1 &&
+              static_cast<int>(pg::Subdetector::EMEC) == 2 &&
+              static_cast<int>(pg::Subdetector::HEC) == 3 &&
+              static_cast<int>(pg::Subdetector::FCal) == 4,
+          "Subdetector values changed");
+}
+
+// Segmentação com |eta| mínimo: índices a partir de minAbsEta em cada lado.
+// NOLINTBEGIN(bugprone-unchecked-optional-access)
+void CheckBandedSegmentation(const std::map<int, pg::Sampling>& samplings) {
+  pg::Sampling band = samplings.at(static_cast<int>(pg::SamplingId::EMB2));
+  band.minAbsEta = 1.5;
+  band.maxAbsEta = 2.5;
+  band.deltaEta = 0.1;
+  const pg::CellSegmentation segmentation(band);
+  Require(segmentation.NumberEtaBins() == 10, "banded eta bin count");
+
+  const auto first = segmentation.Locate(1.5, 0.1);
+  Require(first.has_value() && first->address.etaIndex == 0 &&
+              first->address.side == 1,
+          "eta = minAbsEta not in the first bin");
+  RequireNear(first->etaMin, 1.5, 1.0e-12, "first banded cell etaMin");
+  RequireNear(first->etaMax, 1.6, 1.0e-12, "first banded cell etaMax");
+
+  const auto last = segmentation.Locate(-2.5, 0.1);
+  Require(last.has_value() && last->address.etaIndex == 9 &&
+              last->address.side == -1,
+          "eta = -maxAbsEta not in the last bin of side -1");
+  RequireNear(last->etaMin, -2.5, 1.0e-12, "last banded cell etaMin");
+  RequireNear(last->etaMax, -2.4, 1.0e-12, "last banded cell etaMax");
+
+  const auto middle = segmentation.Locate(2.05, 0.1);
+  Require(middle.has_value() && middle->address.etaIndex == 5,
+          "eta = 2.05 not in bin 5");
+  Require(!segmentation.Locate(1.49, 0.1).has_value() &&
+              !segmentation.Locate(-1.49, 0.1).has_value() &&
+              !segmentation.Locate(0.0, 0.1).has_value() &&
+              !segmentation.Locate(2.51, 0.1).has_value(),
+          "banded segmentation accepted eta outside the band");
+
+  std::set<pg::CellId> ids;
+  for (const int side : {-1, 1}) {
+    for (int eta = 0; eta < segmentation.NumberEtaBins(); ++eta) {
+      for (int phi = 0; phi < segmentation.NumberPhiBins(); ++phi) {
+        const auto cell = segmentation.Describe({band.id, side, eta, phi});
+        Require(cell.has_value(), "banded cell not described");
+        Require(cell->etaMin < cell->etaMax, "banded cell with empty eta");
+        Require((side > 0) == (cell->etaMin > 0.0),
+                "banded cell on the wrong side");
+        const auto back = segmentation.Locate(cell->etaCenter,
+                                              cell->phiCenter);
+        Require(back.has_value() && back->cellId == cell->cellId,
+                "banded cell centre not located in the same cell");
+        Require(ids.insert(cell->cellId).second, "banded cell_id repeated");
+      }
+    }
+  }
+
+  for (const double minAbsEta : {-0.1, 2.5, 3.0,
+                                 std::numeric_limits<double>::quiet_NaN()}) {
+    pg::Sampling invalid = band;
+    invalid.minAbsEta = minAbsEta;
+    bool threw = false;
+    try {
+      const pg::CellSegmentation rejected(invalid);
+      (void)rejected;
+    } catch (const std::invalid_argument&) {
+      threw = true;
+    }
+    Require(threw, "invalid minAbsEta accepted");
+  }
+  pg::Sampling nonDivisible = band;
+  nonDivisible.minAbsEta = 1.55;
+  bool threw = false;
+  try {
+    const pg::CellSegmentation rejected(nonDivisible);
+    (void)rejected;
+  } catch (const std::invalid_argument&) {
+    threw = true;
+  }
+  Require(threw, "non-divisible eta band accepted");
+}
+// NOLINTEND(bugprone-unchecked-optional-access)
+
+void CheckDiskShape(const std::map<int, pg::Sampling>& samplings) {
+  pg::Sampling disk = samplings.at(static_cast<int>(pg::SamplingId::EMB2));
+  Require(disk.shape == pg::SamplingShape::Cylinder,
+          "barrel sampling is not a cylinder");
+  const double cylinderRMax = disk.RMaxMm();
+  RequireNear(cylinderRMax,
+              disk.rMinMm + disk.layers * disk.LayerThicknessMm(), 1.0e-9,
+              "cylinder RMaxMm changed");
+  disk.shape = pg::SamplingShape::Disk;
+  disk.rOuterMm = 2034.0;
+  disk.zFrontMm = 3704.0;
+  RequireNear(disk.RMaxMm(), 2034.0, 0.0, "disk RMaxMm is not rOuterMm");
+  RequireNear(disk.ZBackMm(),
+              3704.0 + disk.layers * disk.LayerThicknessMm(), 1.0e-9,
+              "disk ZBackMm");
+}
+
 }  // namespace
 
 int main() {
@@ -219,6 +333,9 @@ int main() {
     CheckBoundaries(samplings);
     CheckCentralSplit(samplings);
     CheckInvalidInputs(samplings);
+    CheckPackedLayout();
+    CheckBandedSegmentation(samplings);
+    CheckDiskShape(samplings);
 
     std::cout << "Cell segmentation tests passed" << std::endl;
     return 0;

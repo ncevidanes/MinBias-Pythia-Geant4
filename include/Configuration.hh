@@ -83,6 +83,9 @@ struct Configuration {
   bool transportNeutrinos = false;
   bool generatorAudit = false;
   bool checkOverlaps = false;
+  // Calorímetros do end-cap (lacuna 8, Ciclo 19). Desligado por padrão; até
+  // o PR 19.3, que cria os volumes, Validate recusa true.
+  bool endcapCalorimeters = false;
 
   static Configuration Load(const std::filesystem::path& filename);
   static std::map<int, double> ParseMuProfile(

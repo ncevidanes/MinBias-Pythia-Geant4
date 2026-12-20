@@ -1,0 +1,40 @@
+# Critérios de aceite do PR 19.2 (cell_id de 24 bits, Subdetector do
+# end-cap, chave endcap_calorimeters, descrição de disco em Sampling).
+# Fixados antes de rodar. Se um critério se mostrar mal escolhido depois de
+# ver os dados, o PR registra a falha e leva a decisão ao responsável.
+
+Decisões do responsável (2026-12-19):
+- Subdetector ganha EMEC = 2, HEC = 3 e FCal = 4; LAr = 0 e Tile = 1 não
+  mudam;
+- a chave endcap_calorimeters é reconhecida, mas Validate recusa true até o
+  PR 19.3, que cria os volumes.
+
+Referência A = 3119ae7 (master; o simulador é o mesmo de 9b7d8cb, base do
+plano: git diff 9b7d8cb..3119ae7 vazio em src/, include/, app/, config/,
+scripts/ e CMakeLists.txt). Candidato B = head do PR. Mesmo worktree,
+mesma máquina, como no Ciclo 15. O C3 grava em acc-c2.root, como no
+procedimento do Ciclo 15.
+
+Chave ausente (C1 a C5 do Ciclo 15):
+- G1: C1, C2, C4, C5: compare_root.C A contra B com exclusões
+  git_commit,git_describe: COMPARE_RESULT=PASS nos quatro.
+- G2: manifestos de C1, C2, C4, C5 idênticos entre A e B.
+- G3: C3 (--threads 2) em B contra o C2 de A por chave (compare_keyed.py,
+  exclusões git_commit,git_describe,threads,normalized_config): PASS.
+- G4: audit_root.C com AUDIT_RESULT=PASS em todos os arquivos de A e de B.
+
+Mapa de células:
+- G5: a saída de build/cell_map de B é idêntica byte a byte à de A: mesmos
+  cell_id, mesmas colunas, mesmas linhas.
+
+Chave explícita:
+- G6: C2 de B com uma cópia de production.conf acrescida de
+  "endcap_calorimeters = false": compare_root.C contra o C2 de A com as
+  exclusões git_commit,git_describe,normalized_config, PASS; o texto
+  normalizado igual ao de A fora da linha config (o caminho do arquivo).
+- G7: dry run de B recusa "endcap_calorimeters = true", com mensagem que
+  cita o PR 19.3, e recusa um valor que não seja booleano.
+
+- G8: CTest completo com zero falhas e contagem declarada; os testes novos
+  (cell_id de 24 bits, Subdetector, chave e segmentação com |eta| mínimo)
+  entram em executáveis existentes.

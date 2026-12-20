@@ -83,7 +83,7 @@ struct Input {
   Double_t timeFirst = 0.0;
 };
 
-constexpr double kMaxCellId = 8388607.0;  // 2^23 - 1, kMaxPackedCellId
+constexpr double kMaxCellId = 16777215.0;  // 2^24 - 1, kMaxPackedCellId
 
 std::string MetadataText(TFile& file, const char* name) {
   auto* tree = file.Get<TTree>("metadata");

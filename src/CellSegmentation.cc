@@ -15,7 +15,7 @@ constexpr double kTwoPi = 2.0 * kPi;
 constexpr int kPhiBits = 8;
 constexpr int kEtaBits = 10;
 constexpr int kSideBits = 1;
-constexpr int kSamplingBits = 4;
+constexpr int kSamplingBits = 5;
 constexpr int kEtaShift = kPhiBits;
 constexpr int kSideShift = kEtaShift + kEtaBits;
 constexpr int kSamplingShift = kSideShift + kSideBits;
@@ -27,7 +27,7 @@ constexpr int kLargestSamplingId =
     static_cast<int>(SamplingId::TileExt3);
 
 static_assert(kSamplingShift + kSamplingBits == kPackedCellIdBits,
-              "The packed cell ID layout must use exactly 23 bits.");
+              "The packed cell ID layout must use exactly 24 bits.");
 
 int ExactBinCount(const double span, const double width,
                   const std::string& coordinate) {
@@ -129,9 +129,20 @@ CellSegmentation::CellSegmentation(Sampling sampling)
       sampling_.maxAbsEta <= 0.0) {
     throw std::invalid_argument("Sampling maxAbsEta must be finite and positive");
   }
+  if (!std::isfinite(sampling_.minAbsEta) || sampling_.minAbsEta < 0.0 ||
+      sampling_.minAbsEta >= sampling_.maxAbsEta) {
+    throw std::invalid_argument(
+        "Sampling minAbsEta must be in [0, maxAbsEta)");
+  }
 
-  numberEtaBins_ = ExactBinCount(
-      2.0 * sampling_.maxAbsEta, sampling_.deltaEta, "eta");
+  // Com |eta| mínimo, os índices de eta contam a partir de minAbsEta em cada
+  // lado e o lado vem do sinal. Sem ele, contam de -maxAbsEta a maxAbsEta.
+  numberEtaBins_ =
+      IsBanded()
+          ? ExactBinCount(sampling_.maxAbsEta - sampling_.minAbsEta,
+                          sampling_.deltaEta, "eta")
+          : ExactBinCount(2.0 * sampling_.maxAbsEta, sampling_.deltaEta,
+                          "eta");
   numberPhiBins_ =
       ExactBinCount(kTwoPi, sampling_.deltaPhi, "phi");
 
@@ -154,8 +165,18 @@ std::optional<CellGeometry> CellSegmentation::Locate(
     return std::nullopt;
   }
 
+  const double absEta = std::abs(eta);
+  if (IsBanded() && absEta < sampling_.minAbsEta) {
+    return std::nullopt;
+  }
+
   int etaIndex = 0;
-  if (eta == sampling_.maxAbsEta) {
+  if (IsBanded()) {
+    etaIndex = absEta == sampling_.maxAbsEta
+                   ? numberEtaBins_ - 1
+                   : static_cast<int>(std::floor(
+                         (absEta - sampling_.minAbsEta) / sampling_.deltaEta));
+  } else if (eta == sampling_.maxAbsEta) {
     etaIndex = numberEtaBins_ - 1;
   } else if (eta == 0.0) {
     etaIndex = numberEtaBins_ / 2;
@@ -189,33 +210,15 @@ std::optional<CellGeometry> CellSegmentation::Describe(
     return std::nullopt;
   }
 
-  const int middle = numberEtaBins_ / 2;
-  if (numberEtaBins_ % 2 == 0) {
-    const int expectedSide = address.etaIndex < middle ? -1 : 1;
-    if (address.side != expectedSide) {
-      return std::nullopt;
-    }
-  } else if ((address.etaIndex < middle && address.side != -1) ||
-             (address.etaIndex > middle && address.side != 1)) {
-    return std::nullopt;
-  }
-
-  double etaMin = -sampling_.maxAbsEta +
-                  address.etaIndex * sampling_.deltaEta;
-  double etaMax = etaMin + sampling_.deltaEta;
-  if (address.side < 0) {
-    etaMax = std::min(etaMax, 0.0);
-  } else {
-    etaMin = std::max(etaMin, 0.0);
-  }
-  if (numberEtaBins_ % 2 == 0) {
-    if (address.etaIndex == middle - 1) {
-      etaMax = 0.0;
-    } else if (address.etaIndex == middle) {
-      etaMin = 0.0;
-    }
-  }
-  if (!(etaMin < etaMax)) {
+  double etaMin = 0.0;
+  double etaMax = 0.0;
+  if (IsBanded()) {
+    const double low =
+        sampling_.minAbsEta + address.etaIndex * sampling_.deltaEta;
+    const double high = low + sampling_.deltaEta;
+    etaMin = address.side < 0 ? -high : low;
+    etaMax = address.side < 0 ? -low : high;
+  } else if (!DescribeContinuousEta(address, &etaMin, &etaMax)) {
     return std::nullopt;
   }
 
@@ -236,6 +239,43 @@ std::optional<CellGeometry> CellSegmentation::Describe(
       0.5 * (etaMin + etaMax),
       0.5 * (phiMin + phiMax),
   };
+}
+
+bool CellSegmentation::DescribeContinuousEta(const CellAddress& address,
+                                             double* etaMinOut,
+                                             double* etaMaxOut) const {
+  const int middle = numberEtaBins_ / 2;
+  if (numberEtaBins_ % 2 == 0) {
+    const int expectedSide = address.etaIndex < middle ? -1 : 1;
+    if (address.side != expectedSide) {
+      return false;
+    }
+  } else if ((address.etaIndex < middle && address.side != -1) ||
+             (address.etaIndex > middle && address.side != 1)) {
+    return false;
+  }
+
+  double etaMin = -sampling_.maxAbsEta +
+                  address.etaIndex * sampling_.deltaEta;
+  double etaMax = etaMin + sampling_.deltaEta;
+  if (address.side < 0) {
+    etaMax = std::min(etaMax, 0.0);
+  } else {
+    etaMin = std::max(etaMin, 0.0);
+  }
+  if (numberEtaBins_ % 2 == 0) {
+    if (address.etaIndex == middle - 1) {
+      etaMax = 0.0;
+    } else if (address.etaIndex == middle) {
+      etaMin = 0.0;
+    }
+  }
+  if (!(etaMin < etaMax)) {
+    return false;
+  }
+  *etaMinOut = etaMin;
+  *etaMaxOut = etaMax;
+  return true;
 }
 
 }  // namespace pg

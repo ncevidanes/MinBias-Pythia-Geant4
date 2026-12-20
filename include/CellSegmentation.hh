@@ -10,7 +10,10 @@ namespace pg {
 
 using CellId = std::uint64_t;
 
-constexpr int kPackedCellIdBits = 23;
+// 5 bits de amostrador (os mais altos), 1 de lado, 10 de eta e 8 de phi. O
+// campo do amostrador passou de 4 para 5 bits no PR 19.2, crescendo para
+// cima: os cell_id do barril mantêm o valor.
+constexpr int kPackedCellIdBits = 24;
 constexpr CellId kMaxPackedCellId =
     (CellId{1} << kPackedCellIdBits) - CellId{1};
 
@@ -50,6 +53,12 @@ class CellSegmentation {
   std::optional<CellGeometry> Describe(const CellAddress& address) const;
 
  private:
+  bool IsBanded() const { return sampling_.minAbsEta > 0.0; }
+  // Faixa em eta de uma célula da segmentação contínua (sem |eta| mínimo);
+  // falso se o lado não combina com o índice.
+  bool DescribeContinuousEta(const CellAddress& address, double* etaMinOut,
+                             double* etaMaxOut) const;
+
   Sampling sampling_;
   int numberEtaBins_ = 0;
   int numberPhiBins_ = 0;
