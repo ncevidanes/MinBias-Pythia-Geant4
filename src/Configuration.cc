@@ -332,6 +332,7 @@ Configuration Configuration::Load(const std::filesystem::path& filename) {
       "beam_zt_correlation",
       "beam_half_crossing_angle_urad",
       "beam_crossing_plane",
+      "endcap_calorimeters",
   };
   for (const auto& [key, value] : values) {
     (void)value;
@@ -389,6 +390,8 @@ Configuration Configuration::Load(const std::filesystem::path& filename) {
                 "transport_neutrinos");
   result.generatorAudit =
       ParseBool(optional("generator_audit", "false"), "generator_audit");
+  result.endcapCalorimeters = ParseBool(
+      optional("endcap_calorimeters", "false"), "endcap_calorimeters");
   result.checkOverlaps =
       ParseBool(optional("check_overlaps", "false"), "check_overlaps");
   result.printEvery =
@@ -695,6 +698,11 @@ void Configuration::Validate() const {
       !std::isfinite(beamSigmaTns) || beamSigmaTns < 0.0) {
     throw std::runtime_error(
         "os sigmas do feixe devem ser finitos e não negativos");
+  }
+  if (endcapCalorimeters) {
+    throw std::runtime_error(
+        "endcap_calorimeters = true ainda não tem volumes: o end-cap entra "
+        "a partir do PR 19.3");
   }
   if (!std::isfinite(maxAbsEta) || maxAbsEta <= 0.0 || maxAbsEta > 1.8) {
     throw std::runtime_error(

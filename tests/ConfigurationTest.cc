@@ -765,6 +765,25 @@ int main() {
       Require(rejected, "Validate accepted a non-finite time window");
     }
 
+    // Calorímetros do end-cap (lacuna 8): até o PR 19.3, só false.
+    {
+      Write(configPath, ValidConfiguration());
+      const auto plain = pg::Configuration::Load(configPath);
+      Write(configPath, ValidConfiguration() + "endcap_calorimeters = false\n");
+      const auto explicitOff = pg::Configuration::Load(configPath);
+      Require(!plain.endcapCalorimeters && !explicitOff.endcapCalorimeters,
+              "end-cap enabled without the key set to true");
+      Require(explicitOff.NormalizedText() == plain.NormalizedText() &&
+                  plain.NormalizedText().find("endcap") == std::string::npos,
+              "endcap_calorimeters = false changed the normalized text");
+      ExpectRejected(configPath,
+                     ValidConfiguration() + "endcap_calorimeters = true\n",
+                     "a partir do PR 19.3");
+      ExpectRejected(configPath,
+                     ValidConfiguration() + "endcap_calorimeters = sim\n",
+                     "endcap_calorimeters");
+    }
+
     // Região luminosa (lacuna 3).
     {
       Write(configPath, ValidConfiguration());

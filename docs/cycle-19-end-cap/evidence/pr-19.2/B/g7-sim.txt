@@ -1,0 +1,2 @@
+Erro: Valor booleano inválido para endcap_calorimeters: sim
+exit=1

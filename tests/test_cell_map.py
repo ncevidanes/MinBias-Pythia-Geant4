@@ -2,7 +2,7 @@
 """Testa build/cell_map, o mapa de células do calorímetro (lacuna 4).
 
 Roda o executável e confere: cabeçalho e formato; cell_id único, dentro dos
-23 bits do empacotamento e em ordem crescente; centros dentro das faixas e
+24 bits do empacotamento e em ordem crescente; centros dentro das faixas e
 lado igual ao sinal de η; o total de células endereçáveis e de
 instrumentadas; e a coluna instrumented contra a faixa de η do cilindro em
 dois amostradores, calculada aqui de forma independente.
@@ -58,8 +58,8 @@ def main() -> int:
     ids = [int(row[0]) for row in rows]
     check("cell_id em ordem crescente e sem repetição",
           all(a < b for a, b in zip(ids, ids[1:])))
-    check("cell_id dentro de 23 bits",
-          all(0 <= value < (1 << 23) for value in ids))
+    check("cell_id dentro de 24 bits",
+          all(0 <= value < (1 << 24) for value in ids))
 
     bad_geometry = []
     for row in rows:

@@ -1,0 +1,2 @@
+COMPARE_EXCLUDED_METADATA=config_file,git_commit,git_describe,normalized_config
+COMPARE_RESULT=PASS

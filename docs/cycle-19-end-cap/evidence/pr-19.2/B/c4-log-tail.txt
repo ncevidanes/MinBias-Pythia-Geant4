@@ -1,0 +1,30 @@
+=======================================================================
+
+=========================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Initializing workers...
+=========================================================================
+
+... set ntuple merging row mode : row-wise - done
+... create file : <worktree>/outputs/.acc-c4.root.partial.root - done
+... open analysis file : <worktree>/outputs/.acc-c4.root.partial.root - done
+... open main analysis file : <worktree>/outputs/.acc-c4.root.partial.root - done
+
+========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 3 tasks with 3 events/task...
+========================================================================================
+
+G4WT0 >      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+... set ntuple merging row mode : row-wise - done
+G4WT0 > [BC 0] interações 1/1, primárias transportadas 1, células/subeventos 138
+G4WT0 > [BC 1] interações 1/1, primárias transportadas 1, células/subeventos 127
+G4WT0 > [BC 2] interações 1/1, primárias transportadas 1, células/subeventos 128
+G4WT0 > [BC 3] interações 1/1, primárias transportadas 1, células/subeventos 128
+G4WT0 > [BC 4] interações 1/1, primárias transportadas 1, células/subeventos 148
+G4WT0 > [BC 5] interações 1/1, primárias transportadas 1, células/subeventos 143
+G4WT0 > [BC 6] interações 1/1, primárias transportadas 1, células/subeventos 149
+G4WT0 > [BC 7] interações 1/1, primárias transportadas 1, células/subeventos 123
+G4WT0 > [BC 8] interações 1/1, primárias transportadas 1, células/subeventos 143
+G4WT0 > [BC 9] interações 1/1, primárias transportadas 1, células/subeventos 229
+... write file : <worktree>/outputs/.acc-c4.root.partial.root - done
+... close file : <worktree>/outputs/.acc-c4.root.partial.root - done
+Simulação concluída: "<worktree>/outputs/acc-c4.root"

@@ -310,11 +310,11 @@ COVERAGE_ENFORCE_BASELINE=1
 The canonical baseline identifier is:
 
 ```text
-cycle-18.4a
+cycle-19.2
 ```
 
 It derives from `cycle-13.6F2-R1A-R1`; the global counts changed in PRs
-15.7, 17.3, 17.4, 18.1, 18.3, 18.4 and 18.4a and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
+15.7, 17.3, 17.4, 18.1, 18.3, 18.4, 18.4a and 19.2 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
 
 The baseline expects:
 
@@ -322,12 +322,12 @@ The baseline expects:
 CTest count: 45
 
 global lines:
-  total:    2383
-  executed: 1247
+  total:    2416
+  executed: 1278
 
 global branches:
-  total: 5238
-  taken: 1749
+  total: 5354
+  taken: 1815
 ```
 
 The coverage baseline also records selected component-level line and
@@ -561,7 +561,13 @@ branches) and `src/ActionInitialization.cc` (0/11 to 0/13 lines, 0/34 to
 0/44 branches) are not reached by any test. Global lines went from
 1242/2349 to 1247/2383 and branches from 1741/5167 to 1749/5238; the
 EventState component count changed as above and the other component
-counts did not change.
+counts did not change. PR 19.2 widened the cell_id to 24 bits and added
+the end-cap switch: `src/CellSegmentation.cc` went from 115/135 to 142/163
+lines and from 103/291 to 152/374 branches and `src/Configuration.cc`
+from 499/553 to 503/558 lines and from 1126/2523 to 1143/2556 branches,
+exercised by the new `cell_segmentation_test` and `configuration_test`
+cases. Global lines went from 1247/2383 to 1278/2416 and branches from
+1749/5238 to 1815/5354; the component counts did not change.
 
 Current structural expectations are:
 
@@ -572,8 +578,8 @@ lightweight C++ tests:             12
 lightweight Python tests:          16
 lightweight total tests:           28
 clang-tidy translation units:      20
-coverage global lines:      1247/2383
-coverage global branches:   1749/5238
+coverage global lines:      1278/2416
+coverage global branches:   1815/5354
 ```
 
 These values are intentionally explicit.
