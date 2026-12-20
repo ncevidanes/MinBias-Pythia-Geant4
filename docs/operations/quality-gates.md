@@ -310,11 +310,11 @@ COVERAGE_ENFORCE_BASELINE=1
 The canonical baseline identifier is:
 
 ```text
-cycle-19.2
+cycle-19.3
 ```
 
 It derives from `cycle-13.6F2-R1A-R1`; the global counts changed in PRs
-15.7, 17.3, 17.4, 18.1, 18.3, 18.4, 18.4a and 19.2 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
+15.7, 17.3, 17.4, 18.1, 18.3, 18.4, 18.4a, 19.2 and 19.3 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
 
 The baseline expects:
 
@@ -573,7 +573,19 @@ added `include/EndcapGeometry.hh`, `src/EndcapGeometry.cc` and
 `src/EndcapGeometry.cc` is compiled into the lightweight
 `cell_segmentation` test (lightweight translation units 20 to 21), and
 `app/material_scan.cc` needs Geant4 and stays out of the lightweight
-project.
+project. In coverage, `src/EndcapGeometry.cc` (new, 111/118 lines,
+46/135 branches) is exercised by `cell_segmentation_test`;
+`src/CellSegmentation.cc` went from 142/163 to 184/209 lines and from
+152/374 to 172/452 branches, `src/Configuration.cc` from 503/558 to
+512/569 lines and from 1143/2556 to 1165/2602 branches, `src/Sampling.cc`
+from 90/101 to 140/152 lines and from 65/326 to 88/404 branches and
+`app/cell_map.cc` from 40/43 to 58/61 lines and from 33/50 to 52/74
+branches, exercised by the new test cases; `app/material_scan.cc` (new,
+0/82 lines, 0/148 branches), `src/DetectorConstruction.cc` (0/113 to
+0/181 lines, 0/206 to 0/752 branches) and `src/CalorimeterSD.cc` (0/45 to
+0/51 lines, 0/22 to 0/60 branches) are not reached by any test. Global
+lines went from 1278/2416 to 1508/2816 and branches from 1815/5354 to
+1945/6447; the component counts did not change.
 
 Current structural expectations are:
 
@@ -584,8 +596,8 @@ lightweight C++ tests:             12
 lightweight Python tests:          16
 lightweight total tests:           28
 clang-tidy translation units:      21
-coverage global lines:      1278/2416
-coverage global branches:   1815/5354
+coverage global lines:      1508/2816
+coverage global branches:   1945/6447
 ```
 
 These values are intentionally explicit.
