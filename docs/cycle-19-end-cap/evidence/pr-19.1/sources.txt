@@ -1,0 +1,20 @@
+# Fontes da geometria do end-cap (PR 19.1)
+
+## JINST
+ATLAS Collaboration, The ATLAS Experiment at the CERN Large Hadron Collider,
+JINST 3 (2008) S08003. Mesmo PDF do PR 17.4 (docs/cycle-17-open-gaps/evidence/pr-17.4/sources.txt).
+c31b45ed4d346ca71448a0ee53f6e4d50a99cebb9d9f3c69586c4d960aaa7306  The_ATLAS_Collaboration_2008_J._Inst._3_S08003.pdf
+Texto extraído com pdftotext -layout; figuras 5.15 e 5.19 lidas como imagem.
+Páginas: as do rodapé do artigo (página do PDF = página do artigo + 31).
+
+## TDR
+ATLAS Collaboration, ATLAS Liquid Argon Calorimeter Technical Design Report,
+CERN/LHCC 96-41, 15 de dezembro de 1996, CDS 331061. Edição corrigida, baixada pelo responsável.
+1cb16cddf0c9734105fb600276628c514f755623ec8a83e467175a6ce2209074  CERN-LHCC-96-41.pdf
+525 páginas. Fora do capítulo 7, página do PDF = página do relatório.
+O capítulo 7 está incompleto no PDF: as páginas 251 a 277 do PDF são as
+p. 223 a 249 do relatório, só em imagem, sem camada de texto, e foram lidas
+como imagem; a página 278 do PDF é um erro de conversão de EPS; faltam as
+p. 250 a 278 do relatório. Os valores citados do capítulo 7 (p. 223 a 228 e
+248) estão nas páginas presentes. Os demais capítulos foram lidos com
+pdftotext -layout.
