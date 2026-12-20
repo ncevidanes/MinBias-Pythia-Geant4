@@ -1,0 +1,40 @@
+=======================================================================
+
+=========================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Initializing workers...
+=========================================================================
+
+... set ntuple merging row mode : row-wise - done
+... create file : <worktree>/outputs/.acc-e1.65.root.partial.root - done
+... open analysis file : <worktree>/outputs/.acc-e1.65.root.partial.root - done
+... open main analysis file : <worktree>/outputs/.acc-e1.65.root.partial.root - done
+
+========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 5 tasks with 4 events/task...
+========================================================================================
+
+G4WT0 >      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+... set ntuple merging row mode : row-wise - done
+G4WT0 > [BC 0] interações 1/1, primárias transportadas 1, células/subeventos 306
+G4WT0 > [BC 1] interações 1/1, primárias transportadas 1, células/subeventos 353
+G4WT0 > [BC 2] interações 1/1, primárias transportadas 1, células/subeventos 334
+G4WT0 > [BC 3] interações 1/1, primárias transportadas 1, células/subeventos 297
+G4WT0 > [BC 4] interações 1/1, primárias transportadas 1, células/subeventos 299
+G4WT0 > [BC 5] interações 1/1, primárias transportadas 1, células/subeventos 291
+G4WT0 > [BC 6] interações 1/1, primárias transportadas 1, células/subeventos 281
+G4WT0 > [BC 7] interações 1/1, primárias transportadas 1, células/subeventos 414
+G4WT0 > [BC 8] interações 1/1, primárias transportadas 1, células/subeventos 359
+G4WT0 > [BC 9] interações 1/1, primárias transportadas 1, células/subeventos 323
+G4WT0 > [BC 10] interações 1/1, primárias transportadas 1, células/subeventos 328
+G4WT0 > [BC 11] interações 1/1, primárias transportadas 1, células/subeventos 294
+G4WT0 > [BC 12] interações 1/1, primárias transportadas 1, células/subeventos 244
+G4WT0 > [BC 13] interações 1/1, primárias transportadas 1, células/subeventos 357
+G4WT0 > [BC 14] interações 1/1, primárias transportadas 1, células/subeventos 288
+G4WT0 > [BC 15] interações 1/1, primárias transportadas 1, células/subeventos 338
+G4WT0 > [BC 16] interações 1/1, primárias transportadas 1, células/subeventos 276
+G4WT0 > [BC 17] interações 1/1, primárias transportadas 1, células/subeventos 356
+G4WT0 > [BC 18] interações 1/1, primárias transportadas 1, células/subeventos 300
+G4WT0 > [BC 19] interações 1/1, primárias transportadas 1, células/subeventos 339
+... write file : <worktree>/outputs/.acc-e1.65.root.partial.root - done
+... close file : <worktree>/outputs/.acc-e1.65.root.partial.root - done
+Simulação concluída: "<worktree>/outputs/acc-e1.65.root"

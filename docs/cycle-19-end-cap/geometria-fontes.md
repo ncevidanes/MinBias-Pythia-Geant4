@@ -68,8 +68,8 @@ de acordo com a faixa de espessura completa.
 
 Limitação para o PR 19.3. Num disco de composição constante, a espessura
 em X0 ao longo de um raio projetivo cai devagar quando |η| sobe. O ATLAS vai
-de 24 a 38 X0 porque o gap de LAr diminui com o raio. Representar isso exige
-gaps diferentes por faixa de raio. A escolha fica para o 19.3, com o critério
+de 24 a 38 X0 porque o gap de LAr fica menor quando o raio diminui.
+Representar isso exige gaps diferentes por faixa de raio. A escolha fica para o 19.3, com o critério
 de X0 fixado antes de rodar.
 
 ## HEC

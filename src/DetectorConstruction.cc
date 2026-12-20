@@ -1,6 +1,7 @@
 #include "DetectorConstruction.hh"
 
 #include "CalorimeterSD.hh"
+#include "EndcapGeometry.hh"
 
 #include "G4AutoDelete.hh"
 #include "G4Material.hh"
@@ -16,11 +17,40 @@
 #include "G4UniformMagField.hh"
 #include "G4VisAttributes.hh"
 
+#include <cstdio>
+#include <map>
 #include <stdexcept>
 #include <string>
 #include <utility>
 
 namespace pg {
+namespace {
+
+// Absorvedor do EMEC como uma mistura só, por massa, de chumbo, aço inox e
+// prepreg nas espessuras da roda. O prepreg (fibra de vidro com epóxi) é
+// aproximado por G4_GLASS_PLATE; ele pesa cerca de 0,5% do X0 do período.
+G4Material* EmecAbsorberMaterial(const std::string& name,
+                                 const EmecWheelParameters& wheel) {
+  if (auto* existing = G4Material::GetMaterial(name, false)) {
+    return existing;
+  }
+  auto* nist = G4NistManager::Instance();
+  auto* lead = nist->FindOrBuildMaterial("G4_Pb", true);
+  auto* steel = nist->FindOrBuildMaterial("G4_STAINLESS-STEEL", true);
+  auto* prepreg = nist->FindOrBuildMaterial("G4_GLASS_PLATE", true);
+  const double leadMass = lead->GetDensity() * wheel.leadMm;
+  const double steelMass = steel->GetDensity() * wheel.steelMm;
+  const double prepregMass = prepreg->GetDensity() * wheel.prepregMm;
+  const double totalMass = leadMass + steelMass + prepregMass;
+  auto* material = new G4Material(
+      name, totalMass / wheel.AbsorberThicknessMm(), 3);
+  material->AddMaterial(lead, leadMass / totalMass);
+  material->AddMaterial(steel, steelMass / totalMass);
+  material->AddMaterial(prepreg, prepregMass / totalMass);
+  return material;
+}
+
+}  // namespace
 
 DetectorConstruction::DetectorConstruction(Configuration configuration)
     : configuration_(std::move(configuration)) {}
@@ -44,7 +74,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
 
   const std::vector<Sampling> samplings = MakeBarrelSamplings();
   for (const Sampling& sampling : samplings) {
-    if (sampling.rMinMm < Configuration::kCalorimeterInnerRadiusMm) {
+    if (sampling.shape == SamplingShape::Cylinder &&
+        sampling.rMinMm < Configuration::kCalorimeterInnerRadiusMm) {
       throw std::runtime_error(
           "Amostrador " + sampling.name +
           " começa antes do raio usado na validação de campo e material");
@@ -137,7 +168,71 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
     sensitiveGroups_.push_back(std::move(group));
   }
 
+  if (configuration_.endcapCalorimeters) {
+    ConstructEndcap(worldLogical);
+  }
+
   return worldPhysical;
+}
+
+void DetectorConstruction::ConstructEndcap(G4LogicalVolume* worldLogical) {
+  auto* nist = G4NistManager::Instance();
+  auto* lar = nist->FindOrBuildMaterial("G4_lAr", true);
+  auto* outerAbsorber =
+      EmecAbsorberMaterial("PG_EMEC_OuterAbsorber", EmecOuterWheel());
+  auto* innerAbsorber =
+      EmecAbsorberMaterial("PG_EMEC_InnerAbsorber", EmecInnerWheel());
+
+  const EmecRadiationLengths x0{outerAbsorber->GetRadlen() / mm,
+                                innerAbsorber->GetRadlen() / mm,
+                                lar->GetRadlen() / mm};
+  G4cout << "EMEC: X0 do absorvedor = " << x0.outerAbsorberMm
+         << " mm (roda externa), " << x0.innerAbsorberMm
+         << " mm (interna); X0 do LAr = " << x0.larMm << " mm" << G4endl;
+
+  std::vector<EndcapSlab> slabs = BuildPresamplerSlabs();
+  const std::vector<EndcapSlab> emec = BuildEmecSlabs(x0);
+  slabs.insert(slabs.end(), emec.begin(), emec.end());
+
+  std::map<int, SensitiveGroup> groups;
+  for (const Sampling& sampling : MakeEndcapSamplings()) {
+    groups.emplace(sampling.id, SensitiveGroup{sampling, {}});
+  }
+
+  for (const EndcapSlab& slab : slabs) {
+    char tag[64];
+    std::snprintf(tag, sizeof(tag), "_W%d_R%02d_P%03d_%s",
+                  static_cast<int>(slab.wheel), slab.ring, slab.period,
+                  slab.active ? "Active" : "Absorber");
+    const std::string name = SamplingName(slab.samplingId) + tag;
+    G4Material* material = lar;
+    if (!slab.active) {
+      material = slab.wheel == EndcapWheel::EmecInner ? innerAbsorber
+                                                      : outerAbsorber;
+    }
+    const double halfZ = 0.5 * (slab.zBackMm - slab.zFrontMm);
+    const double centerZ = 0.5 * (slab.zBackMm + slab.zFrontMm);
+    auto* solid = new G4Tubs(name + "_Solid", slab.rMinMm * mm,
+                             slab.rMaxMm * mm, halfZ * mm, 0.0, 360.0 * deg);
+    auto* logical = new G4LogicalVolume(solid, material, name + "_Logical");
+    for (const double sign : {-1.0, 1.0}) {
+      new G4PVPlacement(nullptr, G4ThreeVector(0.0, 0.0, sign * centerZ * mm),
+                        logical,
+                        name + (sign < 0.0 ? "_C_Physical" : "_A_Physical"),
+                        worldLogical, false, sign < 0.0 ? 0 : 1,
+                        configuration_.checkOverlaps);
+    }
+    if (slab.active) {
+      groups.at(slab.samplingId).logicalVolumes.push_back(logical);
+    }
+  }
+
+  for (auto& [id, group] : groups) {
+    G4cout << "End-cap: " << group.sampling.name << " com "
+           << group.logicalVolumes.size() << " volumes ativos por lado"
+           << G4endl;
+    sensitiveGroups_.push_back(std::move(group));
+  }
 }
 
 void DetectorConstruction::ConstructSDandField() {

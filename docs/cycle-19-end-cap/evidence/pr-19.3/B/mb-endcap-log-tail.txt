@@ -1,0 +1,40 @@
+ | SoftQCD:inelastic                             |                       on |          off                         | 
+ |                                                                                                                 | 
+ *-------  End PYTHIA Flag + Mode + Parm + Word + FVec + MVec + PVec + WVec Settings  -----------------------------* 
+... set ntuple merging row mode : row-wise - done
+... create file : <worktree>/outputs/.acc-mb.root.partial.root - done
+... open analysis file : <worktree>/outputs/.acc-mb.root.partial.root - done
+... open main analysis file : <worktree>/outputs/.acc-mb.root.partial.root - done
+
+========================================================================================
+--> G4TaskRunManager::CreateAndStartWorkers() --> Creating 2 tasks with 1 events/task...
+========================================================================================
+
+G4WT0 >      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+... set ntuple merging row mode : row-wise - done
+
+ --------  PYTHIA Info Listing  ---------------------------------------- 
+ 
+ Beam A: id =   2212, pz =  7.000e+03, e =  7.000e+03, m =  9.383e-01.
+ Beam B: id =   2212, pz = -7.000e+03, e =  7.000e+03, m =  9.383e-01.
+
+ In 1: id =   21, x =  2.225e-05, pdf =  5.815e+01 at Q2 =  2.249e+01.
+ In 2: id =   21, x =  2.065e-02, pdf =  3.910e+00 at same Q2.
+
+ Process non-diffractive with code 101 is 2 -> 2.
+ Subprocess g g -> g g with code 111 is 2 -> 2.
+ It has sHat =  9.005e+01,    tHat = -4.372e+01,    uHat = -4.633e+01,
+       pTHat =  4.743e+00,   m3Hat =  0.000e+00,   m4Hat =  0.000e+00,
+    thetaHat =  1.542e+00,  phiHat =  4.460e+00.
+     alphaEM =  7.577e-03,  alphaS =  2.353e-01    at Q2 =  2.950e+01.
+
+ Impact parameter b =  1.351e+00 gives enhancement factor =  1.460e-01.
+ Max pT scale for MPI =  4.743e+00, ISR =  4.743e+00, FSR =  4.743e+00.
+ Number of MPI =     1, ISR =     2, FSRproc =    15, FSRreson =     0.
+
+ --------  End PYTHIA Info Listing  ------------------------------------
+ PYTHIA Warning in SimpleSpaceShower::pT2nextQCD: weight above unity
+G4WT0 > [BC 0] interações 50/50, primárias transportadas 6968, células/subeventos 632690
+... write file : <worktree>/outputs/.acc-mb.root.partial.root - done
+... close file : <worktree>/outputs/.acc-mb.root.partial.root - done
+Simulação concluída: "<worktree>/outputs/acc-mb.root"

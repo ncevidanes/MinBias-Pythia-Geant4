@@ -1,0 +1,21 @@
+# sha256sum -c do inventário da revisão 3 no head do PR 19.3 (00a60ab)
+config/production.conf: OK
+config/pythia_minbias.cmnd: OK
+include/Configuration.hh: FAILED
+include/SeedPolicy.hh: OK
+include/StableRandom.hh: OK
+include/RootSchema.hh: OK
+include/ParticleDecision.hh: OK
+include/EventState.hh: OK
+include/CellSegmentation.hh: FAILED
+include/Sampling.hh: FAILED
+include/RootOutput.hh: OK
+src/Configuration.cc: FAILED
+src/PrimaryGeneratorAction.cc: OK
+src/EventAction.cc: OK
+src/RootOutput.cc: OK
+src/CellSegmentation.cc: FAILED
+src/Sampling.cc: FAILED
+src/DetectorConstruction.cc: FAILED
+app/main.cc: OK
+sha256sum: WARNING: 7 computed checksums did NOT match

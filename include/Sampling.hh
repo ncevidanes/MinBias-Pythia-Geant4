@@ -37,6 +37,21 @@ enum class SamplingId : int {
   TileExt1 = 7,
   TileExt2 = 8,
   TileExt3 = 9,
+  // End-cap (Ciclo 19). O presampler e as três camadas do EMEC; cada id
+  // cobre os dois lados e as duas rodas do EMEC.
+  PSE = 10,
+  EMEC1 = 11,
+  EMEC2 = 12,
+  EMEC3 = 13,
+};
+
+// Faixa de |eta| com granularidade própria (JINST 3 S08003, tabela 1.3).
+// As faixas de um amostrador são contíguas e crescentes.
+struct EtaBand {
+  double minAbsEta;
+  double maxAbsEta;
+  double deltaEta;
+  double deltaPhi;
 };
 
 struct Sampling {
@@ -60,6 +75,13 @@ struct Sampling {
   SamplingShape shape = SamplingShape::Cylinder;
   double rOuterMm = 0.0;
   double zFrontMm = 0.0;
+  // Profundidade em z de um disco cuja estrutura em camadas não é uniforme
+  // (o EMEC, montado em src/EndcapGeometry.cc). Zero: layers camadas
+  // iguais.
+  double depthMm = 0.0;
+  // Granularidade por faixa de |eta|. Vazio: uma faixa só, com deltaEta e
+  // deltaPhi, de minAbsEta a maxAbsEta.
+  std::vector<EtaBand> etaBands{};
 
   double LayerThicknessMm() const {
     return absorberThicknessMm + activeThicknessMm;
@@ -73,10 +95,18 @@ struct Sampling {
   }
 
   // Face de trás de um disco, em |z|.
-  double ZBackMm() const { return zFrontMm + layers * LayerThicknessMm(); }
+  double ZBackMm() const {
+    if (depthMm > 0.0) {
+      return zFrontMm + depthMm;
+    }
+    return zFrontMm + layers * LayerThicknessMm();
+  }
 };
 
 std::vector<Sampling> MakeBarrelSamplings();
+// Presampler do end-cap e EMEC, na ordem dos ids. Segmentação e envelope;
+// as camadas do EMEC são montadas por src/EndcapGeometry.cc.
+std::vector<Sampling> MakeEndcapSamplings();
 std::string SamplingName(int id);
 
 }  // namespace pg

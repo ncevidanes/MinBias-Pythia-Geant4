@@ -1,0 +1,3 @@
+CELL_MAP_IDENTICO linhas=134145
+cbab3369c9c3948976bd1231f4a08d0990237d9abb2194f5381909fad107ec99  <scratch>/A/cell_map.csv
+cbab3369c9c3948976bd1231f4a08d0990237d9abb2194f5381909fad107ec99  <scratch>/B/cell_map.csv

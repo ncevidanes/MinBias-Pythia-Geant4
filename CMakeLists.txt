@@ -180,6 +180,7 @@ add_executable(
   src/CellSegmentation.cc
   src/Configuration.cc
   src/DetectorConstruction.cc
+  src/EndcapGeometry.cc
   src/EventAction.cc
   src/EventState.cc
   src/Interruption.cc
@@ -227,6 +228,32 @@ target_include_directories(
     "${PROJECT_SOURCE_DIR}/include"
 )
 pythia_enable_project_warnings(cell_map)
+
+# Varredura de material em X0 e lambda (PR 19.3): a geometria do simulador
+# percorrida pelo G4Navigator, sem física.
+add_executable(
+  material_scan
+  app/material_scan.cc
+  src/CalorimeterSD.cc
+  src/CellSegmentation.cc
+  src/Configuration.cc
+  src/DetectorConstruction.cc
+  src/EndcapGeometry.cc
+  src/EventState.cc
+  src/LineageInfo.cc
+  src/Sampling.cc
+)
+target_include_directories(
+  material_scan
+  PRIVATE
+    "${PROJECT_SOURCE_DIR}/include"
+)
+pythia_enable_project_warnings(material_scan)
+target_link_libraries(
+  material_scan
+  PRIVATE
+    ${Geant4_LIBRARIES}
+)
 
 # Validação de partícula única (Ciclos 6.3 a 6.6), em validation/cycle-06/.
 add_library(
@@ -288,6 +315,7 @@ if(BUILD_TESTING)
     cell_segmentation_test
     tests/CellSegmentationTest.cc
     src/CellSegmentation.cc
+    src/EndcapGeometry.cc
     src/Sampling.cc
   )
   target_include_directories(

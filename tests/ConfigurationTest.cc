@@ -765,7 +765,9 @@ int main() {
       Require(rejected, "Validate accepted a non-finite time window");
     }
 
-    // Calorímetros do end-cap (lacuna 8): até o PR 19.3, só false.
+    // Calorímetros do end-cap (lacuna 8): false é igual à chave ausente;
+    // true entra no texto normalizado, permite max_abs_eta até 4,9 e exige
+    // solenoide e material antes do presampler do end-cap.
     {
       Write(configPath, ValidConfiguration());
       const auto plain = pg::Configuration::Load(configPath);
@@ -776,9 +778,42 @@ int main() {
       Require(explicitOff.NormalizedText() == plain.NormalizedText() &&
                   plain.NormalizedText().find("endcap") == std::string::npos,
               "endcap_calorimeters = false changed the normalized text");
+
+      const std::string endcap =
+          Replace(ValidConfiguration(), "max_abs_eta = 1.8",
+                  "max_abs_eta = 4.9") +
+          "endcap_calorimeters = true\n";
+      Write(configPath, endcap);
+      const auto on = pg::Configuration::Load(configPath);
+      Require(on.endcapCalorimeters && on.maxAbsEta == 4.9,
+              "endcap_calorimeters = true not loaded");
+      Require(on.NormalizedText().find("endcap_calorimeters = true\n") !=
+                  std::string::npos,
+              "endcap_calorimeters = true missing from the normalized text");
       ExpectRejected(configPath,
-                     ValidConfiguration() + "endcap_calorimeters = true\n",
-                     "a partir do PR 19.3");
+                     Replace(endcap, "max_abs_eta = 4.9",
+                             "max_abs_eta = 4.9001"),
+                     "(0, 4.9]");
+      ExpectRejected(configPath,
+                     Replace(ValidConfiguration(), "max_abs_eta = 1.8",
+                             "max_abs_eta = 3.2"),
+                     "(0, 1.8]");
+      const std::string solenoid =
+          "solenoid_field_tesla = 2\nsolenoid_radius_mm = 1150\n";
+      Write(configPath,
+            endcap + solenoid + "solenoid_half_length_mm = 3625\n");
+      Require(pg::Configuration::Load(configPath).HasSolenoid(),
+              "solenoid ending at the end-cap presampler rejected");
+      ExpectRejected(configPath,
+                     endcap + solenoid + "solenoid_half_length_mm = 3626\n",
+                     "solenoid_half_length_mm deve ser no");
+      ExpectRejected(configPath,
+                     endcap +
+                         "upstream_material = G4_Al\n"
+                         "upstream_inner_radius_mm = 1150\n"
+                         "upstream_thickness_mm = 50\n"
+                         "upstream_half_length_mm = 3700\n",
+                     "upstream_half_length_mm deve ser no");
       ExpectRejected(configPath,
                      ValidConfiguration() + "endcap_calorimeters = sim\n",
                      "endcap_calorimeters");

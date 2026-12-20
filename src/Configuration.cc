@@ -700,11 +700,23 @@ void Configuration::Validate() const {
         "os sigmas do feixe devem ser finitos e não negativos");
   }
   if (endcapCalorimeters) {
-    throw std::runtime_error(
-        "endcap_calorimeters = true ainda não tem volumes: o end-cap entra "
-        "a partir do PR 19.3");
-  }
-  if (!std::isfinite(maxAbsEta) || maxAbsEta <= 0.0 || maxAbsEta > 1.8) {
+    if (HasSolenoid() && solenoidHalfLengthMm > kEndcapFrontZMm) {
+      throw std::runtime_error(
+          "com endcap_calorimeters, solenoid_half_length_mm deve ser no "
+          "máximo 3625, antes do presampler do end-cap");
+    }
+    if (HasUpstreamMaterial() && upstreamHalfLengthMm > kEndcapFrontZMm) {
+      throw std::runtime_error(
+          "com endcap_calorimeters, upstream_half_length_mm deve ser no "
+          "máximo 3625, antes do presampler do end-cap");
+    }
+    if (!std::isfinite(maxAbsEta) || maxAbsEta <= 0.0 ||
+        maxAbsEta > kEndcapMaxAbsEta) {
+      throw std::runtime_error(
+          "max_abs_eta deve estar em (0, 4.9] com endcap_calorimeters");
+    }
+  } else if (!std::isfinite(maxAbsEta) || maxAbsEta <= 0.0 ||
+             maxAbsEta > kBarrelMaxAbsEta) {
     throw std::runtime_error(
         "max_abs_eta deve estar em (0, 1.8] para esta geometria");
   }
@@ -789,6 +801,9 @@ void Configuration::Print(std::ostream& output) const {
     output << "beam_half_crossing_angle_urad = " << beamHalfCrossingAngleUrad
            << '\n'
            << "beam_crossing_plane = " << beamCrossingPlane << '\n';
+  }
+  if (endcapCalorimeters) {
+    output << "endcap_calorimeters = " << endcapCalorimeters << '\n';
   }
   output << "max_abs_eta = " << maxAbsEta << '\n'
          << "transport_neutrinos = " << transportNeutrinos << '\n'
