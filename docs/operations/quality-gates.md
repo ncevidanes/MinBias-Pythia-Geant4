@@ -225,7 +225,7 @@ clang-format-21
 At the Cycle 13.7 baseline, the formatting gate expects exactly:
 
 ```text
-57 tracked C/C++ source and header files
+60 tracked C/C++ source and header files
 ```
 
 The CI invocation uses dry-run error mode:
@@ -259,7 +259,7 @@ At the Cycle 13.7 baseline, the expected lightweight translation-unit
 count is:
 
 ```text
-20
+21
 ```
 
 Each selected translation unit is checked with:
@@ -271,7 +271,7 @@ Each selected translation unit is checked with:
 Therefore a `clang-tidy` diagnostic promoted by the configured checks
 causes the quality gate to fail.
 
-The 20-translation-unit expectation is a structural guard and must be
+The 21-translation-unit expectation is a structural guard and must be
 reviewed if the lightweight project changes intentionally.
 
 ## 9. Permanent CPU sanitizer gate
@@ -567,17 +567,23 @@ lines and from 103/291 to 152/374 branches and `src/Configuration.cc`
 from 499/553 to 503/558 lines and from 1126/2523 to 1143/2556 branches,
 exercised by the new `cell_segmentation_test` and `configuration_test`
 cases. Global lines went from 1247/2383 to 1278/2416 and branches from
-1749/5238 to 1815/5354; the component counts did not change.
+1749/5238 to 1815/5354; the component counts did not change. PR 19.3
+added `include/EndcapGeometry.hh`, `src/EndcapGeometry.cc` and
+`app/material_scan.cc` (tracked C/C++ files 57 to 60);
+`src/EndcapGeometry.cc` is compiled into the lightweight
+`cell_segmentation` test (lightweight translation units 20 to 21), and
+`app/material_scan.cc` needs Geant4 and stays out of the lightweight
+project.
 
 Current structural expectations are:
 
 ```text
 full CTest tests:                  45
-tracked C/C++ files:               57
+tracked C/C++ files:               60
 lightweight C++ tests:             12
 lightweight Python tests:          16
 lightweight total tests:           28
-clang-tidy translation units:      20
+clang-tidy translation units:      21
 coverage global lines:      1278/2416
 coverage global branches:   1815/5354
 ```
