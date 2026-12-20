@@ -482,13 +482,17 @@ void audit_root(const char* filename = "outputs/minbias_smoke.root",
       audit.Check(subevent >= 0 && subevent < eventIterator->second,
                   "hit possui subevento fora do intervalo solicitado");
     }
+    // cell_id de 24 bits desde o PR 19.2. Amostradores: 0 a 3 do LAr do
+    // barril, 4 a 9 do Tile, 10 a 13 do presampler do end-cap e do EMEC
+    // (PR 19.3).
     audit.Check(std::isfinite(cellId) && cellId >= 0.0 &&
-                    cellId <= 8388607.0 && std::floor(cellId) == cellId,
+                    cellId <= 16777215.0 && std::floor(cellId) == cellId,
                 "cell_id inválido");
-    audit.Check(sampling >= 0 && sampling <= 9,
+    audit.Check(sampling >= 0 && sampling <= 13,
                 "sampling inválido em hits");
     audit.Check((sampling <= 3 && subdetector == 0) ||
-                    (sampling >= 4 && subdetector == 1),
+                    (sampling >= 4 && sampling <= 9 && subdetector == 1) ||
+                    (sampling >= 10 && subdetector == 2),
                 "subdetector incompatível com sampling");
     audit.Check(side == -1 || side == 1, "side inválido em hits");
     audit.Check(etaIndex >= 0 && phiIndex >= 0 && phiIndex <= 255,
