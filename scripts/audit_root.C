@@ -484,15 +484,16 @@ void audit_root(const char* filename = "outputs/minbias_smoke.root",
     }
     // cell_id de 24 bits desde o PR 19.2. Amostradores: 0 a 3 do LAr do
     // barril, 4 a 9 do Tile, 10 a 13 do presampler do end-cap e do EMEC
-    // (PR 19.3).
+    // (PR 19.3), 14 a 17 do HEC (PR 19.4).
     audit.Check(std::isfinite(cellId) && cellId >= 0.0 &&
                     cellId <= 16777215.0 && std::floor(cellId) == cellId,
                 "cell_id inválido");
-    audit.Check(sampling >= 0 && sampling <= 13,
+    audit.Check(sampling >= 0 && sampling <= 17,
                 "sampling inválido em hits");
     audit.Check((sampling <= 3 && subdetector == 0) ||
                     (sampling >= 4 && sampling <= 9 && subdetector == 1) ||
-                    (sampling >= 10 && subdetector == 2),
+                    (sampling >= 10 && sampling <= 13 && subdetector == 2) ||
+                    (sampling >= 14 && subdetector == 3),
                 "subdetector incompatível com sampling");
     audit.Check(side == -1 || side == 1, "side inválido em hits");
     audit.Check(etaIndex >= 0 && phiIndex >= 0 && phiIndex <= 255,

@@ -206,4 +206,70 @@ std::vector<EndcapSlab> BuildEmecSlabs(const EmecRadiationLengths& x0) {
   return slabs;
 }
 
+namespace {
+
+void AppendHecWheel(const EndcapWheel wheel, const HecWheelParameters& params,
+                    std::vector<EndcapSlab>* slabs) {
+  const int secondSamplingId = params.firstSamplingId + 1;
+  double z = params.zFrontMm;
+  for (int plate = 0; plate <= params.gaps; ++plate) {
+    // Placa: a da frente (0) antes do gap 1; a placa k vem depois do gap k
+    // e leva o amostrador dele; a da frente leva o do gap 1.
+    const int ownGap = std::max(plate, 1);
+    const int samplingId = ownGap <= params.firstSectionGaps
+                               ? params.firstSamplingId
+                               : secondSamplingId;
+    const bool narrow =
+        wheel == EndcapWheel::HecFront && plate < kHecNarrowPlates;
+    const double plateThickness =
+        plate == 0 ? params.frontPlateMm : params.plateMm;
+
+    if (plate > 0) {
+      // Gap "plate" antes da placa de mesmo número. O raio interno é o da
+      // placa de trás: os gaps 1 a 8 da roda da frente ficam entre placas
+      // de 372 mm (dedução).
+      const int gap = plate;
+      const double gapRMin = narrow ? kHecRInnerNarrowMm : kHecRInnerMm;
+      const double parts[3] = {kHecLArHalfMm, kHecElectrodeMm, kHecLArHalfMm};
+      for (int part = 0; part < 3; ++part) {
+        EndcapSlab slab;
+        slab.samplingId = samplingId;
+        slab.wheel = wheel;
+        slab.ring = part;
+        slab.period = gap;
+        slab.active = part != 1;
+        slab.electrode = part == 1;
+        slab.zFrontMm = z;
+        slab.zBackMm = z + parts[part];
+        slab.rMinMm = gapRMin;
+        slab.rMaxMm = kHecROuterMm;
+        slabs->push_back(slab);
+        z = slab.zBackMm;
+      }
+    }
+
+    EndcapSlab slab;
+    slab.samplingId = samplingId;
+    slab.wheel = wheel;
+    slab.ring = 0;
+    slab.period = plate;
+    slab.active = false;
+    slab.zFrontMm = z;
+    slab.zBackMm = z + plateThickness;
+    slab.rMinMm = narrow ? kHecRInnerNarrowMm : kHecRInnerMm;
+    slab.rMaxMm = kHecROuterMm;
+    slabs->push_back(slab);
+    z = slab.zBackMm;
+  }
+}
+
+}  // namespace
+
+std::vector<EndcapSlab> BuildHecSlabs() {
+  std::vector<EndcapSlab> slabs;
+  AppendHecWheel(EndcapWheel::HecFront, kHecFrontWheel, &slabs);
+  AppendHecWheel(EndcapWheel::HecRear, kHecRearWheel, &slabs);
+  return slabs;
+}
+
 }  // namespace pg

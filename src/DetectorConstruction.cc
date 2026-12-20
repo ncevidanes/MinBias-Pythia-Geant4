@@ -190,9 +190,14 @@ void DetectorConstruction::ConstructEndcap(G4LogicalVolume* worldLogical) {
          << " mm (roda externa), " << x0.innerAbsorberMm
          << " mm (interna); X0 do LAr = " << x0.larMm << " mm" << G4endl;
 
+  auto* copper = nist->FindOrBuildMaterial("G4_Cu", true);
+  auto* polyimide = nist->FindOrBuildMaterial("G4_KAPTON", true);
+
   std::vector<EndcapSlab> slabs = BuildPresamplerSlabs();
   const std::vector<EndcapSlab> emec = BuildEmecSlabs(x0);
   slabs.insert(slabs.end(), emec.begin(), emec.end());
+  const std::vector<EndcapSlab> hec = BuildHecSlabs();
+  slabs.insert(slabs.end(), hec.begin(), hec.end());
 
   std::map<int, SensitiveGroup> groups;
   for (const Sampling& sampling : MakeEndcapSamplings()) {
@@ -203,12 +208,22 @@ void DetectorConstruction::ConstructEndcap(G4LogicalVolume* worldLogical) {
     char tag[64];
     std::snprintf(tag, sizeof(tag), "_W%d_R%02d_P%03d_%s",
                   static_cast<int>(slab.wheel), slab.ring, slab.period,
-                  slab.active ? "Active" : "Absorber");
+                  slab.active      ? "Active"
+                  : slab.electrode ? "Electrode"
+                                   : "Absorber");
     const std::string name = SamplingName(slab.samplingId) + tag;
     G4Material* material = lar;
-    if (!slab.active) {
-      material = slab.wheel == EndcapWheel::EmecInner ? innerAbsorber
-                                                      : outerAbsorber;
+    if (slab.electrode) {
+      material = polyimide;
+    } else if (!slab.active) {
+      const bool hecSlab = slab.wheel == EndcapWheel::HecFront ||
+                           slab.wheel == EndcapWheel::HecRear;
+      if (hecSlab) {
+        material = copper;
+      } else {
+        material = slab.wheel == EndcapWheel::EmecInner ? innerAbsorber
+                                                        : outerAbsorber;
+      }
     }
     const double halfZ = 0.5 * (slab.zBackMm - slab.zFrontMm);
     const double centerZ = 0.5 * (slab.zBackMm + slab.zFrontMm);

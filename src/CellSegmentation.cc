@@ -24,7 +24,7 @@ constexpr CellId kEtaMask = (CellId{1} << kEtaBits) - CellId{1};
 constexpr CellId kSamplingMask =
     (CellId{1} << kSamplingBits) - CellId{1};
 constexpr int kLargestSamplingId =
-    static_cast<int>(SamplingId::EMEC3);
+    static_cast<int>(SamplingId::HEC4);
 
 static_assert(kSamplingShift + kSamplingBits == kPackedCellIdBits,
               "The packed cell ID layout must use exactly 24 bits.");

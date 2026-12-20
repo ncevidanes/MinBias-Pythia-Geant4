@@ -13,6 +13,8 @@
 
 #include "Sampling.hh"
 
+#include "EndcapGeometry.hh"
+
 #include <cmath>
 #include <utility>
 
@@ -283,6 +285,43 @@ std::vector<Sampling> MakeEndcapSamplings() {
                                       {2.5, 3.2, 0.1, coarsePhi}}));
   samplings.push_back(MakeEndcapDisk(SamplingId::EMEC3, Subdetector::EMEC,
                                      {{1.5, 2.5, 0.050, finePhi}}));
+
+  // HEC: 0,1 x 0,1 até |eta| = 2,5 e 0,2 x 0,2 acima (JINST, tabela 1.3,
+  // p. 9). A faixa de cada seção sai dos raios modelados, alinhada à grade
+  // de 0,1 e 0,2 (decisão do responsável, 2026-12-20): o raio externo de
+  // 2030 mm na frente e atrás da seção dá o |eta| mínimo, e o raio interno
+  // dá o máximo. A tabela dá 1,5 a 3,2 para as quatro.
+  constexpr double hecCoarsePhi = pi / 16.0;
+  const struct {
+    const HecWheelParameters* wheel;
+    double minAbsEta;
+    double maxAbsEta;
+    SamplingId id;
+    bool firstSection;
+  } hecSections[] = {
+      {&kHecFrontWheel, 1.5, 3.3, SamplingId::HEC1, true},
+      {&kHecFrontWheel, 1.5, 3.1, SamplingId::HEC2, false},
+      {&kHecRearWheel, 1.6, 3.3, SamplingId::HEC3, true},
+      {&kHecRearWheel, 1.7, 3.3, SamplingId::HEC4, false},
+  };
+  for (const auto& section : hecSections) {
+    Sampling hec = MakeEndcapDisk(
+        section.id, Subdetector::HEC,
+        {{section.minAbsEta, 2.5, 0.1, coarsePhi},
+         {2.5, section.maxAbsEta, 0.2, hecCoarsePhi}});
+    hec.absorberMaterial = "G4_Cu";
+    const HecWheelParameters& wheel = *section.wheel;
+    hec.zFrontMm =
+        section.firstSection ? wheel.zFrontMm : wheel.SectionBoundaryZMm();
+    hec.depthMm = section.firstSection
+                      ? wheel.SectionBoundaryZMm() - wheel.zFrontMm
+                      : wheel.zFrontMm + wheel.DepthMm() -
+                            wheel.SectionBoundaryZMm();
+    hec.rMinMm = section.id == SamplingId::HEC1 ? kHecRInnerNarrowMm
+                                                : kHecRInnerMm;
+    hec.rOuterMm = kHecROuterMm;
+    samplings.push_back(hec);
+  }
   return samplings;
 }
 
@@ -316,6 +355,14 @@ std::string SamplingName(const int id) {
       return "EMEC2";
     case SamplingId::EMEC3:
       return "EMEC3";
+    case SamplingId::HEC1:
+      return "HEC1";
+    case SamplingId::HEC2:
+      return "HEC2";
+    case SamplingId::HEC3:
+      return "HEC3";
+    case SamplingId::HEC4:
+      return "HEC4";
   }
   return "Unknown";
 }
