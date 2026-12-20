@@ -1,0 +1,14 @@
+== A c1 contra B c1
+IGUAL
+== A c2 contra B c2
+IGUAL
+== A c4 contra B c4
+IGUAL
+== A c5 contra B c5
+IGUAL
+== A c2 contra B c2off (só a linha config pode diferir)
+1c1
+< config = "<worktree>/config/production.conf"
+---
+> config = "<worktree>/config/acc-c2off.conf"
+diff_exit=1

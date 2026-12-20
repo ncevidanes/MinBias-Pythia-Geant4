@@ -1,0 +1,2 @@
+Erro: endcap_calorimeters = true ainda não tem volumes: o end-cap entra a partir do PR 19.3
+exit=1

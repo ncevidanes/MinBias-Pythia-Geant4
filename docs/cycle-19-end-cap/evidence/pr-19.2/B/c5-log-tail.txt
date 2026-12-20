@@ -1,0 +1,30 @@
+========================================================================================
+
+G4WT0 >      Cr_sctns:  Glauber-Gribov Nucl-nucl: 0 eV  ---> 25.6 PeV
+... set ntuple merging row mode : row-wise - done
+
+ --------  PYTHIA Info Listing  ---------------------------------------- 
+ 
+ Beam A: id =   2212, pz =  7.000e+03, e =  7.000e+03, m =  9.383e-01.
+ Beam B: id =   2212, pz = -7.000e+03, e =  7.000e+03, m =  9.383e-01.
+
+ Process A B -> X X double diffractive with code 105 is 2 -> 2.
+ It has s =  1.960e+08,    t = -6.360e-01,    u = -1.959e+08,
+       pT =  7.966e-01,   m3 =  1.433e+00,   m4 =  3.783e+02,
+    theta =  1.139e-04,  phi =  4.036e+00.
+
+ Diffractive system on side B: 
+ In 1: id =   -2, x =  1.317e-02, pdf =  1.754e-02 at Q2 =  8.522e+00.
+ In 2: id =   21, x =  5.239e-02, pdf =  2.010e+00 at same Q2.
+ Subprocess q g -> q g with code 113 is 2 -> 2.
+ It has sHat =  9.870e+01,    tHat = -9.421e+00,    uHat = -8.928e+01,
+       pTHat =  2.919e+00,   m3Hat =  0.000e+00,   m4Hat =  0.000e+00,
+    thetaHat =  6.282e-01,  phiHat =  2.679e+00.
+     alphaEM =  7.534e-03,  alphaS =  2.819e-01    at Q2 =  1.001e+01.
+
+ --------  End PYTHIA Info Listing  ------------------------------------
+G4WT0 > [BC 100] interações 46/46, primárias transportadas 2941, células/subeventos 205912
+ PYTHIA Warning in SimpleSpaceShower::pT2nextQCD: weight above unity
+... write file : <worktree>/outputs/.acc-c5.root.partial.root - done
+... close file : <worktree>/outputs/.acc-c5.root.partial.root - done
+Simulação concluída: "<worktree>/outputs/acc-c5.root"
