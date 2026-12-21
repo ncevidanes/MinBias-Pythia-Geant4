@@ -14,7 +14,8 @@
 // cruzar qualquer um deles. Num disco do end-cap, a faixa é a de |eta| entre
 // (zFront, rOuter) e (zBack, rMin), dos dois lados.
 //
-// Com --endcap, o mapa inclui o presampler do end-cap e o EMEC (PR 19.3).
+// Com --endcap, o mapa inclui o presampler do end-cap e o EMEC (PR 19.3) e
+// o HEC (PR 19.4).
 // Sem ele, a saída é a do barril, igual à de antes do Ciclo 19.
 
 #include "CellSegmentation.hh"

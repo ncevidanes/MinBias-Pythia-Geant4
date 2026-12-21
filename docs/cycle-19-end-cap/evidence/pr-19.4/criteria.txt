@@ -1,0 +1,67 @@
+# Critérios de aceite do PR 19.4 (HEC).
+# Fixados antes do aceite. Se um critério se mostrar mal escolhido depois
+# de ver os dados, o PR registra a falha e leva a decisão ao responsável.
+
+Decisões do responsável (2026-12-20):
+- cada gap de 8,5 mm tem 7,2 mm de LAr ativo (quatro zonas de 1,8 mm,
+  JINST 3 S08003, seção 5.3.2.1, p. 126), modelados como 3,6 mm de cada
+  lado de uma folha de poliimida de 1,3 mm (8,5 - 7,2, dedução);
+- a faixa em |eta| de cada seção de leitura sai dos raios modelados,
+  alinhada à grade de 0,1 e 0,2: HEC1 de 1,5 a 3,3, HEC2 de 1,5 a 3,1,
+  HEC3 de 1,6 a 3,3, HEC4 de 1,7 a 3,3. São 5696 células nos dois lados;
+  a tabela 1.3 do JINST (p. 9) dá 5632 canais, que nenhuma das leituras
+  consideradas reproduz.
+
+Declaração: antes de fixar estes critérios rodaram, no desenvolvimento,
+uma corrida de 5 píons de 50 GeV em eta = 2,0 (check_overlaps ligado: 8366
+checagens OK, nenhuma sobreposição; 95,4% da energia visível no EMEC e no
+HEC, 17,6% no HEC) e uma varredura de material em phi = 0,3 (HEC com 10,01
+lambda em eta = 2,0, 9,78 em 2,5, 9,71 em 2,9). A faixa de I7 e o limiar de
+I10 foram escolhidos depois de ver esses números. A referência de I7 é a
+leitura da figura 5.2 do JINST (p. 112), que não dá número: cerca de 9,8
+lambda de HEC entre eta = 2 e 2,5, lido no gráfico com incerteza de uns
+0,3 lambda.
+
+Referência A = 865dc13 (master, merge do PR 19.3). Candidato B = head do
+PR. Mesmo worktree, mesma máquina. O C3 grava em acc-c2.root.
+
+Chave ausente (C1 a C5 do Ciclo 15):
+- I1: C1, C2, C4, C5: compare_root.C A contra B com exclusões
+  git_commit,git_describe: COMPARE_RESULT=PASS nos quatro.
+- I2: manifestos de C1, C2, C4, C5 idênticos entre A e B.
+- I3: C3 (--threads 2) de B contra o C2 de A por chave (compare_keyed.py,
+  exclusões git_commit,git_describe,threads,normalized_config): PASS.
+- I4: audit_root.C com AUDIT_RESULT=PASS em todos os arquivos de A e de B,
+  inclusive os de chave ligada.
+- I5: build/cell_map sem opção idêntico byte a byte entre A e B.
+
+Chave ligada (B; A só no mapa de células), com
+validation/cycle-19/endcap_single_electron.conf e cópias com outra
+partícula ou outro eta:
+- I6: sobreposições: todas as corridas de chave ligada saem com código 0,
+  o log não tem "Overlap is detected" nem G4Exception, e o número de
+  "Checking overlaps ... OK!" é declarado.
+- I7: material, por build/material_scan em phi = 0,3, com as mesmas eta do
+  aceite do PR 19.3 mais 2,0 a 2,8 em passos de 0,2:
+  - HEC1 + HEC2 + HEC3 + HEC4 de 8,3 a 11,3 lambda em eta = 2,0, 2,2,
+    2,4, 2,6 e 2,8 (9,8 lambda lidos na figura 5.2, mais ou menos 15%);
+  - cada uma das quatro seções com lambda maior que zero nesses pontos;
+  - EMEC1, EMEC2 e EMEC3 em X0 iguais, a 0,001 X0, aos do aceite do
+    PR 19.3 (evidence/pr-19.3/B/material-scan.csv) em cada eta daquela
+    varredura.
+- I8: cell_map --endcap de B: linhas do barril iguais às da saída sem
+  opção; linhas dos amostradores 10 a 13 iguais às do cell_map --endcap de
+  A; 1536, 1472, 1408 e 1280 células nos amostradores 14 a 17 (5696 no
+  HEC), subdetector 3 neles; sem cell_id repetido.
+- I9: todo cell_id gravado em hits pelas corridas de chave ligada está no
+  cell_map --endcap de B.
+- I10: píon positivo de 50 GeV, 20 eventos por ponto, eta = 1,9, 2,3 e
+  2,7: a fração da energia visível nos subdetectores EMEC (2) e HEC (3)
+  somados é de pelo menos 0,90, e HEC1 e o HEC como um todo têm energia
+  maior que zero, em cada ponto. Elétron de 50 GeV, 20 eventos, eta = 2,0:
+  fração no EMEC de pelo menos 0,95 (o H10 do PR 19.3).
+- I11: minimum bias com production.conf mais "endcap_calorimeters = true"
+  e "max_abs_eta = 4.9", 2 BCs com mu = 50: tempo e memória medidos e
+  registrados, sem critério de valor; a saída entra em I4 e I9.
+
+- I12: CTest completo com zero falhas e contagem declarada.

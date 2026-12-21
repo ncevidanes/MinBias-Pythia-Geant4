@@ -185,7 +185,7 @@ void CheckCentralSplit(const std::map<int, pg::Sampling>& samplings) {
 void CheckInvalidInputs(const std::map<int, pg::Sampling>& samplings) {
   Require(!pg::EncodeCellId({0, 0, 0, 0}).has_value(),
           "side=0 was accepted");
-  Require(!pg::EncodeCellId({14, 1, 0, 0}).has_value(),
+  Require(!pg::EncodeCellId({18, 1, 0, 0}).has_value(),
           "Unknown sampling was accepted");
   Require(!pg::EncodeCellId({0, 1, 1024, 0}).has_value(),
           "Oversized eta index was accepted");
@@ -326,22 +326,31 @@ void CheckDiskShape(const std::map<int, pg::Sampling>& samplings) {
 
 // Segmentação do end-cap (PR 19.3): faixas da tabela 1.3 do JINST 3 S08003.
 // O número de células por lado bate com os canais de leitura da tabela
-// (1536 do presampler e 62208 do EMEC, nos dois lados).
+// (1536 do presampler e 62208 do EMEC, nos dois lados). O HEC (PR 19.4) tem
+// faixas por seção tiradas da geometria: 5696 células nos dois lados, contra
+// 5632 canais da tabela.
 void CheckEndcapSegmentation() {
   const auto endcap = pg::MakeEndcapSamplings();
-  Require(endcap.size() == 4, "Expected PSE, EMEC1, EMEC2 and EMEC3");
+  Require(endcap.size() == 8, "Expected PSE, EMEC1 to EMEC3 and HEC1 to HEC4");
   const std::map<int, int> expectedPerSide{
       {static_cast<int>(pg::SamplingId::PSE), 768},
       {static_cast<int>(pg::SamplingId::EMEC1), 14272},
       {static_cast<int>(pg::SamplingId::EMEC2), 11712},
       {static_cast<int>(pg::SamplingId::EMEC3), 5120},
+      {static_cast<int>(pg::SamplingId::HEC1), 768},
+      {static_cast<int>(pg::SamplingId::HEC2), 736},
+      {static_cast<int>(pg::SamplingId::HEC3), 704},
+      {static_cast<int>(pg::SamplingId::HEC4), 640},
   };
   std::set<pg::CellId> ids;
   int emecCells = 0;
+  int hecCells = 0;
   for (const pg::Sampling& sampling : endcap) {
     Require(sampling.shape == pg::SamplingShape::Disk, "end-cap must be disk");
-    Require(sampling.subdetector == pg::Subdetector::EMEC,
-            "PSE and EMEC belong to the EMEC subdetector");
+    const bool hec = sampling.id >= static_cast<int>(pg::SamplingId::HEC1);
+    Require(sampling.subdetector ==
+                (hec ? pg::Subdetector::HEC : pg::Subdetector::EMEC),
+            sampling.name + " subdetector");
     const pg::CellSegmentation segmentation(sampling);
     int perSide = 0;
     for (const int side : {-1, 1}) {
@@ -364,11 +373,35 @@ void CheckEndcapSegmentation() {
     }
     Require(perSide == expectedPerSide.at(sampling.id),
             sampling.name + " cell count per side");
-    if (sampling.id != static_cast<int>(pg::SamplingId::PSE)) {
+    if (hec) {
+      hecCells += 2 * perSide;
+    } else if (sampling.id != static_cast<int>(pg::SamplingId::PSE)) {
       emecCells += 2 * perSide;
     }
   }
   Require(emecCells == 62208, "EMEC must have 62208 cells on both sides");
+  Require(hecCells == 5696, "HEC must have 5696 cells on both sides");
+
+  // HEC: 0,1 x pi/32 até 2,5 e 0,2 x pi/16 acima. O optional é conferido
+  // por Require(has_value()) antes do acesso.
+  // NOLINTBEGIN(bugprone-unchecked-optional-access)
+  const pg::CellSegmentation hec4(endcap[7]);
+  const auto hecFine = hec4.Locate(1.75, 0.0);
+  const auto hecCoarse = hec4.Locate(-3.25, 3.0);
+  Require(hecFine.has_value() && hecFine->address.etaIndex == 0 &&
+              hecCoarse.has_value() && hecCoarse->address.side == -1 &&
+              hecCoarse->address.etaIndex == hec4.NumberEtaBins() - 1,
+          "HEC4 first and last cells");
+  RequireNear(hecFine->phiMax - hecFine->phiMin, kPi / 32.0, 1.0e-12,
+              "HEC delta phi below 2.5");
+  RequireNear(hecCoarse->etaMax - hecCoarse->etaMin, 0.2, 1.0e-12,
+              "HEC delta eta above 2.5");
+  RequireNear(hecCoarse->phiMax - hecCoarse->phiMin, kPi / 16.0, 1.0e-12,
+              "HEC delta phi above 2.5");
+  Require(!hec4.Locate(1.65, 0.0).has_value() &&
+              !hec4.Locate(3.35, 0.0).has_value(),
+          "HEC4 located outside 1.7 < |eta| < 3.3");
+  // NOLINTEND(bugprone-unchecked-optional-access)
 
   // Fronteiras das faixas do EMEC1: |eta| = 1,5 abre a faixa de 0,025/8 e
   // 2,5 abre a roda interna, com delta phi de pi/32. O optional é conferido
@@ -488,6 +521,100 @@ void CheckEmecGeometry() {
   }
 }
 
+// Geometria do HEC (PR 19.4): espessuras das rodas, raios internos,
+// seções de leitura e ausência de sobreposição, com o EMEC inclusive.
+void CheckHecGeometry() {
+  RequireNear(pg::kHecFrontWheel.DepthMm(), 816.5, 1.0e-9, "front wheel depth");
+  RequireNear(pg::kHecRearWheel.DepthMm(), 961.0, 1.0e-9, "rear wheel depth");
+  RequireNear(pg::kHecRearWheel.zFrontMm, 5119.0, 1.0e-9, "rear wheel front");
+  RequireNear(pg::kHecFrontWheel.SectionBoundaryZMm(), 4542.5, 1.0e-9,
+              "front wheel section boundary");
+  RequireNear(pg::kHecRearWheel.SectionBoundaryZMm(), 5612.0, 1.0e-9,
+              "rear wheel section boundary");
+  RequireNear(pg::kHecElectrodeMm, 1.3, 1.0e-12, "HEC electrode");
+
+  const std::vector<pg::EndcapSlab> slabs = pg::BuildHecSlabs();
+  // Roda da frente: 25 placas e 24 gaps de três partes; de trás: 17 e 16.
+  Require(slabs.size() == 25 + 3 * 24 + 17 + 3 * 16, "HEC slab count");
+  std::map<int, double> larPerSampling;
+  std::map<int, int> gapsPerSampling;
+  int plates = 0;
+  int narrowPlates = 0;
+  for (const pg::EndcapSlab& slab : slabs) {
+    Require(slab.rMaxMm == pg::kHecROuterMm && slab.zFrontMm < slab.zBackMm,
+            "HEC slab envelope");
+    const bool front = slab.wheel == pg::EndcapWheel::HecFront;
+    const pg::HecWheelParameters& wheel =
+        front ? pg::kHecFrontWheel : pg::kHecRearWheel;
+    Require(slab.zFrontMm >= wheel.zFrontMm - 1.0e-9 &&
+                slab.zBackMm <= wheel.zFrontMm + wheel.DepthMm() + 1.0e-9,
+            "HEC slab outside its wheel");
+    const bool firstSection = slab.zBackMm <= wheel.SectionBoundaryZMm() + 1e-9;
+    Require(slab.samplingId ==
+                wheel.firstSamplingId + (firstSection ? 0 : 1),
+            "HEC slab in the wrong readout section");
+    if (slab.active) {
+      larPerSampling[slab.samplingId] += slab.zBackMm - slab.zFrontMm;
+      if (slab.ring == 0) {
+        ++gapsPerSampling[slab.samplingId];
+      }
+    } else if (!slab.electrode) {
+      ++plates;
+      if (slab.rMinMm == pg::kHecRInnerNarrowMm) {
+        ++narrowPlates;
+      }
+    }
+    if (front && slab.period <= 8) {
+      Require(slab.rMinMm == pg::kHecRInnerNarrowMm, "narrow HEC front");
+    } else {
+      Require(slab.rMinMm == pg::kHecRInnerMm, "HEC inner radius 475 mm");
+    }
+  }
+  Require(plates == 42 && narrowPlates == 9, "HEC plates");
+  Require(gapsPerSampling == std::map<int, int>{{14, 8}, {15, 16}, {16, 8}, {17, 8}},
+          "HEC gaps per readout section");
+  RequireNear(larPerSampling.at(14), 8 * 7.2, 1.0e-9, "HEC1 LAr");
+  RequireNear(larPerSampling.at(17), 8 * 7.2, 1.0e-9, "HEC4 LAr");
+  RequireNear(slabs.back().zBackMm, 6080.0, 1.0e-9, "HEC back face");
+
+  // As seções do Sampling batem com as fatias.
+  for (const pg::Sampling& sampling : pg::MakeEndcapSamplings()) {
+    if (sampling.subdetector != pg::Subdetector::HEC) {
+      continue;
+    }
+    double zMin = 1.0e9;
+    double zMax = 0.0;
+    for (const pg::EndcapSlab& slab : slabs) {
+      if (slab.samplingId == sampling.id) {
+        zMin = std::min(zMin, slab.zFrontMm);
+        zMax = std::max(zMax, slab.zBackMm);
+      }
+    }
+    RequireNear(sampling.zFrontMm, zMin, 1.0e-9, sampling.name + " front");
+    RequireNear(sampling.ZBackMm(), zMax, 1.0e-9, sampling.name + " back");
+  }
+
+  // Sem sobreposição entre fatias do HEC, nem com o EMEC e o presampler.
+  std::vector<pg::EndcapSlab> all = slabs;
+  const auto emec = pg::BuildEmecSlabs({7.3, 6.94, 140.0});
+  all.insert(all.end(), emec.begin(), emec.end());
+  const auto presampler = pg::BuildPresamplerSlabs();
+  all.insert(all.end(), presampler.begin(), presampler.end());
+  for (std::size_t i = 0; i < slabs.size(); ++i) {
+    for (std::size_t j = i + 1; j < all.size(); ++j) {
+      const pg::EndcapSlab& a = all[i];
+      const pg::EndcapSlab& b = all[j];
+      const bool zOverlap = std::min(a.zBackMm, b.zBackMm) -
+                                std::max(a.zFrontMm, b.zFrontMm) >
+                            1.0e-9;
+      const bool rOverlap = std::min(a.rMaxMm, b.rMaxMm) -
+                                std::max(a.rMinMm, b.rMinMm) >
+                            1.0e-9;
+      Require(!(zOverlap && rOverlap), "HEC slabs overlap");
+    }
+  }
+}
+
 int main() {
   try {
     const auto all = pg::MakeBarrelSamplings();
@@ -505,6 +632,7 @@ int main() {
     CheckDiskShape(samplings);
     CheckEndcapSegmentation();
     CheckEmecGeometry();
+    CheckHecGeometry();
 
     std::cout << "Cell segmentation tests passed" << std::endl;
     return 0;

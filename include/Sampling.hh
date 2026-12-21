@@ -43,6 +43,11 @@ enum class SamplingId : int {
   EMEC1 = 11,
   EMEC2 = 12,
   EMEC3 = 13,
+  // HEC (PR 19.4): as quatro seções de leitura, duas por roda.
+  HEC1 = 14,
+  HEC2 = 15,
+  HEC3 = 16,
+  HEC4 = 17,
 };
 
 // Faixa de |eta| com granularidade própria (JINST 3 S08003, tabela 1.3).
@@ -104,8 +109,8 @@ struct Sampling {
 };
 
 std::vector<Sampling> MakeBarrelSamplings();
-// Presampler do end-cap e EMEC, na ordem dos ids. Segmentação e envelope;
-// as camadas do EMEC são montadas por src/EndcapGeometry.cc.
+// Presampler do end-cap, EMEC e HEC, na ordem dos ids. Segmentação e
+// envelope; as camadas são montadas por src/EndcapGeometry.cc.
 std::vector<Sampling> MakeEndcapSamplings();
 std::string SamplingName(int id);
 

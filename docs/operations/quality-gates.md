@@ -310,11 +310,11 @@ COVERAGE_ENFORCE_BASELINE=1
 The canonical baseline identifier is:
 
 ```text
-cycle-19.3
+cycle-19.4
 ```
 
 It derives from `cycle-13.6F2-R1A-R1`; the global counts changed in PRs
-15.7, 17.3, 17.4, 18.1, 18.3, 18.4, 18.4a, 19.2 and 19.3 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
+15.7, 17.3, 17.4, 18.1, 18.3, 18.4, 18.4a, 19.2, 19.3 and 19.4 and the CTest count in PRs 16.1, 16.2, 17.1 and 17.2.
 
 The baseline expects:
 
@@ -585,7 +585,15 @@ branches, exercised by the new test cases; `app/material_scan.cc` (new,
 0/181 lines, 0/206 to 0/752 branches) and `src/CalorimeterSD.cc` (0/45 to
 0/51 lines, 0/22 to 0/60 branches) are not reached by any test. Global
 lines went from 1278/2416 to 1508/2816 and branches from 1815/5354 to
-1945/6447; the component counts did not change.
+1945/6447; the component counts did not change. PR 19.4 (hadronic
+end-cap) adds no C/C++ file. In coverage, `src/EndcapGeometry.cc` went
+from 111/118 to 158/166 lines and from 46/135 to 68/181 branches and
+`src/Sampling.cc` from 140/152 to 167/180 lines and from 88/404 to
+108/453 branches, exercised by `cell_segmentation_test`;
+`src/DetectorConstruction.cc` (0/181 to 0/192 lines, 0/752 to 0/788
+branches) is not reached by any test. Global lines went from 1508/2816 to
+1582/2903 and branches from 1945/6447 to 1987/6578; the component counts
+did not change.
 
 Current structural expectations are:
 
@@ -596,8 +604,8 @@ lightweight C++ tests:             12
 lightweight Python tests:          16
 lightweight total tests:           28
 clang-tidy translation units:      21
-coverage global lines:      1508/2816
-coverage global branches:   1945/6447
+coverage global lines:      1582/2903
+coverage global branches:   1987/6578
 ```
 
 These values are intentionally explicit.
