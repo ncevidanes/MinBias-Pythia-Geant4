@@ -1,0 +1,8 @@
+== A c1 contra B c1
+IGUAL
+== A c2 contra B c2
+IGUAL
+== A c4 contra B c4
+IGUAL
+== A c5 contra B c5
+IGUAL

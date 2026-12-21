@@ -1,0 +1,24 @@
+	Command being timed: "./build/pythia_geant --config config/acc-c5.conf --output <worktree>/outputs/acc-c5.root"
+	User time (seconds): 525.34
+	System time (seconds): 0.32
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:45.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 183320
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 231
+	Minor (reclaiming a frame) page faults: 45980
+	Voluntary context switches: 164300
+	Involuntary context switches: 5212
+	Swaps: 0
+	File system inputs: 40576
+	File system outputs: 119584
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=0
